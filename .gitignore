@@ -1,0 +1,5 @@
+# Build leftovers: never commit (everything in the root is published)
+__pycache__/
+*.pyc
+*.whl
+node_modules/

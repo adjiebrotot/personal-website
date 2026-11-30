@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* One address per page, for readers and for Google: https, www, no index.html, no ?m=1 left
+       over from the old Blogger blog. Must stay the first script; _build/check.py keeps it so. */
+    (function (l) {
+      var p = l.pathname.replace(/\/index\.html$/, '/'),
+          q = l.search.replace(/[?&]m=[^&]*/g, '').replace(/^&/, '?');
+      if (/(^|\.)adjiebrotots\.com$/.test(l.hostname) &&
+          (l.protocol !== 'https:' || l.hostname !== 'www.adjiebrotots.com' || p !== l.pathname || q !== l.search))
+        l.replace('https://www.adjiebrotots.com' + p + q + l.hash);
+    })(location);
+  </script>
   <meta name="google-adsense-account" content="ca-pub-8730116101825381">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Adjie Brotosukmono</title>
