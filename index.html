@@ -1564,31 +1564,37 @@
         <g class="train">
           <g transform="translate(0 515)">
             <g class="kind" data-k="tpTrain">
-              <g id="cCar">
-                <rect x="0" y="-2" width="112" height="3" rx="1.5" fill="#B9C1CD"/>
-                <rect x="0" y="0" width="112" height="26" rx="3" fill="#F7F8FA"/>
-                <rect x="0" y="2.3" width="112" height="1.1" fill="#12A04B"/>
-                <rect x="0" y="4.4" width="112" height="8.4" fill="#1B1F27"/>
-                <path class="lit" d="M2 8.6 H110" stroke="var(--lit)" stroke-width="5.4" stroke-dasharray="14 3"/>
-                <rect x="0" y="12.8" width="112" height="5" fill="#12A04B"/>
-                <rect x="0" y="23.4" width="112" height="2.6" fill="#9AA3B0"/>
-                <g id="cDoor"><rect x="14" y="2.2" width="9" height="21.2" rx=".8" fill="#C5CCD6" stroke="#F2C200" stroke-width="1"/><rect x="15.6" y="4.4" width="5.8" height="8" fill="#1B1F27"/><path d="M16.2 14.6 L 18.5 17 L 20.8 14.6" stroke="#F2C200" stroke-width="1.1" fill="none"/></g>
-                <use href="#cDoor" x="37.5"/><use href="#cDoor" x="75"/>
-                <circle cx="9" cy="27" r="3.3" fill="#2A303B"/><circle cx="19" cy="27" r="3.3" fill="#2A303B"/><circle cx="93" cy="27" r="3.3" fill="#2A303B"/><circle cx="103" cy="27" r="3.3" fill="#2A303B"/>
+              <!-- One three-car set with a driving cab at each end: the tail is the head, flipped -->
+              <g transform="translate(8 0)">
+                <g id="cCar" transform="translate(114 0)">
+                  <rect x="0" y="-2" width="112" height="3" rx="1.5" fill="#B9C1CD"/>
+                  <rect x="0" y="0" width="112" height="26" rx="3" fill="#F7F8FA"/>
+                  <rect x="0" y="2.3" width="112" height="1.1" fill="#12A04B"/>
+                  <rect x="0" y="4.4" width="112" height="8.4" fill="#1B1F27"/>
+                  <path class="lit" d="M2 8.6 H110" stroke="var(--lit)" stroke-width="5.4" stroke-dasharray="14 3"/>
+                  <rect x="0" y="12.8" width="112" height="5" fill="#12A04B"/>
+                  <rect x="0" y="23.4" width="112" height="2.6" fill="#9AA3B0"/>
+                  <g id="cDoor"><rect x="14" y="2.2" width="9" height="21.2" rx=".8" fill="#C5CCD6" stroke="#F2C200" stroke-width="1"/><rect x="15.6" y="4.4" width="5.8" height="8" fill="#1B1F27"/><path d="M16.2 14.6 L 18.5 17 L 20.8 14.6" stroke="#F2C200" stroke-width="1.1" fill="none"/></g>
+                  <use href="#cDoor" x="37.5"/><use href="#cDoor" x="75"/>
+                  <circle cx="9" cy="27" r="3.3" fill="#2A303B"/><circle cx="19" cy="27" r="3.3" fill="#2A303B"/><circle cx="93" cy="27" r="3.3" fill="#2A303B"/><circle cx="103" cy="27" r="3.3" fill="#2A303B"/>
+                </g>
+                <path d="M146 -1.6 L 158 -8 L 150 -13 M145.6 -13 H155.6" stroke="#D7262C" stroke-width="1.4" fill="none"/>
+                <g id="cHead">
+                  <rect x="228" y="-2" width="94" height="3" rx="1.5" fill="#B9C1CD"/>
+                  <path d="M228 0 H328 C 337 0 343 4 345.6 11 L 347.6 21 C 348 24 346.6 26 343.6 26 H228 Z" fill="#F7F8FA"/>
+                  <rect x="228" y="2.3" width="92" height="1.1" fill="#12A04B"/>
+                  <rect x="228" y="4.4" width="92" height="8.4" fill="#1B1F27"/>
+                  <path class="lit" d="M230 8.6 H318" stroke="var(--lit)" stroke-width="5.4" stroke-dasharray="14 3"/>
+                  <rect x="228" y="12.8" width="92" height="5" fill="#12A04B"/>
+                  <path d="M228 23.4 H346.6 C 346 25.2 345 26 343.6 26 H228 Z" fill="#9AA3B0"/>
+                  <path d="M320 2 H329 C 337 2.4 342 6 344.4 12 L 345.6 17.4 H320 Z" fill="#1B1F27"/>
+                  <circle cx="342.6" cy="20.4" r="1.5" fill="#1B1F27"/><circle cx="342.6" cy="20.4" r=".9" fill="#FFF3B0"/>
+                  <use href="#cDoor" x="232"/><use href="#cDoor" x="270"/>
+                  <circle cx="237" cy="27" r="3.3" fill="#2A303B"/><circle cx="247" cy="27" r="3.3" fill="#2A303B"/><circle cx="321" cy="27" r="3.3" fill="#2A303B"/><circle cx="331" cy="27" r="3.3" fill="#2A303B"/>
+                </g>
+                <use href="#cHead" transform="matrix(-1 0 0 1 340 0)"/>
+                <circle cx="-2.6" cy="20.4" r=".9" fill="#FF4D3D"/>
               </g>
-              <use href="#cCar" x="114"/>
-              <path d="M146 -1.6 L 158 -8 L 150 -13 M145.6 -13 H155.6" stroke="#D7262C" stroke-width="1.4" fill="none"/>
-              <rect x="228" y="-2" width="94" height="3" rx="1.5" fill="#B9C1CD"/>
-              <path d="M228 0 H328 C 337 0 343 4 345.6 11 L 347.6 21 C 348 24 346.6 26 343.6 26 H228 Z" fill="#F7F8FA"/>
-              <rect x="228" y="2.3" width="92" height="1.1" fill="#12A04B"/>
-              <rect x="228" y="4.4" width="92" height="8.4" fill="#1B1F27"/>
-              <path class="lit" d="M230 8.6 H318" stroke="var(--lit)" stroke-width="5.4" stroke-dasharray="14 3"/>
-              <rect x="228" y="12.8" width="92" height="5" fill="#12A04B"/>
-              <path d="M228 23.4 H346.6 C 346 25.2 345 26 343.6 26 H228 Z" fill="#9AA3B0"/>
-              <path d="M320 2 H329 C 337 2.4 342 6 344.4 12 L 345.6 17.4 H320 Z" fill="#1B1F27"/>
-              <circle cx="342.6" cy="20.4" r="1.5" fill="#1B1F27"/><circle cx="342.6" cy="20.4" r=".9" fill="#FFF3B0"/>
-              <use href="#cDoor" x="232"/><use href="#cDoor" x="270"/>
-              <circle cx="237" cy="27" r="3.3" fill="#2A303B"/><circle cx="247" cy="27" r="3.3" fill="#2A303B"/><circle cx="321" cy="27" r="3.3" fill="#2A303B"/><circle cx="331" cy="27" r="3.3" fill="#2A303B"/>
             </g>
             <g class="kind" data-k="cr" display="none">
               <!-- Two eight-car sets coupled nose to nose: four noses in all -->
