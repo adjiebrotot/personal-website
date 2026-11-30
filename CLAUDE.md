@@ -8,6 +8,9 @@ Static personal site at www.adjiebrotots.com, published by GitHub Pages. Sister 
 
 - `/` and `/about/` are linked from the tool site, the blog and elsewhere. Never rename either;
   a new page gets its own path and a line in `_build/sitemap.py`.
+- Each page has one address: `https://www.adjiebrotots.com/...`. GitHub Pages can't send a 301,
+  so every page's first script sends http, the bare domain, `/index.html` and Blogger's `?m=1`
+  there. A new page copies it from `index.html` unchanged; `_build/check.py` fails without it.
 - The old Blogger blog that used to live on this domain is retired on purpose. Don't bring its
   posts back.
 

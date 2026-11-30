@@ -82,6 +82,15 @@ def check_page(f):
         bad(f, 'loads AdSense on a page without content of its own')
     if ads and 'rel="privacy-policy"' not in s:
         bad(f, 'loads AdSense but has no privacy policy link')
+    # One address per page. GitHub Pages can't send a 301, so the first script sends http,
+    # the bare domain, /index.html and Blogger's ?m=1 to the canonical https://www URL. Without
+    # it Search Console fills up with "Alternative page with proper canonical tag".
+    scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', s, re.S)
+    if not scripts or 'One address per page' not in scripts[0]:
+        bad(f, 'the first script is not the one-address redirect (copy it from index.html)')
+    elif f != 'index.html' and scripts[0] != re.findall(r'<script\b[^>]*>(.*?)</script>',
+                                                       open('index.html', encoding='utf-8').read(), re.S)[0]:
+        bad(f, 'the one-address redirect differs from the one in index.html')
     if not redirect and f != '404.html':
         if not re.search(r'<link rel="canonical" href="https://www\.adjiebrotots\.com/', s):
             bad(f, 'no absolute canonical')
