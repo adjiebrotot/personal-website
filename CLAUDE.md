@@ -48,6 +48,12 @@ about page's text), or not at all.
   all three sites) with `rel="privacy-policy"`.
 - The slot map for all three sites is in the tool repo, `shared.css`, above `.ad-slot`.
 
+## Share cards
+
+Each page's og:image is drawn by `node _build/og.mjs` (rules at its top: one subject, 2 to 4 bold words, readable
+at 400 px wide). A new page gets a block there and its own `og:image` tags; redraw after the homepage or the map
+changes.
+
 ## Page text
 
 - No em-dashes in page text. No years or dates in the about story.
