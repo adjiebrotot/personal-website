@@ -20,6 +20,9 @@ PERSON = SITE + '/#person'
 MAIN = ['index.html', 'about/index.html', 'id/about/index.html', '404.html']
 # Notes drawn from data-note attributes: never part of the page text.
 NOTES = ['not that important', 'as words', 'hope it can help you too']
+# Gzipped kB per page. The about pages carry five full scenes (_build/art/), the homepage's branded vehicles and the
+# longest text, so they get more; everything is still one request, with no image, font or script held back for the first paint.
+BUDGET = {'index.html': 60, 'about/index.html': 76, 'id/about/index.html': 76}
 problems = []
 
 
@@ -189,8 +192,8 @@ def main():
             bad('sitemap.xml', 'lists %s, which does not exist' % loc)
     for f, (raw, gz) in sizes.items():
         print('%-20s %6.1f kB, %5.1f kB gzipped' % (f, raw / 1024, gz / 1024))
-        if gz > 60 * 1024:
-            bad(f, 'over the 60 kB gzipped budget')
+        if gz > BUDGET[f] * 1024:
+            bad(f, 'over the %d kB gzipped budget' % BUDGET[f])
     fonts = sum(os.path.getsize(p) for p in glob.glob('assets/fonts/*.woff2'))
     print('%-20s %6.1f kB' % ('fonts', fonts / 1024))
     if problems:

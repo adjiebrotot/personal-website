@@ -26,7 +26,8 @@ about page's text), or not at all.
   one exception is the async AdSense loader in the about pages' `<head>`, the same tag the tool
   site and the blog use.
 - Animate only `transform` and `opacity`; honour `prefers-reduced-motion`; pause the skyline
-  when it's off screen.
+  and the about views when they're off screen.
+- `_build/check.py` holds the gzipped budget: 60 kB for the homepage, 76 kB for the about pages.
 - Images are WebP with `width`/`height`, `loading="lazy"` below the fold.
 
 ## One design system
@@ -34,6 +35,12 @@ about page's text), or not at all.
 - Shared tokens and base styles live in `_build/core.css` and are copied into each page between
   `/* @sync ... */` markers by `python3 _build/core.py`. Never edit between the markers, and never
   redefine a shared token in a page. `DESIGN.md` explains the scales and the parts.
+- Drawings live in `_build/art/*.svg` (copied between `<!-- @art name -->` markers) and the about pages' script in
+  `_build/journey.js`, both by the same `core.py`. All scenes share one coordinate system and one light; see "One
+  landscape" in `DESIGN.md`.
+- The plane, buses, tram and trains are the owner's branded designs (real liveries: Singapore Airlines, Qantas,
+  Transperth, TransJakarta, PTV and so on), drawn in `index.html`. Every other page borrows them from there through
+  `VEHICLES` in `core.py`. Add realism if asked, but never swap one for an unbranded or invented vehicle.
 - Offset shadows, corner radii, handwriting sizes and section headings come from the scales
   (`--pop-N`, `--r-*`, `--hand-*`, `--fs-h2*`). A missing step is added to `core.css`, not
   written as a one-off. `_build/check.py` fails on drift.
@@ -51,8 +58,8 @@ about page's text), or not at all.
 ## Share cards
 
 Each page's og:image is drawn by `node _build/og.mjs` (rules at its top: one subject, 2 to 4 bold words, readable
-at 400 px wide). A new page gets a block there and its own `og:image` tags; redraw after the homepage or the map
-changes.
+at 400 px wide). A new page gets a block there and its own `og:image` tags; redraw after the homepage or the about
+views change.
 
 ## Page text
 

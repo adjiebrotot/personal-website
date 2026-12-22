@@ -1,25 +1,47 @@
 #!/usr/bin/env python3
-"""Copies the shared design system from _build/core.css into every page.
+"""Copies the shared design system and the shared drawings into every page.
 
     python3 _build/core.py            # rewrite the synced blocks in each page
     python3 _build/core.py --check    # exit 1 if a page has drifted (check.py runs this too)
 
-A page opts into a block by carrying its markers inside its <style>:
+A page opts into a block by carrying its markers, and everything between them is replaced, so
+never edit there: edit the source.
 
-    /* @sync core */ ... /* @end core */
+    /* @sync core */ ... /* @end core */          CSS from _build/core.css, or a script from _build/<name>.js
+    <!-- @art perth --> ... <!-- @end perth -->    a drawing from _build/art/<name>.svg
 
-Everything between them is replaced, so never edit there: edit core.css.
+A drawing exists once, in _build/art/, however many pages it appears on. The copy in a page leaves
+the comments and the line breaks behind; the source keeps them.
 """
+import os
 import re
 import sys
 
 SOURCE = '_build/core.css'
+ART = '_build/art/%s.svg'
+JS = '_build/%s.js'
 # Which blocks each page carries. The 404 has no top bar, so no chrome.
 PAGES = {
-    'index.html': ['core', 'chrome'],
-    'about/index.html': ['core', 'chrome'],
-    'id/about/index.html': ['core', 'chrome'],
-    '404.html': ['core'],
+    'index.html': ['core', 'chrome', 'scene'],
+    'about/index.html': ['core', 'chrome', 'scene', 'about', 'journey'],
+    'id/about/index.html': ['core', 'chrome', 'scene', 'about', 'journey'],
+    '404.html': ['core', 'scene'],
+}
+# Blocks that are a script of their own instead of a part of core.css.
+SCRIPTS = ['journey']
+# The drawings each page carries, in the order they are painted.
+DRAWINGS = {
+    'index.html': ['sky', 'kit', 'jakarta-far', 'perth-far', 'monas', 'jakarta', 'perth', 'bundaran'],
+    'about/index.html': ['sky', 'kit', 'traffic', 'bandung', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'energy', 'perth-far', 'perth'],
+    'id/about/index.html': ['sky', 'kit', 'traffic', 'bandung', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'energy', 'perth-far', 'perth'],
+    '404.html': ['sky', 'kit', 'traffic', 'station'],
+}
+# The plane, the buses and the trains are the site owner's own branded designs, drawn in index.html. Other pages borrow
+# them from there as they are, by data-k: never redraw, restyle or replace one.
+VEHICLES = {
+    'about/index.html': ['tpTrain', 'tj', 'tpBus', 'sia'],
+    'id/about/index.html': ['tpTrain', 'tj', 'tpBus', 'sia'],
+    '404.html': ['tpTrain'],
 }
 INDENT = '    '
 BLOCK = r'/\* @sync %s \*/\n(.*?)/\* @end %s \*/'
@@ -35,21 +57,113 @@ def expand_dark(css):
     return re.sub(r'@dark \{(.*?)\n\}', both, css, flags=re.S)
 
 
+ARGS = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'S': 4, 'Q': 4, 'T': 2, 'A': 7, 'Z': 0}
+
+
+def num(v):
+    return re.sub(r'^(-?)0\.', r'\1.', ('%.1f' % v).rstrip('0').rstrip('.')).replace('-0', '0') or '0'
+
+
+def short(d):
+    """A path in as few bytes as it takes: relative steps, one decimal, no spare spaces."""
+    tok = re.findall(r'[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)', d)
+    out, last, i, c = '', '', 0, 'M'
+    x = y = sx = sy = 0.0
+    while i < len(tok):
+        if tok[i].isalpha():
+            c, i = tok[i], i + 1
+        up = c.upper()
+        v, i = [float(t) for t in tok[i:i + ARGS[up]]], i + ARGS[up]
+        if up == 'Z':
+            out, last, x, y = out + 'z', 'z', sx, sy
+            continue
+        # Which numbers are places (the rest are an arc's radii and flags), and from where they count.
+        at = {'H': [x], 'V': [y], 'A': [0, 0, 0, 0, 0, x, y]}.get(up, [x, y] * (len(v) // 2))
+        if c.islower():
+            v = [a + b for a, b in zip(v, at)]
+        v = [round(a, 1) for a in v]
+        if up == 'L' and v[1] == round(y, 1):
+            up, v, at = 'H', v[:1], [x]
+        elif up == 'L' and v[0] == round(x, 1):
+            up, v, at = 'V', v[1:], [y]
+        cmd = up if up == 'M' else up.lower()
+        s = ''
+        for a, b in zip(v, at):
+            n = num(a if up == 'M' else a - b)
+            s += n if not s or n[0] == '-' else ' ' + n
+        out += (s if s[0] == '-' else ' ' + s) if cmd == last else cmd + s
+        last = cmd
+        if up == 'M':
+            sx, sy = v
+            c = 'L' if c == 'M' else 'l'
+        x, y = (v[0], y) if up == 'H' else (x, v[0]) if up == 'V' else v[-2:]
+    return out
+
+
+def lean(text, kind):
+    """The published copy: comments and layout stay in the source, where people read them."""
+    if kind == 'svg':
+        text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+        text = re.sub(r'(\sd=")([^"]*)"', lambda m: m.group(1) + short(m.group(2)) + '"', text)
+        text = re.sub(r'>\s+<', '><', text)
+        return re.sub(r'\s+(?=/?>)', '', text).strip()
+    text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    if kind == 'css':
+        text = re.sub(r' *([{};]) *', r'\1', text.replace(': ', ':').replace(', ', ',')).replace(';}', '}')
+    return '\n'.join(l.strip() for l in text.split('\n') if l.strip())
+
+
+def indent(text, by):
+    return '\n'.join(by + l if l.strip() else '' for l in text.rstrip('\n').split('\n'))
+
+
 def blocks():
     src = open(SOURCE, encoding='utf-8').read()
     out = {}
     for name in sorted(set(n for names in PAGES.values() for n in names)):
+        if name in SCRIPTS:
+            out[name] = (JS % name, indent(lean(open(JS % name, encoding='utf-8').read(), 'js'), INDENT))
+            continue
         m = re.search(BLOCK % (name, name), src, re.S)
         if not m:
             sys.exit('%s: no "@sync %s" block' % (SOURCE, name))
-        body = expand_dark(m.group(1)).rstrip('\n')
-        out[name] = '\n'.join(INDENT + l if l.strip() else '' for l in body.split('\n'))
+        out[name] = (SOURCE, indent(lean(expand_dark(m.group(1)), 'css'), INDENT))
     return out
 
 
-def render(name, body):
-    return ('/* @sync %s */ /* from _build/core.css: edit it there, then run _build/core.py */\n%s\n%s/* @end %s */'
-            % (name, body, INDENT, name))
+def render(name, source, body):
+    return ('/* @sync %s */ /* from %s: edit it there, then run _build/core.py */\n%s\n%s/* @end %s */'
+            % (name, source, body, INDENT, name))
+
+
+def element(text, start):
+    """The element that opens at start, up to and including its closing tag."""
+    tag = re.match(r'<([\w-]+)', text[start:]).group(1)
+    depth = 0
+    for m in re.finditer(r'<%s\b[^>]*?(/?)>|</%s>' % (tag, tag), text[start:]):
+        depth += -1 if m.group(0)[1] == '/' else 0 if m.group(1) else 1
+        if depth == 0:
+            return text[start:start + m.end()]
+    raise ValueError('unclosed <%s>' % tag)
+
+
+def vehicles(names):
+    """The homepage's vehicles as symbols to <use> (#tpTrain and so on), with every logo and gradient they need."""
+    home = open('index.html', encoding='utf-8').read()
+    out = []
+    for name in names:
+        el = element(home, home.index('<g class="kind" data-k="%s"' % name))
+        out.append(re.sub(r'^<g [^>]*>', '<g id="%s">' % name, el))
+    seen = 0
+    while seen != len(out):
+        seen = len(out)
+        have = set(re.findall(r'\bid="([\w-]+)"', ''.join(out)))
+        for ref in re.findall(r'(?:href="|url\()#([\w-]+)', ''.join(out)):
+            if ref not in have:
+                have.add(ref)
+                at = home.index(' id="%s"' % ref)
+                out.append(element(home, home.rindex('<', 0, at)))
+    return re.sub(r'>\s+<', '><', ''.join(out))
 
 
 def sync(check=False):
@@ -57,6 +171,7 @@ def sync(check=False):
     src = blocks()
     problems = []
     page_re = r'/\* @sync %s \*/.*?/\* @end %s \*/'
+    art_re = r'( *)<!-- @art %s -->.*?<!-- @end %s -->'
     for page, names in PAGES.items():
         s = open(page, encoding='utf-8').read()
         new = s
@@ -65,10 +180,30 @@ def sync(check=False):
             if not re.search(pat, new, re.S):
                 problems.append('%s: no "@sync %s" block' % (page, name))
                 continue
-            new = re.sub(pat, lambda m, n=name: render(n, src[n]), new, count=1, flags=re.S)
+            new = re.sub(pat, lambda m, n=name: render(n, *src[n]), new, count=1, flags=re.S)
+        for name in DRAWINGS[page]:
+            pat = art_re % (name, name)
+            if not re.search(pat, new, re.S):
+                problems.append('%s: no "@art %s" block' % (page, name))
+                continue
+            if not os.path.exists(ART % name):
+                problems.append('%s is missing' % (ART % name))
+                continue
+            art = open(ART % name, encoding='utf-8').read()
+            new = re.sub(pat, lambda m, n=name: '%s<!-- @art %s -->\n%s\n%s<!-- @end %s -->'
+                         % (m.group(1), n, indent(lean(art, 'svg'), m.group(1)), m.group(1), n), new, count=1, flags=re.S)
+        if page in VEHICLES:
+            pat = r'( *)<!-- @vehicles -->.*?<!-- @end vehicles -->'
+            if not re.search(pat, new, re.S):
+                problems.append('%s: no "@vehicles" block' % page)
+            new = re.sub(pat, lambda m: '%s<!-- @vehicles -->\n%s%s\n%s<!-- @end vehicles -->'
+                         % (m.group(1), m.group(1), vehicles(VEHICLES[page]), m.group(1)), new, count=1, flags=re.S)
+        for name in re.findall(r'<!-- @art ([\w-]+) -->', new):
+            if name not in DRAWINGS[page]:
+                problems.append('%s: "@art %s" is not listed in _build/core.py' % (page, name))
         if new != s:
             if check:
-                problems.append('%s: differs from _build/core.css (run python3 _build/core.py)' % page)
+                problems.append('%s: differs from _build/ (run python3 _build/core.py)' % page)
             else:
                 open(page, 'w', encoding='utf-8').write(new)
                 print('updated', page)
