@@ -1,8 +1,8 @@
 <defs>
   <pattern id="ribV" width="3" height="6" patternUnits="userSpaceOnUse"><rect x="1" width="1.2" height="6" fill="var(--w46-win)"/></pattern>
-  <pattern id="chT" width="6" height="7" patternUnits="userSpaceOnUse"><path d="M0 .7 H6 M3 .7 V4.6" stroke="var(--halo)" stroke-width="1.1" fill="none"/></pattern>
+  <pattern id="chT" width="6" height="7" patternUnits="userSpaceOnUse"><path d="M0 .7 H6 M3 .7 V4.5" stroke="var(--halo)" stroke-width="1.1" fill="none"/></pattern>
   <pattern id="qvG" width="5" height="4.5" patternUnits="userSpaceOnUse"><rect width="5" height="1.1" fill="var(--bca-band)"/><rect width=".6" height="4.5" class="f-mull"/></pattern>
-  <g id="yacht"><path d="M0 0 h11 l-1.8 2.4 h-7.4 z" class="f-white"/><path d="M5 -.6 V-14 L10.4 -1.4 Z M4.2 -1.4 V-11.6 L.4 -1.4 Z" fill="var(--halo)"/></g>
+  <g id="yacht"><path d="M0 0 h11 l-1.8 2.4 h-7.5 z" class="f-white"/><path d="M5 -.6 V-14 L10.5 -1.4 Z M4 -1.4 V-11.5 L.4 -1.4 Z" fill="var(--halo)"/></g>
   <pattern id="bhpG" width="4" height="16" patternUnits="userSpaceOnUse"><rect width=".8" height="16" class="f-mull"/><rect y="0" width="4" height="1.7" fill="var(--bhp-band)"/><rect y="8" width="4" height=".5" class="f-mull"/></pattern>
   <pattern id="palG" width="4" height="5.5" patternUnits="userSpaceOnUse"><rect width=".8" height="5.5" fill="var(--pal-line)"/><rect width="4" height=".5" fill="var(--pal-line)"/></pattern>
   <pattern id="cpBand" width="6" height="5" patternUnits="userSpaceOnUse"><rect y="3" width="6" height="2" fill="var(--cp-pin)"/><rect width=".7" height="5" fill="var(--cp-pin)" opacity=".45"/></pattern>
@@ -10,7 +10,7 @@
   <pattern id="bellG" width="4" height="6" patternUnits="userSpaceOnUse"><rect width="4" height=".8" fill="var(--bell-2)"/></pattern>
   <symbol id="lgBhp" viewBox="0 0 135 52"><path d="M135 16C135 25 128 32 119 32L108 32 108 51 95 51 95 0 119 0C128 0 135 7 135 16ZM117 11L108 11 108 21 117 21C120 21 122 19 122 16 122 13 120 11 117 11ZM75 0L75 21 57 21 57 0 44 0 44 51 57 51 57 33 75 33 75 51 88 51 88 0 75 0ZM39 38C39 46 32 51 24 51L0 51 0 0 23 0C31 0 38 6 38 14 38 20 35 23 32 26 36 27 39 30 39 38ZM21 31L13 31 13 41 21 41C24 41 26 38 26 36 26 33 24 31 21 31ZM20 11L13 11 13 21 20 21C23 21 25 19 25 16 25 13 23 11 20 11Z"/></symbol>
   <symbol id="lgRio" viewBox="0 0 184 40"><circle cx="38" cy="6" r="4"/><path d="M42 30L42 11 32 11 32 13C34 13 35 14 35 16L35 36 45 36 45 34C44 34 42 34 42 30Z"/><circle cx="108" cy="6" r="4"/><path d="M112 30L112 11 102 11 102 13C103 13 105 14 105 16L105 30C105 34 103 34 102 34L102 36 114 36 114 34C113 34 112 34 112 30Z"/><path d="M141 30L141 18C141 12 136 10 133 10 128 10 126 13 125 15 125 15 125 12 125 11L116 11 116 13C118 13 119 14 119 16L119 30C119 34 118 34 116 34L116 36 126 36 128 36 128 34C127 34 126 34 126 30L126 21C126 20 126 18 126 17 128 15 129 14 130 14 132 14 134 15 134 17 135 18 135 19 135 20L135 36 144 36 144 34C143 34 141 34 141 30Z"/><path d="M59 10C52 10 46 16 46 24 46 31 52 36 59 36 66 36 72 31 72 24 72 16 66 10 59 10ZM61 33C57 34 54 30 53 24 52 18 54 14 57 14 61 13 64 16 65 22 66 28 64 33 61 33Z"/><path d="M172 10C164 10 159 16 159 24 159 31 164 36 172 36 179 36 184 31 184 24 184 16 179 10 172 10ZM173 33C170 34 167 30 166 24 164 18 166 14 170 14 174 13 176 16 178 22 178 28 177 33 173 33Z"/><path d="M34 37C33 37 32 36 31 36 28 31 25 18 20 18 24 17 28 14 28 10 28 6 26 0 16 0L0 0 0 2C1 2 3 3 3 6L3 30C3 33 1 34 0 34L0 36 13 36 13 34C11 34 10 33 10 30L10 18 13 18C18 18 20 30 24 36 25 38 28 39 30 39L34 39 34 37C34 37 34 37 34 37ZM13 16C13 16 10 16 10 16L10 4C10 4 12 4 14 4 19 4 20 7 20 10 20 13 19 16 13 16Z"/><path d="M102 0L74 0 74 8 76 8C76 5 78 4 82 4L85 4 85 30C85 33 83 34 82 34L82 36 94 36 94 34C93 34 92 33 92 30L92 4 94 4C98 4 100 5 100 8L102 8 102 0Z"/><path d="M154 6L150 6C150 9 147 12 144 12L144 14 147 14 147 30C147 34 148 36 153 36L156 36 156 34C155 34 154 34 154 30 154 30 154 14 154 14L157 14 157 11 154 11 154 6Z"/></symbol>
-  <pattern id="rip" width="64" height="13" y="479" patternUnits="userSpaceOnUse"><path d="M4 3 h16 M34 5 h11 M52 2 h7 M14 8 h12 M40 10 h18 M2 11.4 h8" stroke="var(--water-hi)" stroke-width=".9" stroke-linecap="round" opacity=".6"/></pattern>
+  <pattern id="rip" width="64" height="13" y="479" patternUnits="userSpaceOnUse"><path d="M4 3 h16 M34 5 h11 M52 2 h7 M14 8 h12 M40 10 h18 M2 11.5 h8" stroke="var(--water-hi)" stroke-width=".9" stroke-linecap="round" opacity=".6"/></pattern>
   <linearGradient id="riverG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0B2A5A" stop-opacity=".22"/></linearGradient>
 </defs>
 <!-- QV1, Harry Seidler's tower at the west end of the Terrace: blue-grey glass under rows of sunshades,
@@ -45,13 +45,13 @@
   <path d="M1302 456 V480 M1310 456 V480 M1318 456 V480 M1326 456 V480 M1334 456 V480 M1342 456 V480 M1350 456 V480 M1358 456 V480 M1366 456 V480 M1374 456 V480 M1296 466 H1384" stroke="var(--bhp-2)" stroke-width=".9" opacity=".7"/>
   <rect x="1296" y="214" width="40" height="240" fill="url(#lights3)" class="lit"/>
   <rect x="1342" y="202" width="42" height="252" fill="url(#lights3)" class="lit"/>
-  <path class="s-steel" stroke-width="2.6" d="M1297.3 204 V176 M1334.7 204 V176 M1343.3 192 V158 M1382.7 192 V158"/>
+  <path class="s-steel" stroke-width="2.6" d="M1297.5 204 V176 M1334.5 204 V176 M1343.5 192 V158 M1382.5 192 V158"/>
   <path class="s-steel" stroke-width="1.8" d="M1297 177 H1335 M1297 184 H1335 M1297 191 H1335 M1297 198 H1335 M1343 159 H1383 M1343 174 H1383 M1343 181 H1383 M1343 188 H1383"/>
   <path class="s-steel" stroke-width="1.2" d="M1297 204 L1304 197 M1335 204 L1328 197 M1343 192 L1350 185 M1383 192 L1376 185"/>
   <rect x="1346" y="161.5" width="34" height="11" fill="var(--steel)"/>
   <use href="#lgBhp" x="1353.3" y="163.3" width="19.4" height="7.4" fill="var(--bhp-sign)"/>
   <rect x="1384" y="192" width="9" height="288" fill="var(--bhp-slot)" opacity=".55"/>
-  <path class="s-steel" stroke-width="1.3" d="M1384.6 158 V480 M1392.4 172 V480 M1384.6 192 L1392.4 206 L1384.6 220 L1392.4 234 L1384.6 248 L1392.4 262 L1384.6 276 L1392.4 290 L1384.6 304 L1392.4 318 L1384.6 332 L1392.4 346 L1384.6 360 L1392.4 374 L1384.6 388 L1392.4 402 L1384.6 416 L1392.4 430 L1384.6 444 L1392.4 458 L1384.6 472 M1384.6 172 L1392.4 172 L1384.6 186"/>
+  <path class="s-steel" stroke-width="1.3" d="M1384.5 158 V480 M1392.5 172 V480 M1384.5 192 L1392.5 206 L1384.5 220 L1392.5 234 L1384.5 248 L1392.5 262 L1384.5 276 L1392.5 290 L1384.5 304 L1392.5 318 L1384.5 332 L1392.5 346 L1384.5 360 L1392.5 374 L1384.5 388 L1392.5 402 L1384.5 416 L1392.5 430 L1384.5 444 L1392.5 458 L1384.5 472 M1384.5 172 L1392.5 172 L1384.5 186"/>
 </g>
 <!-- Central Park, the Rio Tinto tower: a pale shaft of white spandrels and grey glass bands, lower wings tied
      back by steel outrigger trusses, the RioTinto band, a plant-room box with its tent of steel struts, the mast -->
@@ -65,7 +65,7 @@
   <rect x="1444" y="194" width="18" height="286" class="f-cp2" opacity=".55"/>
   <path d="M1437 206 V480 M1412 206 V480" stroke="var(--cp-2)" stroke-width="1.2"/>
   <rect x="1396" y="298.6" width="16" height="1.6" class="f-cp2"/><rect x="1462" y="384.6" width="11" height="1.6" class="f-cp2"/>
-  <path class="s-steel" stroke-width="1.6" d="M1397 299 L1412 266 M1404.5 299 L1412 283 M1397 299 H1412 M1472.4 385 L1462 356 M1472.4 385 H1462"/>
+  <path class="s-steel" stroke-width="1.6" d="M1397 299 L1412 266 M1404.5 299 L1412 283 M1397 299 H1412 M1472.5 385 L1462 356 M1472.5 385 H1462"/>
   <rect x="1414" y="210" width="46" height="266" fill="url(#lights3)" class="lit"/>
   <rect x="1412" y="194" width="50" height="12" class="f-cp"/>
   <use href="#lgRio" x="1416" y="195.6" width="42" height="9.05" fill="var(--rio)"/>
@@ -80,35 +80,35 @@
 <!-- The Palace Tower, 108 St Georges Terrace: green glass in a stepped front, each bay topping out a little
      higher, up to the pale aluminium core and the mast; the old Palace Hotel kept at its foot -->
 <g id="towerPalace">
-  <path class="f-pal" d="M1482 480 V266 L1489.2 260 V480 Z"/>
-  <path class="f-pal3" d="M1489.2 480 V256 L1496.4 250 V480 Z"/>
-  <path class="f-pal" d="M1496.4 480 V246 L1503.6 240 V480 Z"/>
-  <path class="f-pal3" d="M1503.6 480 V236 L1510.8 230 V480 Z"/>
-  <path class="f-pal" d="M1510.8 480 V226 L1518 220 V480 Z"/>
-  <path fill="url(#palG)" d="M1482 480 V266 L1489.2 260 V256 L1496.4 250 V246 L1503.6 240 V236 L1510.8 230 V226 L1518 220 V480 Z"/>
-  <path d="M1489.2 260 V480 M1496.4 250 V480 M1503.6 240 V480 M1510.8 230 V480" stroke="var(--pal-line)" stroke-width="1.2"/><path fill="url(#gloss)" d="M1482 480 V266 L1518 220 V480 Z"/>
-  <path d="M1482 266 L1489.2 260 V256 L1496.4 250 V246 L1503.6 240 V236 L1510.8 230 V226 L1518 220" fill="none" stroke="var(--pal-clad)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path class="f-pal" d="M1482 480 V266 L1489 260 V480 Z"/>
+  <path class="f-pal3" d="M1489 480 V256 L1496.5 250 V480 Z"/>
+  <path class="f-pal" d="M1496.5 480 V246 L1503.5 240 V480 Z"/>
+  <path class="f-pal3" d="M1503.5 480 V236 L1511 230 V480 Z"/>
+  <path class="f-pal" d="M1511 480 V226 L1518 220 V480 Z"/>
+  <path fill="url(#palG)" d="M1482 480 V266 L1489 260 V256 L1496.5 250 V246 L1503.5 240 V236 L1511 230 V226 L1518 220 V480 Z"/>
+  <path d="M1489 260 V480 M1496.5 250 V480 M1503.5 240 V480 M1511 230 V480" stroke="var(--pal-line)" stroke-width="1.2"/><path fill="url(#gloss)" d="M1482 480 V266 L1518 220 V480 Z"/>
+  <path d="M1482 266 L1489 260 V256 L1496.5 250 V246 L1503.5 240 V236 L1511 230 V226 L1518 220" fill="none" stroke="var(--pal-clad)" stroke-width="1.4" stroke-linejoin="round"/>
   <rect x="1484" y="270" width="33" height="190" fill="url(#lights3)" class="lit"/>
   <rect class="desk" id="deskPalace" x="1497.6" y="395" width="4.8" height="3.6"/>
   <path class="f-grey" d="M1518 480 V214 L1528 205 V480 Z"/>
-  <path fill="var(--pal-clad)" d="M1518 480 V214 L1521.6 210.8 V480 Z"/>
+  <path fill="var(--pal-clad)" d="M1518 480 V214 L1521.5 211 V480 Z"/>
   <path d="M1518 236 h10 M1518 300 h10 M1518 364 h10 M1518 428 h10" stroke="var(--cp-2)" stroke-width=".8"/>
-  <path d="M1525.6 206 V160" stroke="var(--steel)" stroke-width="1.6"/>
-  <path d="M1525.6 206 V190" stroke="var(--steel)" stroke-width="3"/>
-  <path d="M1523 182 h5.2 M1523.6 172 h4" stroke="var(--steel)" stroke-width="1.1"/>
+  <path d="M1525.5 206 V160" stroke="var(--steel)" stroke-width="1.6"/>
+  <path d="M1525.5 206 V190" stroke="var(--steel)" stroke-width="3"/>
+  <path d="M1523 182 h5 M1523.5 172 h4" stroke="var(--steel)" stroke-width="1.1"/>
   <circle class="blink" cx="1525.6" cy="158" r="1.5" fill="#FF5A5A"/>
   <rect x="1478" y="458" width="30" height="22" fill="var(--heritage)"/>
   <rect x="1478" y="456" width="30" height="2.6" fill="var(--heritage-2)"/>
   <path d="M1480 451 h8 v5 h-8z" fill="var(--heritage)"/><path d="M1479 451 q5 -5 10 0z" fill="var(--copper)"/>
   <path d="M1482 466 v-3 a1.6 1.6 0 0 1 3.2 0 v3 z M1489 466 v-3 a1.6 1.6 0 0 1 3.2 0 v3 z M1496 466 v-3 a1.6 1.6 0 0 1 3.2 0 v3 z M1503 466 v-3 a1.6 1.6 0 0 1 3.2 0 v3 z M1482 474 v-3 a1.6 1.6 0 0 1 3.2 0 v3 z M1489 474 v-3 a1.6 1.6 0 0 1 3.2 0 v3 z M1496 474 v-3 a1.6 1.6 0 0 1 3.2 0 v3 z M1503 474 v-3 a1.6 1.6 0 0 1 3.2 0 v3 z" fill="var(--heritage-2)"/>
-  <path d="M1478 467.4 h30" stroke="var(--heritage-2)" stroke-width="1"/>
+  <path d="M1478 467.5 h30" stroke="var(--heritage-2)" stroke-width="1"/>
 </g>
 <!-- Allendale Square: an aluminium tower turned 45 degrees to the Terrace, so a corner faces the river and
      each face steps back in a sawtooth of window bays -->
 <g>
   <path class="f-cp" d="M1544 480 V318 L1566 313 V480 Z"/><path class="f-cp2" d="M1566 480 V313 L1588 318 V480 Z"/>
   <path fill="url(#cpBand)" d="M1544 480 V318 L1566 313 L1588 318 V480 Z"/>
-  <path d="M1549.5 317 V480 M1555 315.6 V480 M1560.5 314.4 V480 M1571.5 314.4 V480 M1577 315.6 V480 M1582.5 317 V480" stroke="var(--cp-2)" stroke-width="1"/>
+  <path d="M1549.5 317 V480 M1555 315.5 V480 M1560.5 314.5 V480 M1571.5 314.5 V480 M1577 315.5 V480 M1582.5 317 V480" stroke="var(--cp-2)" stroke-width="1"/>
   <path d="M1566 313 V480" stroke="var(--cp)" stroke-width="1.4"/>
   <path d="M1544 318 L1566 313 L1588 318" fill="none" stroke="var(--cp-2)" stroke-width="1.6"/>
   <path class="f-cp2" d="M1556 315 V307 H1576 V315 L1566 313 Z"/><path d="M1556 310 h20" stroke="var(--cp-pin)" stroke-width=".9"/>
@@ -123,7 +123,7 @@
   <path d="M1603 306 v10 M1609 306 v10 M1615 306 v10 M1621 306 v10 M1627 306 v10 M1633 306 v10" stroke="var(--cream)" stroke-width=".7"/>
   <rect x="1596.6" y="304" width="40.8" height="2.6" rx="1" class="f-cream"/><rect x="1596.6" y="315" width="40.8" height="2.2" rx="1" class="f-cream2"/>
   <rect x="1609" y="297" width="16" height="7" class="f-cream2"/>
-  <path d="M1617 297 V274 M1614.6 286 h4.8" stroke="var(--steel)" stroke-width="1"/><circle class="blink" cx="1617" cy="273" r="1.4" fill="#FF5A5A"/>
+  <path d="M1617 297 V274 M1614.5 286 h5" stroke="var(--steel)" stroke-width="1"/><circle class="blink" cx="1617" cy="273" r="1.4" fill="#FF5A5A"/>
   <rect x="1598" y="306" width="38" height="10" rx="2" fill="var(--lit)" class="lit" opacity=".8"/>
   <rect x="1603" y="322" width="28" height="150" fill="url(#lights2)" class="lit"/>
 </g>
@@ -136,7 +136,7 @@
   <path d="M1647 469 V480 M1656 469 V480 M1665 469 V480 M1674 469 V480 M1683 469 V480 M1689 469 V480" stroke="var(--halo)" stroke-width="1.3"/>
   <path d="M1644 418 V469 M1690 418 V469" stroke="var(--halo)" stroke-width="1.6"/>
   <rect x="1642" y="415.6" width="50" height="3" class="f-white"/><rect x="1642" y="467.6" width="50" height="2" class="f-white"/>
-  <path d="M1652 415.6 v-4 M1667 415.6 v-4 M1682 415.6 v-4" stroke="var(--halo)" stroke-width="1"/><rect x="1648" y="409.6" width="38" height="2" class="f-white"/>
+  <path d="M1652 415.5 v-4 M1667 415.5 v-4 M1682 415.5 v-4" stroke="var(--halo)" stroke-width="1"/><rect x="1648" y="409.6" width="38" height="2" class="f-white"/>
 </g>
 <!-- The foreshore: the trees of the Esplanade and the Supreme Court Gardens -->
 <use href="#tree" transform="translate(1404 481) scale(.55)"/><use href="#tree" transform="translate(1536 481) scale(.6)"/><use href="#tree" transform="translate(1594 481) scale(.5)"/><use href="#tree" transform="translate(1640 481) scale(.62)"/><use href="#palm" transform="translate(1764 481) scale(.6)"/>
@@ -163,17 +163,17 @@
 <rect x="1180" y="477.4" width="740" height="1.4" fill="var(--stone)"/>
 <!-- Optus Stadium, straight on like every building here: the white fabric roof on its masts, the glazed stand, bronze
      planks, the sign, and the row of white arches along the foot. Ground at 0; .stad in core.css puts it on the river. -->
-<defs><clipPath id="stadC"><path d="M-79 -25 H79 Q80.8 -25 80.4 -23.2 L77 -6 H-77 L-80.4 -23.2 Q-80.8 -25 -79 -25 Z"/></clipPath><radialGradient id="stadG"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".3"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></radialGradient>
+<defs><clipPath id="stadC"><path d="M-79 -25 H79 Q81 -25 80.5 -23 L77 -6 H-77 L-80.5 -23 Q-81 -25 -79 -25 Z"/></clipPath><radialGradient id="stadG"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".3"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></radialGradient>
 <g id="optus" fill="none">
   <ellipse class="lit" fill="url(#stadG)" cy="-12" rx="112" ry="46"/>
-  <path fill="var(--stad-gl)" d="M-75 -24 L-78 -28.4 Q 0 -37.4 78 -28.4 L75 -24 Z"/><path class="lit" d="M-74 -26.4 H74" stroke="var(--lit)" stroke-width="2.6"/><path d="M-74 -26.4 H74" stroke="var(--steel)" stroke-width="3.6" stroke-dasharray=".4 3.4" opacity=".5"/><path d="M-76 -28 H76" stroke="var(--steel)" stroke-width=".5" opacity=".5"/>
-  <path fill="var(--halo)" d="M-80 -29.4 Q 0 -46.2 80 -29.4 L 78.6 -28.2 Q 0 -37.2 -78.6 -28.2 Z"/><path fill="var(--steel)" opacity=".14" d="M-79.4 -28.8 Q 0 -41.6 79.4 -28.8 L 78.6 -28.2 Q 0 -37.2 -78.6 -28.2 Z"/>
-  <path d="M-75 -29.6 V-28.5 M-67.5 -31 V-29.3 M-60 -32.3 V-30.1 M-52.5 -33.4 V-30.7 M-45 -34.3 V-31.3 M-37.5 -35.2 V-31.7 M-30 -35.8 V-32.1 M-22.5 -36.3 V-32.4 M-15 -36.7 V-32.6 M-7.5 -36.9 V-32.8 M0 -37 V-32.8 M7.5 -36.9 V-32.8 M15 -36.7 V-32.6 M22.5 -36.3 V-32.4 M30 -35.8 V-32.1 M37.5 -35.2 V-31.7 M45 -34.3 V-31.3 M52.5 -33.4 V-30.7 M60 -32.3 V-30.1 M67.5 -31 V-29.3 M75 -29.6 V-28.5" stroke="var(--steel)" stroke-width=".35" opacity=".45"/><path d="M-64.8 -30 L-60.8 -24.8 L-56.8 -30 M-49.6 -31.2 L-45.6 -24.8 L-41.6 -31.2 M-34.4 -32.1 L-30.4 -24.8 L-26.4 -32.1 M-19.2 -32.6 L-15.2 -24.8 L-11.2 -32.6 M-4 -32.8 L0 -24.8 L4 -32.8 M11.2 -32.6 L15.2 -24.8 L19.2 -32.6 M26.4 -32.1 L30.4 -24.8 L34.4 -32.1 M41.6 -31.2 L45.6 -24.8 L49.6 -31.2 M56.8 -30 L60.8 -24.8 L64.8 -30" stroke="var(--halo)" stroke-width="1.1" stroke-linejoin="round"/>
-  <path fill="var(--optus)" d="M-79 -25 H79 Q80.8 -25 80.4 -23.2 L77 -6 H-77 L-80.4 -23.2 Q-80.8 -25 -79 -25 Z"/>
-  <g clip-path="url(#stadC)" stroke-width="2"><path d="M-80 -23.7 H80 M-145 -15.7 H80 M-90 -9.7 H80" stroke="var(--optus-2)" stroke-dasharray="26 34 40 18"/><path d="M-154 -19.7 H80 M-99 -13.7 H80" stroke="var(--optus-2)" stroke-dasharray="18 44 30 22" opacity=".6"/><path d="M-117 -21.7 H80 M-108 -17.7 H80 M-136 -11.7 H80 M-127 -7.7 H80" stroke="var(--optus-3)" stroke-dasharray="34 22 16 40"/></g>
-  <path class="sunlit" d="M-79 -25 H79 Q80.8 -25 80.4 -23.2 L77 -6 H-77 L-80.4 -23.2 Q-80.8 -25 -79 -25 Z"/>
+  <path fill="var(--stad-gl)" d="M-75 -24 L-78 -28.5 Q 0 -37.5 78 -28.5 L75 -24 Z"/><path class="lit" d="M-74 -26.5 H74" stroke="var(--lit)" stroke-width="2.6"/><path d="M-74 -26.5 H74" stroke="var(--steel)" stroke-width="3.6" stroke-dasharray=".4 3.4" opacity=".5"/><path d="M-76 -28 H76" stroke="var(--steel)" stroke-width=".5" opacity=".5"/>
+  <path fill="var(--halo)" d="M-80 -29.5 Q 0 -46 80 -29.5 L 78.5 -28 Q 0 -37 -78.5 -28 Z"/><path fill="var(--steel)" opacity=".14" d="M-79.5 -29 Q 0 -41.5 79.5 -29 L 78.5 -28 Q 0 -37 -78.5 -28 Z"/>
+  <path d="M-75 -29.5 V-28.5 M-67.5 -31 V-29.5 M-60 -32.5 V-30 M-52.5 -33.5 V-30.5 M-45 -34.5 V-31.5 M-37.5 -35 V-31.5 M-30 -36 V-32 M-22.5 -36.5 V-32.5 M-15 -36.5 V-32.5 M-7.5 -37 V-33 M0 -37 V-33 M7.5 -37 V-33 M15 -36.5 V-32.5 M22.5 -36.5 V-32.5 M30 -36 V-32 M37.5 -35 V-31.5 M45 -34.5 V-31.5 M52.5 -33.5 V-30.5 M60 -32.5 V-30 M67.5 -31 V-29.5 M75 -29.5 V-28.5" stroke="var(--steel)" stroke-width=".35" opacity=".45"/><path d="M-65 -30 L-61 -25 L-57 -30 M-49.5 -31 L-45.5 -25 L-41.5 -31 M-34.5 -32 L-30.5 -25 L-26.5 -32 M-19 -32.5 L-15 -25 L-11 -32.5 M-4 -33 L0 -25 L4 -33 M11 -32.5 L15 -25 L19 -32.5 M26.5 -32 L30.5 -25 L34.5 -32 M41.5 -31 L45.5 -25 L49.5 -31 M57 -30 L61 -25 L65 -30" stroke="var(--halo)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path fill="var(--optus)" d="M-79 -25 H79 Q81 -25 80.5 -23 L77 -6 H-77 L-80.5 -23 Q-81 -25 -79 -25 Z"/>
+  <g clip-path="url(#stadC)" stroke-width="2"><path d="M-80 -23.5 H80 M-145 -15.5 H80 M-90 -9.5 H80" stroke="var(--optus-2)" stroke-dasharray="26 34 40 18"/><path d="M-154 -19.5 H80 M-99 -13.5 H80" stroke="var(--optus-2)" stroke-dasharray="18 44 30 22" opacity=".6"/><path d="M-117 -21.5 H80 M-108 -17.5 H80 M-136 -11.5 H80 M-127 -7.5 H80" stroke="var(--optus-3)" stroke-dasharray="34 22 16 40"/></g>
+  <path class="sunlit" d="M-79 -25 H79 Q81 -25 80.5 -23 L77 -6 H-77 L-80.5 -23 Q-81 -25 -79 -25 Z"/>
   <path fill="var(--optus-3)" d="M-77 -6 H77 V0 H-77 Z"/><path class="lit" d="M-75 -2.6 H75" stroke="var(--lit)" stroke-width="3.4" stroke-dasharray="4.4 1.2"/>
-  <path d="M-77 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 c 0 -9.2 11 -9.2 11 0 M-79 -5.8 H79" stroke="var(--halo)" stroke-width="1"/>
+  <path d="M-77 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 c 0 -9 11 -9 11 0 M-79 -6 H79" stroke="var(--halo)" stroke-width="1"/>
   <g transform="translate(-35.9 -37.8) scale(.066)" stroke-width="15"><path stroke="#fff" d="M85.5 340 a20.5 19.5 0 1 0 41 0 a20.5 19.5 0 1 0 -41 0 M149 367 V320.5 H166 a12.5 12.5 0 0 1 0 25 H149 M191 320 H240 M215.5 320 V367 M252 312 V342 a17.5 17.5 0 0 0 35 0 V312 M342 326 C 336 319 327 317 320 318 C 308 320 306 331 315 334 L 332 340 C 343 345 341 357 330 359 C 319 361 309 358 304 351 M428 326 C 422 319 413 317 406 318 C 394 320 392 331 401 334 L 418 340 C 429 345 427 357 416 359 C 405 361 395 358 390 351 M438 320 H487 M462.5 320 V367 M489 367 L508 319 H511 L530 367 M497 354 H522 M552 320 H565 a20 20 0 0 1 0 40 H552 Z M610 312 V367 M637 312 V342 a17.5 17.5 0 0 0 35 0 V312 M698.5 367 V320 L721 349 L743 320 V367"/>
   <path stroke="#FFC23A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M833 278 C 826 298 820 318 820 332 C 820 347 832 350 845 338 C 858 326 864 318 867 307 C 862 336 860 366 864 398 M893 345 C 912 344 922 332 912 325 C 900 318 884 336 886 352 C 889 376 935 374 966 354 C 986 340 994 322 984 318 C 972 315 970 332 980 342 C 996 354 1000 372 986 380 C 978 384 970 378 972 370"/></g>
   <path d="M-84 0 H84" stroke="var(--stone)" stroke-width="1.4"/>
@@ -183,20 +183,20 @@
 <g fill="none" transform="translate(-8 0)">
   <path d="M1806 472 H1850" stroke="var(--grey-b)" stroke-width="1.4"/>
   <path d="M1817 472 Q 1829 432 1841 472 M1806 472 Q 1811.5 459 1817 472" stroke="var(--halo)" stroke-width="1.7"/>
-  <path d="M1819.4 472 Q 1830 441 1839 472" stroke="var(--steel)" stroke-width="1.2"/>
-  <path d="M1822 472 V459 M1826 472 V453.4 M1830 472 V452.4 M1834 472 V455.6" stroke="var(--halo)" stroke-width=".4" opacity=".8"/>
+  <path d="M1819.5 472 Q 1830 441 1839 472" stroke="var(--steel)" stroke-width="1.2"/>
+  <path d="M1822 472 V459 M1826 472 V453.5 M1830 472 V452.5 M1834 472 V455.5" stroke="var(--halo)" stroke-width=".4" opacity=".8"/>
 </g>
 <path d="M1200 486 h40 M1290 494 h56 M1420 488 h30 M1700 494 h60 M1820 486 h44" stroke="var(--water-hi)" stroke-width="2" stroke-linecap="round"/>
 <!-- The Bell Tower: a glass spire on a steel axle, its lower third wrapped in two copper sails -->
 <g>
-  <path fill="var(--bell)" d="M1780.6 486 L1801.4 486 L1792.2 334 L1789.8 334 Z"/>
-  <path fill="url(#bellG)" d="M1780.6 486 L1801.4 486 L1792.2 334 L1789.8 334 Z"/>
-  <path fill="var(--bell-2)" opacity=".55" d="M1791 486 L1801.4 486 L1792.2 334 L1791 334 Z"/>
-  <path d="M1791 330 V486 M1786 486 L1790.4 334 M1796 486 L1791.6 334" stroke="var(--g-pale)" stroke-width=".9"/>
+  <path fill="var(--bell)" d="M1780.5 486 L1801.5 486 L1792 334 L1790 334 Z"/>
+  <path fill="url(#bellG)" d="M1780.5 486 L1801.5 486 L1792 334 L1790 334 Z"/>
+  <path fill="var(--bell-2)" opacity=".55" d="M1791 486 L1801.5 486 L1792 334 L1791 334 Z"/>
+  <path d="M1791 330 V486 M1786 486 L1790.5 334 M1796 486 L1791.5 334" stroke="var(--g-pale)" stroke-width=".9"/>
   <path d="M1791 334 V318" stroke="var(--steel)" stroke-width="1"/>
-  <path class="f-copper" d="M1785 487 C 1770 472 1764 452 1767.6 428 C 1775 440 1782 460 1789 484 Z"/>
-  <path class="f-copper2" d="M1797 487 C 1812 472 1818 452 1814.4 428 C 1807 440 1800 460 1793 484 Z"/>
-  <path d="M1769.6 440 C 1774 456 1780 470 1786 480 M1812.4 440 C 1808 456 1802 470 1796 480" stroke="var(--flame)" stroke-width=".9" fill="none" opacity=".55"/>
+  <path class="f-copper" d="M1785 487 C 1770 472 1764 452 1767.5 428 C 1775 440 1782 460 1789 484 Z"/>
+  <path class="f-copper2" d="M1797 487 C 1812 472 1818 452 1814.5 428 C 1807 440 1800 460 1793 484 Z"/>
+  <path d="M1769.5 440 C 1774 456 1780 470 1786 480 M1812.5 440 C 1808 456 1802 470 1796 480" stroke="var(--flame)" stroke-width=".9" fill="none" opacity=".55"/>
   <rect x="1770" y="485" width="42" height="3.4" class="f-plaza"/>
 </g>
 <g>
@@ -205,15 +205,15 @@
 </g>
 <!-- Elizabeth Quay: Spanda's nested white arcs on the point, a Transperth ferry coming in, yachts out on the river -->
 <g>
-  <path d="M1667 490 Q 1675.5 449 1684 490 M1670 490 Q 1675.5 460 1681 490 M1672.4 490 Q 1675.5 470 1678.6 490" fill="none" stroke="var(--halo)" stroke-width="1.2"/>
+  <path d="M1667 490 Q 1675.5 449 1684 490 M1670 490 Q 1675.5 460 1681 490 M1672.5 490 Q 1675.5 470 1678.5 490" fill="none" stroke="var(--halo)" stroke-width="1.2"/>
   <!-- The Transperth ferry, side on like the bus: a long low cabin on a white hull, raked bow, green band, life rafts on top -->
   <g transform="translate(1725 497)" fill="none">
-    <path fill="var(--halo)" d="M-34 -6.4 L-29.6 -6.4 C-28.4 -10 -25.8 -13.6 -20.6 -13.6 H29 Q30.4 -13.6 30.6 -12.2 L31.4 0 H-29.6 C -31.8 -1.6 -33.4 -4 -34 -6.4 Z"/>
-    <path fill="#0E8345" d="M-19.4 -6 H31 L31.2 -2.6 H-22.4 Z"/><path fill="var(--hi-screen)" d="M-26.6 -7.4 L-23.2 -11.6 H-19.6 V-7.4 Z M-18.9 -7.4 v-4.2 h3.9 v4.2 z M-14.3 -7.4 v-4.2 h3.9 v4.2 z M-9.7 -7.4 v-4.2 h3.9 v4.2 z M-5.1 -7.4 v-4.2 h3.9 v4.2 z M5.7 -7.4 v-4.2 h3.9 v4.2 z M10.3 -7.4 v-4.2 h3.9 v4.2 z M14.9 -7.4 v-4.2 h3.9 v4.2 z M19.5 -7.4 v-4.2 h3.9 v4.2 z M24.1 -7.4 v-4.2 h3.9 v4.2 z M.2 -11.6 h4 v9 h-4 z"/><path class="lit" fill="var(--lit)" d="M-26.6 -7.4 L-23.2 -11.6 H-19.6 V-7.4 Z M-18.9 -7.4 v-4.2 h3.9 v4.2 z M-14.3 -7.4 v-4.2 h3.9 v4.2 z M-9.7 -7.4 v-4.2 h3.9 v4.2 z M-5.1 -7.4 v-4.2 h3.9 v4.2 z M5.7 -7.4 v-4.2 h3.9 v4.2 z M10.3 -7.4 v-4.2 h3.9 v4.2 z M14.9 -7.4 v-4.2 h3.9 v4.2 z M19.5 -7.4 v-4.2 h3.9 v4.2 z M24.1 -7.4 v-4.2 h3.9 v4.2 z"/>
-    <path d="M2.2 -11.6 V-2.6" stroke="var(--halo)" stroke-width=".5"/><path d="M-33.6 -6.2 H-19.4 M-28.6 -1.9 H32.4" stroke="#1C2430" stroke-width=".6"/><path fill="#1C2430" d="M-30.4 -.7 H31.4 V0 H-29.6 Z"/>
-    <path fill="#0F1E2A" opacity=".14" d="M-22 -13.6 H29 L29.6 -12.8 H-24 Z"/>
+    <path fill="var(--halo)" d="M-34 -6.5 L-29.5 -6.5 C-28.5 -10 -26 -13.5 -20.5 -13.5 H29 Q30.5 -13.5 30.5 -12 L31.5 0 H-29.5 C -32 -1.6 -33.5 -4 -34 -6.5 Z"/>
+    <path fill="#0E8345" d="M-19.5 -6 H31 L31 -2.6 H-22.5 Z"/><path fill="var(--hi-screen)" d="M-26.5 -7.5 L-23 -11.5 H-19.5 V-7.5 Z M-19 -7.5 v-4 h3.9 v4 z M-14.5 -7.5 v-4 h3.9 v4 z M-9.5 -7.5 v-4 h3.9 v4 z M-5 -7.5 v-4 h3.9 v4 z M5.5 -7.5 v-4 h3.9 v4 z M10.5 -7.5 v-4 h3.9 v4 z M15 -7.5 v-4 h3.9 v4 z M19.5 -7.5 v-4 h3.9 v4 z M24 -7.5 v-4 h3.9 v4 z M.2 -11.5 h4 v9 h-4 z"/><path class="lit" fill="var(--lit)" d="M-26.5 -7.5 L-23 -11.5 H-19.5 V-7.5 Z M-19 -7.5 v-4 h3.9 v4 z M-14.5 -7.5 v-4 h3.9 v4 z M-9.5 -7.5 v-4 h3.9 v4 z M-5 -7.5 v-4 h3.9 v4 z M5.5 -7.5 v-4 h3.9 v4 z M10.5 -7.5 v-4 h3.9 v4 z M15 -7.5 v-4 h3.9 v4 z M19.5 -7.5 v-4 h3.9 v4 z M24 -7.5 v-4 h3.9 v4 z"/>
+    <path d="M2.2 -11.5 V-2.6" stroke="var(--halo)" stroke-width=".5"/><path d="M-33.5 -6 H-19.5 M-28.5 -1.9 H32.5" stroke="#1C2430" stroke-width=".6"/><path fill="#1C2430" d="M-30.5 -.7 H31.5 V0 H-29.5 Z"/>
+    <path fill="#0F1E2A" opacity=".14" d="M-22 -13.5 H29 L29.5 -13 H-24 Z"/>
     <use href="#tpDisc" transform="translate(6.4 -5.6) scale(.0125)" fill="#fff"/><use href="#tpWord" transform="translate(6.4 -5.6) scale(.0125)" fill="#fff"/>
-    <path fill="#E8BC4A" d="M9 -15.2 h4.6 v1.5 h-4.6 z M14.4 -15.2 h4.6 v1.5 h-4.6 z M19.8 -15.2 h4.6 v1.5 h-4.6 z"/><path fill="var(--halo)" d="M-14 -13.6 l.5 -1.7 h3 l.5 1.7 z"/><path d="M-7 -13.6 V-18 M-8.6 -16.4 H-5.4" stroke="var(--steel)" stroke-width=".6"/><circle cx="-7" cy="-18.2" r=".7" class="f-lit"/>
+    <path fill="#E8BC4A" d="M9 -15 h4.5 v1.5 h-4.5 z M14.5 -15 h4.5 v1.5 h-4.5 z M20 -15 h4.5 v1.5 h-4.5 z"/><path fill="var(--halo)" d="M-14 -13.5 l.5 -1.7 h3 l.5 1.7 z"/><path d="M-7 -13.5 V-18 M-8.5 -16.5 H-5.5" stroke="var(--steel)" stroke-width=".6"/><circle cx="-7" cy="-18.2" r=".7" class="f-lit"/>
     <path d="M-38 .4 q 3 -1.4 6 -.2 M32 .2 q 5 -1.6 10 .4" stroke="var(--halo)" stroke-width=".8" stroke-linecap="round" opacity=".8"/>
   </g>
   <use href="#yacht" transform="translate(1398 497)"/><use href="#yacht" transform="translate(1872 498) scale(-.8 .8)"/><use href="#yacht" transform="translate(1238 496) scale(.7)"/>

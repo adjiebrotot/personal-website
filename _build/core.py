@@ -33,15 +33,15 @@ SCRIPTS = ['layers', 'journey']
 # The drawings each page carries, in the order they are painted.
 DRAWINGS = {
     'index.html': ['sky', 'kit', 'kit-home', 'jakarta-far', 'perth-far', 'monas', 'jakarta', 'perth', 'bundaran'],
-    'about/index.html': ['sky', 'kit', 'traffic', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'badges'],
-    'id/about/index.html': ['sky', 'kit', 'traffic', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'badges'],
+    'about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
+    'id/about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
     '404.html': ['sky', 'kit', 'traffic', 'station'],
 }
 # The plane, the buses and the trains are the site owner's own branded designs, drawn in index.html. Other pages borrow
 # them from there as they are, by data-k: never redraw, restyle or replace one.
 VEHICLES = {
-    'about/index.html': ['tpTrain', '#crH', '#crM', 'n700', 'tj', 'tpBus', 'sia'],
-    'id/about/index.html': ['tpTrain', '#crH', '#crM', 'n700', 'tj', 'tpBus', 'sia'],
+    'about/index.html': ['tpTrain', '#crH', '#crM', 'tj', 'tpBus', 'sia'],
+    'id/about/index.html': ['tpTrain', '#crH', '#crM', 'tj', 'tpBus', 'sia'],
     '404.html': ['tpTrain'],
 }
 INDENT = '    '
@@ -67,9 +67,10 @@ def num(v):
 
 # Attributes always in this order: gzip then finds the same run of bytes in one shape after another. Any fixed order
 # works; this one came out smallest.
-ORDER = {a: i for i, a in enumerate(
-    'font-size data-k x2 href d height width ry x transform y r stroke-dasharray cx x1 viewBox y1 y2 id cy fill '
-    'stroke-width class stroke-linecap rx style stroke-linejoin text-anchor stroke opacity font-weight'.split())}
+ORDER = {a: i for i, a in enumerate((
+    'patternUnits x2 href viewBox height y1 font-size d width offset x transform rx r y y2 x1 '
+    'stroke-dasharray id stroke-linecap letter-spacing stroke-linejoin fill stroke-width stroke class '
+    'text-anchor style opacity cy ry stop-color fill-opacity fill-rule cx data-k font-family font-weight').split())}
 
 
 def colours(text):
@@ -97,11 +98,28 @@ def shorten(svg):
     return re.sub(r'<(\w+)((?:\s+[\w:-]+="[^"]*")+)\s*(/?)>', tag, svg)
 
 
+def straight(x, y, v):
+    """Is this curve a line: both handles on it, and between its ends?"""
+    dx, dy = v[4] - x, v[5] - y
+    return all(abs((a - x) * dy - (b - y) * dx) < 1e-6 and min(0, dx) - 1e-6 <= a - x <= max(0, dx) + 1e-6
+               and min(0, dy) - 1e-6 <= b - y <= max(0, dy) + 1e-6 for a, b in (v[:2], v[2:4]))
+
+
 def short(d):
-    """A path in as few bytes as it takes: relative steps, one decimal, no spare spaces."""
+    """A path in as few bytes as it takes: each step from where it stands or from the origin, whichever is shorter (a tie
+    stays relative, which repeats better), one decimal, no spare spaces."""
     tok = re.findall(r'[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)', d)
     out, last, i, c = '', '', 0, 'M'
     x = y = sx = sy = 0.0
+
+    def join(numbers, arc):
+        s = ''
+        for k, n in enumerate(numbers):
+            # No space before a minus, nor before a dot when the number in front already has one: 1.5.5 is 1.5 and .5.
+            # An arc's two flags are one digit each, so nothing need part them from what follows.
+            tight = not s or n[0] == '-' or (arc and k in (4, 5)) or (n[0] == '.' and '.' in re.split(r'[ -]', s)[-1])
+            s += n if tight else ' ' + n
+        return s
     while i < len(tok):
         if tok[i].isalpha():
             c, i = tok[i], i + 1
@@ -115,18 +133,23 @@ def short(d):
         if c.islower():
             v = [a + b for a, b in zip(v, at)]
         v = [round(a, 1) for a in v]
+        # Traced logos are full of curves that run dead straight.
+        if up == 'C' and straight(x, y, v):
+            up, v, at = 'L', v[4:], at[4:]
+            if v == [round(x, 1), round(y, 1)]:
+                continue
         if up == 'L' and v[1] == round(y, 1):
             up, v, at = 'H', v[:1], [x]
         elif up == 'L' and v[0] == round(x, 1):
             up, v, at = 'V', v[1:], [y]
-        cmd = up if up == 'M' else up.lower()
-        s = ''
-        for a, b in zip(v, at):
-            n = num(a if up == 'M' else a - b)
-            # No space before a minus, nor before a dot when the number in front already has one: 1.5.5 is 1.5 and .5
-            s += n if not s or n[0] == '-' or (n[0] == '.' and '.' in re.split(r'[ -]', s)[-1]) else ' ' + n
-        out += (s if s[0] == '-' else ' ' + s) if cmd == last else cmd + s
-        last = cmd
+        ways = []
+        for cmd, numbers in ((up.lower(), [a - b for a, b in zip(v, at)]), (up, v)):
+            s = join([num(n) for n in numbers], up == 'A')
+            follows = cmd == last or cmd + last in ('lm', 'LM')
+            ways.append(((s if s[0] == '-' else ' ' + s) if follows else cmd + s, cmd))
+        # The first step of a path is a place. After that an absolute step has to save a few bytes: relative ones repeat.
+        s, last = ways[1] if not out or len(ways[1][0]) + (0 if up == 'M' else 3) < len(ways[0][0]) else ways[0]
+        out += s
         if up == 'M':
             sx, sy = v
             c = 'L' if c == 'M' else 'l'

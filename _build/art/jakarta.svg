@@ -9,17 +9,17 @@
 <!-- Wisma 46: a cream stone shaft punched with small square windows, stepping in once; on top, a blue
      glass crown that rounds up into a white openwork nib and the spire, the fountain pen -->
 <g>
-  <path fill="var(--w46-glass)" d="M215.5 182 V158 C 215.5 147 225 140 237 139.6 C 245 139.4 251 140.4 256.5 142 V182 Z"/>
-  <path fill="var(--w46-glass-2)" d="M244 182 V139.6 C 249 139.9 253 140.8 256.5 142 V182 Z"/>
-  <path fill="url(#mullH)" d="M215.5 182 V158 C 215.5 147 225 140 237 139.6 C 245 139.4 251 140.4 256.5 142 V182 Z"/>
-  <path d="M220.5 180 V158 C 220.5 151 224 146.4 229 144" stroke="#fff" stroke-width="2.4" fill="none" opacity=".3"/>
+  <path fill="var(--w46-glass)" d="M215.5 182 V158 C 215.5 147 225 140 237 139.5 C 245 139.5 251 140.5 256.5 142 V182 Z"/>
+  <path fill="var(--w46-glass-2)" d="M244 182 V139.5 C 249 140 253 141 256.5 142 V182 Z"/>
+  <path fill="url(#mullH)" d="M215.5 182 V158 C 215.5 147 225 140 237 139.5 C 245 139.5 251 140.5 256.5 142 V182 Z"/>
+  <path d="M220.5 180 V158 C 220.5 151 224 146.5 229 144" stroke="#fff" stroke-width="2.4" fill="none" opacity=".3"/>
   <rect x="256.5" y="139" width="3.4" height="43" fill="var(--w46-nib)"/>
   <path d="M256.5 147 h3.4 M256.5 153 h3.4 M256.5 159 h3.4 M256.5 165 h3.4 M256.5 171 h3.4 M256.5 177 h3.4" stroke="var(--w46-glass-2)" stroke-width=".8"/>
-  <path fill="var(--w46-nib)" d="M231 140.4 C 243 139 252.6 133.6 259.9 125 V143 C 251 140.6 241 139.8 231 140.4 Z"/>
-  <path d="M240 139.6 L243 137.2 M246 138.8 L249 135.4 M251.4 137.4 L254.4 132.6 M256 135.4 L258.4 129.6" stroke="var(--w46-glass-2)" stroke-width=".6"/>
+  <path fill="var(--w46-nib)" d="M231 140.5 C 243 139 252.5 133.5 260 125 V143 C 251 140.5 241 140 231 140.5 Z"/>
+  <path d="M240 139.5 L243 137 M246 139 L249 135.5 M251.5 137.5 L254.5 132.5 M256 135.5 L258.5 129.5" stroke="var(--w46-glass-2)" stroke-width=".6"/>
   <circle cx="244.6" cy="138.6" r="1" fill="var(--w46-glass-2)"/><circle cx="250" cy="137" r="1.25" fill="var(--w46-glass-2)"/><circle cx="255" cy="134.6" r="1.45" fill="var(--w46-glass-2)"/>
-  <path d="M258.6 126 V108" stroke="var(--steel)" stroke-width="1.1"/>
-  <path d="M258.6 126 V117" stroke="var(--steel)" stroke-width="2.2"/>
+  <path d="M258.5 126 V108" stroke="var(--steel)" stroke-width="1.1"/>
+  <path d="M258.5 126 V117" stroke="var(--steel)" stroke-width="2.2"/>
   <circle class="blink" cx="258.6" cy="108" r="1.5" fill="#FF5A5A"/>
   <rect x="205" y="182" width="58" height="160" class="f-w46"/>
   <rect x="203" y="340" width="62" height="140" class="f-w46"/>
@@ -42,40 +42,40 @@
   <rect x="292" y="236" width="62" height="244" class="f-blue"/>
   <rect x="292" y="248" width="62" height="232" fill="url(#mullG)"/>
   <rect x="340" y="236" width="14" height="244" fill="var(--g-dark)" opacity=".4"/>
-  <path d="M304.4 248 V480 M316.8 248 V480 M329.2 248 V480" stroke="var(--mullion)" stroke-width="1.4"/>
+  <path d="M304.5 248 V480 M317 248 V480 M329 248 V480" stroke="var(--mullion)" stroke-width="1.4"/>
   <rect x="292" y="248" width="62" height="214" fill="url(#gloss)"/><rect class="sunlit" x="292" y="234" width="62" height="246"/>
   <rect x="292" y="234" width="62" height="14" fill="#21366B"/>
   <use href="#lgUob" x="297" y="236.6" width="32" height="9" fill="#fff"/>
   <rect x="292" y="252" width="62" height="226" fill="url(#lights)" class="lit"/>
   <rect x="300" y="228" width="40" height="6" fill="var(--g-dark)"/><path d="M304 228 v6 M310 228 v6 M316 228 v6 M322 228 v6 M328 228 v6 M334 228 v6" stroke="var(--mullion)" stroke-width=".8"/>
-  <path d="M346 234 V212 M343.6 222 h4.8" stroke="var(--steel)" stroke-width="1"/><circle class="blink" cx="346" cy="211" r="1.4" fill="#FF5A5A"/>
+  <path d="M346 234 V212 M343.5 222 h5" stroke="var(--steel)" stroke-width="1"/><circle class="blink" cx="346" cy="211" r="1.4" fill="#FF5A5A"/>
   <rect x="286" y="462" width="74" height="18" class="f-pale2"/><rect x="286" y="462" width="74" height="18" fill="url(#mullV)"/>
   <rect x="284" y="459.6" width="78" height="3" class="f-white"/><rect x="312" y="470" width="22" height="10" fill="var(--g-dark)" opacity=".55"/><rect x="308" y="468" width="30" height="1.8" class="f-white"/>
 </g>
 <!-- Menara BCA: a convex, finned glass face carrying the BCA sign, a taller pale spine, a darker east face
      stepping down at its corner; above, the curved glass crown rising to a lattice frame and the mast -->
 <g id="towerBca">
-  <path class="f-bcacrown" d="M426 207 C 429 190 446 172.4 466 168.8 L 484.4 168 V 200 H 426 Z"/>
-  <path fill="url(#bcaV)" d="M426 207 C 429 190 446 172.4 466 168.8 L 484.4 168 V 200 H 426 Z"/>
-  <path d="M433 204 C 437 190 451 177.6 468 174.4 L 484 173.8 M442 202 C 446 192 456 183.6 470 180.6 L 484 180" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/>
-  <path class="s-steel" stroke-width="1" d="M484.8 174.6 V196 M491 174.6 V196 M484.8 174.6 H491 M484.8 174.6 L491 180 L484.8 185.4 L491 190.8 L484.8 196 M491 174.6 L484.8 180 L491 185.4 L484.8 190.8 L491 196"/>
-  <path d="M486.4 175 V158" stroke="var(--steel)" stroke-width="1.8"/>
-  <path d="M486.4 158 V148.6" stroke="var(--steel)" stroke-width="1.1"/>
-  <path d="M486.4 151.4 h-2.6 M486.4 154.6 h-2.6 M486.4 157.8 h-2.6 M486.4 163 h2.8" stroke="var(--steel)" stroke-width=".8"/>
+  <path class="f-bcacrown" d="M426 207 C 429 190 446 172.5 466 169 L 484.5 168 V 200 H 426 Z"/>
+  <path fill="url(#bcaV)" d="M426 207 C 429 190 446 172.5 466 169 L 484.5 168 V 200 H 426 Z"/>
+  <path d="M433 204 C 437 190 451 177.5 468 174.5 L 484 174 M442 202 C 446 192 456 183.5 470 180.5 L 484 180" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/>
+  <path class="s-steel" stroke-width="1" d="M485 174.5 V196 M491 174.5 V196 M485 174.5 H491 M485 174.5 L491 180 L485 185.5 L491 191 L485 196 M491 174.5 L485 180 L491 185.5 L485 191 L491 196"/>
+  <path d="M486.5 175 V158" stroke="var(--steel)" stroke-width="1.8"/>
+  <path d="M486.5 158 V148.5" stroke="var(--steel)" stroke-width="1.1"/>
+  <path d="M486.5 151.5 h-2.6 M486.5 154.5 h-2.6 M486.5 158 h-2.6 M486.5 163 h2.8" stroke="var(--steel)" stroke-width=".8"/>
   <circle class="blink" cx="486.4" cy="148.4" r="1.5" fill="#FF5A5A"/>
-  <path class="f-bca2" d="M476.6 480 V180 H492 V196.3 H506 V480 Z"/>
-  <path fill="url(#mullH)" d="M476.6 480 V180 H492 V196.3 H506 V480 Z"/>
+  <path class="f-bca2" d="M476.5 480 V180 H492 V196.5 H506 V480 Z"/>
+  <path fill="url(#mullH)" d="M476.5 480 V180 H492 V196.5 H506 V480 Z"/>
   <rect x="458" y="176" width="18.6" height="304" class="f-bcaspine"/>
   <rect x="458" y="176" width="18.6" height="304" fill="url(#mullH)"/>
-  <path d="M458.4 176 V480" stroke="#fff" stroke-width=".8" opacity=".5"/>
-  <path d="M476.6 176 V480" stroke="var(--bca-side)" stroke-width="1.2"/>
-  <path class="f-bca" d="M396 480 V209 L458 191.6 V480 Z"/>
-  <path fill="url(#bcaFinV)" d="M396 480 V209 L458 191.6 V480 Z"/>
-  <path fill="var(--bca-side)" opacity=".42" d="M396 480 V209 L401.4 207.5 V480 Z"/>
-  <path fill="var(--bca-side)" opacity=".18" d="M401.4 480 V207.5 L406 206.2 V480 Z"/>
+  <path d="M458.5 176 V480" stroke="#fff" stroke-width=".8" opacity=".5"/>
+  <path d="M476.5 176 V480" stroke="var(--bca-side)" stroke-width="1.2"/>
+  <path class="f-bca" d="M396 480 V209 L458 191.5 V480 Z"/>
+  <path fill="url(#bcaFinV)" d="M396 480 V209 L458 191.5 V480 Z"/>
+  <path fill="var(--bca-side)" opacity=".42" d="M396 480 V209 L401.5 207.5 V480 Z"/>
+  <path fill="var(--bca-side)" opacity=".18" d="M401.5 480 V207.5 L406 206 V480 Z"/>
   <rect x="410" y="210" width="3" height="270" fill="#fff" opacity=".12"/>
-  <path fill="url(#gloss)" d="M396 480 V209 L458 191.6 V480 Z"/><path class="sunlit" d="M396 480 V209 L458 191.6 V176 H492 V196.3 H506 V480 Z"/>
-  <path d="M396 209 L458 191.6 V176 H476.6 V180 H492 V196.3 H506" stroke="var(--bca-band)" stroke-width="1.2" fill="none"/>
+  <path fill="url(#gloss)" d="M396 480 V209 L458 191.5 V480 Z"/><path class="sunlit" d="M396 480 V209 L458 191.5 V176 H492 V196.5 H506 V480 Z"/>
+  <path d="M396 209 L458 191.5 V176 H476.5 V180 H492 V196.5 H506" stroke="var(--bca-band)" stroke-width="1.2" fill="none"/>
   <path d="M404 232 h22 M410 300 h16 M402 368 h24" stroke="#fff" stroke-width="1.6" opacity=".65"/>
   <rect x="396" y="466" width="110" height="14" fill="var(--bhp-lobby)" opacity=".8"/>
   <path d="M404 466 V480 M414 466 V480 M424 466 V480 M434 466 V480 M444 466 V480 M454 466 V480 M464 466 V480 M474 466 V480 M484 466 V480 M494 466 V480" stroke="var(--bca-side)" stroke-width=".8" opacity=".6"/>
@@ -86,9 +86,9 @@
 <!-- Hotel Indonesia Kempinski and Bundaran HI -->
 <!-- Hotel Indonesia: the long green-glass slab with white floor bands, the scalloped parapet, the end wall -->
 <g>
-  <path class="f-teal" d="M544 480 V414 Q 554.25 403 564.5 414 Q 574.75 403 585 414 Q 595.25 403 605.5 414 Q 615.75 403 626 414 Q 636.25 403 646.5 414 Q 656.75 403 667 414 Q 677.25 403 687.5 414 Q 697.75 403 708 414 V480 Z"/>
+  <path class="f-teal" d="M544 480 V414 Q 554 403 564.5 414 Q 575 403 585 414 Q 595 403 605.5 414 Q 616 403 626 414 Q 636 403 646.5 414 Q 657 403 667 414 Q 677 403 687.5 414 Q 698 403 708 414 V480 Z"/>
   <rect x="544" y="414" width="164" height="54" fill="url(#hiG)"/><rect x="544" y="414" width="164" height="54" fill="url(#deep)"/>
-  <path d="M544 414 Q 554.25 403 564.5 414 Q 574.75 403 585 414 Q 595.25 403 605.5 414 Q 615.75 403 626 414 Q 636.25 403 646.5 414 Q 656.75 403 667 414 Q 677.25 403 687.5 414 Q 697.75 403 708 414" fill="none" stroke="var(--hi-band)" stroke-width="1.8"/>
+  <path d="M544 414 Q 554 403 564.5 414 Q 575 403 585 414 Q 595 403 605.5 414 Q 616 403 626 414 Q 636 403 646.5 414 Q 657 403 667 414 Q 677 403 687.5 414 Q 698 403 708 414" fill="none" stroke="var(--hi-band)" stroke-width="1.8"/>
   <rect x="544" y="468" width="164" height="12" fill="var(--g-dark)" opacity=".45"/>
   <rect x="544" y="466.4" width="164" height="2" fill="var(--hi-band)"/>
   <rect x="532" y="400" width="14" height="80" class="f-cream"/>
