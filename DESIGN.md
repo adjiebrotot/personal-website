@@ -42,6 +42,8 @@ off the line.
   `.lit` is anything that only shines after dark.
 - **Real vehicles**: the plane, buses, tram and trains wear their real liveries. They are drawn once, in
   `index.html`, and the other pages borrow them (`VEHICLES` in `core.py`), so a page never has a made-up one.
+- **Flat, side on**: everything is a straight-on 2D elevation, vehicles and boats in pure side view. A photo is for
+  picking out the shape, colours and a few telling parts; don't trace it, and never bring its perspective along.
 - **Real places**: a building is drawn from the real one and named in a comment. Fill the
   distance with haze, not with invented landmarks.
 - **A stop** (about pages) is `.stop-top` (sky, pin, place, heading), a full-width `.view`, then
