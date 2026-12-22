@@ -10,8 +10,9 @@ never edit there: edit the source.
     /* @sync core */ ... /* @end core */          CSS from _build/core.css, or a script from _build/<name>.js
     <!-- @art perth --> ... <!-- @end perth -->    a drawing from _build/art/<name>.svg
 
-A drawing exists once, in _build/art/, however many pages it appears on. The copy in a page leaves
-the comments and the line breaks behind; the source keeps them.
+A drawing exists once, in _build/art/, however many pages it appears on. The copy in a page is the same
+picture without comments and line breaks, its numbers, colours and attributes in their shortest common
+form; the source stays readable.
 """
 import os
 import re
@@ -31,16 +32,16 @@ PAGES = {
 SCRIPTS = ['layers', 'journey']
 # The drawings each page carries, in the order they are painted.
 DRAWINGS = {
-    'index.html': ['sky', 'kit', 'jakarta-far', 'perth-far', 'monas', 'jakarta', 'perth', 'bundaran'],
-    'about/index.html': ['sky', 'kit', 'traffic', 'bandung', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'energy', 'perth-far', 'perth'],
-    'id/about/index.html': ['sky', 'kit', 'traffic', 'bandung', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'energy', 'perth-far', 'perth'],
+    'index.html': ['sky', 'kit', 'kit-home', 'jakarta-far', 'perth-far', 'monas', 'jakarta', 'perth', 'bundaran'],
+    'about/index.html': ['sky', 'kit', 'traffic', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'badges'],
+    'id/about/index.html': ['sky', 'kit', 'traffic', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'badges'],
     '404.html': ['sky', 'kit', 'traffic', 'station'],
 }
 # The plane, the buses and the trains are the site owner's own branded designs, drawn in index.html. Other pages borrow
 # them from there as they are, by data-k: never redraw, restyle or replace one.
 VEHICLES = {
-    'about/index.html': ['tpTrain', 'tj', 'tpBus', 'sia'],
-    'id/about/index.html': ['tpTrain', 'tj', 'tpBus', 'sia'],
+    'about/index.html': ['tpTrain', '#crH', '#crM', 'n700', 'tj', 'tpBus', 'sia'],
+    'id/about/index.html': ['tpTrain', '#crH', '#crM', 'n700', 'tj', 'tpBus', 'sia'],
     '404.html': ['tpTrain'],
 }
 INDENT = '    '
@@ -62,6 +63,38 @@ ARGS = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'S': 4, 'Q': 4, 'T': 2, 'A': 7, 
 
 def num(v):
     return re.sub(r'^(-?)0\.', r'\1.', ('%.1f' % v).rstrip('0').rstrip('.')).replace('-0', '0') or '0'
+
+
+# Attributes always in this order: gzip then finds the same run of bytes in one shape after another. Any fixed order
+# works; this one came out smallest.
+ORDER = {a: i for i, a in enumerate(
+    'font-size data-k x2 href d height width ry x transform y r stroke-dasharray cx x1 viewBox y1 y2 id cy fill '
+    'stroke-width class stroke-linecap rx style stroke-linejoin text-anchor stroke opacity font-weight'.split())}
+
+
+def colours(text):
+    """#FFFFFF is #fff, in one spelling across the CSS and the drawings. Only where a value can stand, never an id."""
+    text = re.sub(r'(?<=[:, ("])#[0-9A-Fa-f]{3,8}(?=[;, )}"]|$)', lambda m: m[0].lower(), text)
+    return re.sub(r'(?<=[:, ("])#(\w)\1(\w)\2(\w)\3(?=[;, )}"]|$)', r'#\1\2\3', text)
+
+
+def shorten(svg):
+    """The same picture in fewer bytes: short paths, numbers and colours, attributes in one order."""
+    def value(name, v):
+        if name == 'd':
+            return short(v)
+        if name in ('id', 'class', 'href') or name.startswith(('data-', 'aria-')):
+            return v
+        if name == 'style':
+            v = v.replace(': ', ':').replace('; ', ';')
+        v = colours(' ' + v)[1:]
+        # 1.200 is 1.2, 0.5 is .5, 3.0 is 3
+        return re.sub(r'(?<![\w#.])(\d*)\.(\d+)', lambda n: (n[1].lstrip('0') + '.' + n[2].rstrip('0')).rstrip('.') or '0', v)
+
+    def tag(m):
+        at = sorted(re.findall(r'\s([\w:-]+)="([^"]*)"', m[2]), key=lambda a: ORDER.get(a[0], 99))
+        return '<%s%s%s>' % (m[1], ''.join(' %s="%s"' % (n, value(n, v)) for n, v in at), m[3])
+    return re.sub(r'<(\w+)((?:\s+[\w:-]+="[^"]*")+)\s*(/?)>', tag, svg)
 
 
 def short(d):
@@ -90,7 +123,8 @@ def short(d):
         s = ''
         for a, b in zip(v, at):
             n = num(a if up == 'M' else a - b)
-            s += n if not s or n[0] == '-' else ' ' + n
+            # No space before a minus, nor before a dot when the number in front already has one: 1.5.5 is 1.5 and .5
+            s += n if not s or n[0] == '-' or (n[0] == '.' and '.' in re.split(r'[ -]', s)[-1]) else ' ' + n
         out += (s if s[0] == '-' else ' ' + s) if cmd == last else cmd + s
         last = cmd
         if up == 'M':
@@ -104,14 +138,20 @@ def lean(text, kind):
     """The published copy: comments and layout stay in the source, where people read them."""
     if kind == 'svg':
         text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
-        text = re.sub(r'(\sd=")([^"]*)"', lambda m: m.group(1) + short(m.group(2)) + '"', text)
+        text = shorten(text)
         text = re.sub(r'>\s+<', '><', text)
         return re.sub(r'\s+(?=/?>)', '', text).strip()
     text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
     if kind == 'js':
         text = re.sub(r'^\s*//.*$', '', text, flags=re.M)
+        # No spaces round = , ; : ? { } ( ) & | outside strings and regular expressions. + and - keep theirs: a + +b
+        parts = re.split(r"""('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|/(?:\\.|\[[^\]]*\]|[^/\\\[\s*])+/)""", text)
+        parts[::2] = [re.sub(r' *([=,;:?{}()&|]+) *', r'\1', p) for p in parts[::2]]
+        text = ''.join(parts)
     if kind == 'css':
+        text = ' '.join(text.split())
         text = re.sub(r' *([{};]) *', r'\1', text.replace(': ', ':').replace(', ', ',')).replace(';}', '}')
+        return colours(text)
     return '\n'.join(l.strip() for l in text.split('\n') if l.strip())
 
 
@@ -124,7 +164,7 @@ def blocks():
     out = {}
     for name in sorted(set(n for names in PAGES.values() for n in names)):
         if name in SCRIPTS:
-            out[name] = (JS % name, indent(lean(open(JS % name, encoding='utf-8').read(), 'js'), INDENT))
+            out[name] = (JS % name, lean(open(JS % name, encoding='utf-8').read(), 'js'))
             continue
         m = re.search(BLOCK % (name, name), src, re.S)
         if not m:
@@ -150,10 +190,14 @@ def element(text, start):
 
 
 def vehicles(names):
-    """The homepage's vehicles as symbols to <use> (#tpTrain and so on), with every logo and gradient they need."""
+    """The homepage's vehicles as symbols to <use> (#tpTrain and so on), with every logo and gradient they need.
+    A name with a # is one part of a vehicle, by id."""
     home = open('index.html', encoding='utf-8').read()
     out = []
     for name in names:
+        if name[0] == '#':
+            out.append(element(home, home.rindex('<', 0, home.index(' id="%s"' % name[1:]))))
+            continue
         el = element(home, home.index('<g class="kind" data-k="%s"' % name))
         out.append(re.sub(r'^<g [^>]*>', '<g id="%s">' % name, el))
     seen = 0
@@ -165,7 +209,7 @@ def vehicles(names):
                 have.add(ref)
                 at = home.index(' id="%s"' % ref)
                 out.append(element(home, home.rindex('<', 0, at)))
-    return re.sub(r'>\s+<', '><', ''.join(out))
+    return re.sub(r'>\s+<', '><', shorten(''.join(out)))
 
 
 def sync(check=False):

@@ -1,0 +1,18 @@
+<!-- Corridor 1 down the middle of Jalan Thamrin: the planted median, a raised kerb that keeps the cars out, and the bus's
+     own red lane. The stop is level with the bus floor, so its doors open onto the platform -->
+<defs><pattern id="bwKerb" width="22" height="5" y="534" patternUnits="userSpaceOnUse"><rect width="21" height="5" rx="1" fill="var(--vd)"/><rect y="3" width="21" height="2" fill="var(--vd-2)"/><rect x="8.6" y="1" width="4" height="1.8" fill="#F2C200"/></pattern>
+  <pattern id="bwGlass" width="25" height="24" x="1130" y="506" patternUnits="userSpaceOnUse"><rect width="25" height="24" fill="var(--w46-glass)" opacity=".5"/><path d="M4 0 L-2 24 H3 L9 0 Z" fill="#fff" opacity=".22"/><path d="M0 0 V24 M25 0 V24 M0 6 H25" stroke="var(--steel)" stroke-width="1.2"/></pattern></defs>
+<rect x="-1400" y="520" width="4800" height="2.4" fill="var(--vd)"/><rect x="-1400" y="532" width="4800" height="2.4" fill="var(--vd-2)"/>
+<rect x="-1400" y="538.6" width="4800" height="17" fill="var(--busway)"/><path d="M-1400 540.4 H3400 M-1400 553.6 H3400" stroke="var(--road-line)" stroke-width="1" opacity=".8"/>
+<g fill="var(--road-line)" opacity=".55" font-family="'DM Sans', sans-serif" font-weight="800" font-size="11" letter-spacing="3"><text transform="translate(500 550.4) scale(1.5 .8)">BUSWAY</text><text transform="translate(980 550.4) scale(1.5 .8)">BUSWAY</text><text transform="translate(1460 550.4) scale(1.5 .8)">BUSWAY</text><text transform="translate(20 550.4) scale(1.5 .8)">BUSWAY</text></g>
+<rect x="-1400" y="534" width="4800" height="5" fill="url(#bwKerb)"/><rect x="-1400" y="555" width="4800" height="2.6" fill="var(--vd)"/>
+<!-- The stop: Bundaran HI -->
+<g>
+  <path fill="var(--vd-2)" d="M1118 529.4 H1342 V539 H1118 Z"/><path fill="var(--vd)" d="M1116 528.4 H1344 V531 H1116 Z"/><path fill="#F2C200" d="M1130 531.4 h200 v1.4 h-200 z"/>
+  <path fill="var(--room)" opacity=".45" d="M1130 506 h200 v22.4 h-200 z"/><path class="lit" fill="var(--lit)" fill-opacity=".6" d="M1130 506 h200 v22.4 h-200 z"/>
+  <use href="#walk" transform="translate(1146 528.4)" style="--top: var(--rose)"/><use href="#walk" transform="translate(1194 528.4) scale(-1 1)" style="--top: var(--teal)"/><use href="#walk" transform="translate(1262 528.4)" style="--top: var(--flame)"/><use href="#walk" transform="translate(1314 528.4) scale(-1 1)"/>
+  <rect x="1130" y="506" width="200" height="22.4" fill="url(#bwGlass)"/>
+  <path d="M1167.500 512 v16.4 M1217.500 512 v16.4 M1292.500 512 v16.4" stroke="var(--steel)" stroke-width="1.6"/>
+  <path fill="var(--vd)" d="M1120 503 Q 1230 489 1340 503 L 1344 506 H1116 Z"/><path fill="#1E66C8" d="M1116 506 h228 v2 h-228 z"/><path d="M1130 508 V528.4 M1330 508 V528.4" stroke="var(--steel)" stroke-width="2.4"/>
+  <path fill="#14305E" d="M1198 494.6 h64 v9.4 h-64 z"/><circle cx="1204.5" cy="499.3" r="3.4" fill="#D7182A"/><path d="M1203.700 498 l1 -.8 v4.200" stroke="#fff" stroke-width=".9" fill="none"/><text x="1211" y="501.9" font-family="'DM Sans', sans-serif" font-weight="700" font-size="7.4" fill="#fff">Bundaran HI</text>
+</g>

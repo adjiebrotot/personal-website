@@ -223,6 +223,7 @@ html { -webkit-text-size-adjust: 100%; }
   --roof: #7A6C64; --roof-2: #65574F; --roof-3: #54473F; --roof-4: #8E8078; --wall: #FFFFFF; --wall-2: #E7EBF2; --win: #2D3A4F; --strut: #B8394A; --fascia: #B02E40;
   --lawn: #8CCB9F; --lawn-2: #6DB585; --rock: #A39A8E; --rock-2: #857C71; --shade: #4A5568; --shade-2: #5C6880; --trunk: #8C7A6B; --pine: #3E7A5C; --bloom: #EE9AC4;
   --pool-g: #A7D8B9; --pool-map: #3FA884; --rim: #8E9AAE; --shrub: #7A3D74; --rill: #C4DDF6; --disc: #B9C1CC;
+  --vd: #DAD8D1; --vd-2: #BCB9B1; --vd-3: #99A4B0; --vd-4: #84888F; --busway: #A35B4E; --tank: #93A0B3; --tank-2: #66748B;
   --chip-blue: #E3EDFF; --chip-blue-ink: #1F4C99; --chip-gold: #FFF0D9; --chip-gold-ink: #8A4A00; --chip-teal: #DDF3EA; --chip-teal-ink: #1E6B52; --chip-rose: #FDE7EA; --chip-rose-ink: #9C2C3E;
 }
 @dark {
@@ -231,6 +232,7 @@ html { -webkit-text-size-adjust: 100%; }
   --roof: #4E4650; --roof-2: #3C3540; --roof-3: #332D38; --roof-4: #5A515C; --wall: #7C86A0; --wall-2: #58627C; --win: #8A6B45; --strut: #A8394A; --fascia: #8E2A37;
   --lawn: #24493E; --lawn-2: #1D3D34; --rock: #5E5A68; --rock-2: #4A4654; --shade: #0B1220; --shade-2: #121B2E; --trunk: #5E5248; --pine: #1C3D33; --bloom: #A0507D;
   --pool-g: #1F4A3C; --pool-map: #2E6E58; --rim: #3A4660; --shrub: #4A2848; --rill: #2B5291; --disc: #5A6478;
+  --vd: #59627A; --vd-2: #454E66; --vd-3: #323D55; --vd-4: #2A3348; --busway: #4A2F35; --tank: #54627C; --tank-2: #3D4A63;
   --chip-blue: #1C3358; --chip-blue-ink: #B3D1FF; --chip-gold: #3D3018; --chip-gold-ink: #FFD28C; --chip-teal: #173A33; --chip-teal-ink: #8FCDBD; --chip-rose: #3E1E26; --chip-rose-ink: #FFB3BA;
 }
 
@@ -348,6 +350,8 @@ h1 .name { color: var(--brand); }
 
 /* A view is drawn in the homepage's own units: 1600 wide, the ground at 480, the rail at 545. */
 .view { --h: clamp(250px, 30.6vw, 660px); position: relative; height: var(--h); margin-top: clamp(-34px, -2vw, 0px); overflow-x: clip; }
+/* A viaduct needs more room under the train: 44 units of ground below the usual edge. */
+.view.deep { height: calc(var(--h) * 1.0898); }
 /* A skyline that reaches the top of its drawing keeps clear of the heading. */
 .view.tall { margin-top: clamp(8px, 1.6vw, 28px); }
 .view svg { position: absolute; left: 50%; bottom: 0; display: block; height: 100%; width: calc(var(--h) * 3.2654); max-width: none; transform: translateX(-50%); overflow: visible; }
@@ -364,18 +368,19 @@ h1 .name { color: var(--brand); }
 @keyframes pulse-y { 0% { transform: none; animation-timing-function: cubic-bezier(.33, .67, .67, 1); } 50% { transform: translateY(var(--sag)); animation-timing-function: cubic-bezier(.33, 0, .67, .33); } 100% { transform: none; } }
 .ask { opacity: 0; animation: ask 8s var(--o, 0s) infinite; animation-play-state: var(--play, paused); }
 @keyframes ask { 0%, 4% { opacity: 0; transform: translateY(6px); } 8%, 30% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateY(-4px); } }
+.virus { animation: afloat var(--d) ease-in-out var(--o, 0s) infinite alternate; animation-play-state: var(--play, paused); transform-box: fill-box; transform-origin: center; }
+@keyframes afloat { from { transform: translate(-10px, 9px) rotate(-14deg); } to { transform: translate(12px, -11px) rotate(20deg); } }
 .rec, .charge { animation: rec 1.6s steps(1) infinite; animation-play-state: var(--play, paused); }
 @keyframes rec { 50% { opacity: .25; } }
-.haul { animation: haul 34s linear infinite; animation-play-state: var(--play, paused); }
-@keyframes haul { from { transform: translateX(-420px); } to { transform: translateX(560px); } }
+.haul { animation: haul 44s linear infinite; animation-play-state: var(--play, paused); transform-box: fill-box; transform-origin: center; }
+/* In from the left, round, tail to the shovel while it is loaded, and out again */
+@keyframes haul { 0% { transform: translateX(-520px); } 38% { transform: translateX(94px); } 42%, 50% { transform: translateX(94px) scaleX(-1); } 94% { transform: translateX(-520px) scaleX(-1); } 100% { transform: translateX(-520px); } }
 .haul use { transform-box: view-box; }
 .traffic { animation: traffic var(--d, 30s) linear var(--o, 0s) infinite; animation-play-state: var(--play, paused); }
 @keyframes traffic { from { transform: translateX(2300px); } to { transform: translateX(-900px); } }
 .contrail { opacity: calc(.25 + .55 * var(--sun-on)); }
 .fly { animation: land 26s linear infinite; animation-play-state: var(--play, paused); }
 @keyframes land { from { transform: translate(-900px, -30px); } to { transform: translate(1900px, 24px); } }
-.arcs { opacity: 0; animation: arcs 7s linear infinite; animation-play-state: var(--play, paused); }
-@keyframes arcs { 0%, 91% { opacity: 0; } 92%, 93% { opacity: 1; } 94% { opacity: .1; } 95%, 96% { opacity: .9; } 97%, 100% { opacity: 0; } }
 .hop { animation: hop-x 16s linear infinite; animation-play-state: var(--play, paused); }
 @keyframes hop-x { from { transform: translateX(-140px); } to { transform: translateX(520px); } }
 
@@ -566,7 +571,7 @@ footer p { margin: 0; opacity: .82; }
 .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
 @media print { .ad-slot { display: none !important; } }
 @media (prefers-reduced-motion: reduce) {
-  .fly { transform: translate(240px, 0); } .haul { transform: translateX(210px); } .traffic { transform: translateX(980px); } .traffic + .traffic { transform: translateX(520px); } .traffic + .traffic + .traffic { transform: translateX(1240px); } .traffic + .traffic + .traffic + .traffic { transform: translateX(120px); }
+  .fly { transform: translate(240px, 0); } .haul { transform: translateX(94px) scaleX(-1); } .traffic { transform: translateX(980px); } .traffic + .traffic { transform: translateX(520px); } .traffic + .traffic + .traffic { transform: translateX(1240px); } .traffic + .traffic + .traffic + .traffic { transform: translateX(120px); }
   .view .drift { transform: translateX(300px); } .view .drift + .drift { transform: translateX(1080px); } .ask { opacity: 1; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .rise { opacity: 1; transform: none; }
