@@ -42,6 +42,7 @@ about page's text), or not at all.
 - The plane, buses, tram and trains are the owner's branded designs (real liveries: Singapore Airlines, Qantas,
   Transperth, TransJakarta, PTV and so on), drawn in `index.html`. Every other page borrows them from there through
   `VEHICLES` in `core.py`. Add realism if asked, but never swap one for an unbranded or invented vehicle.
+  The Pilbara stop's road train and mining machines are the owner's choice for that stop, in `art/pilbara.svg`.
 - Offset shadows, corner radii, handwriting sizes and section headings come from the scales
   (`--pop-N`, `--r-*`, `--hand-*`, `--fs-h2*`). A missing step is added to `core.css`, not
   written as a one-off. `_build/check.py` fails on drift.

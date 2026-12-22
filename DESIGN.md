@@ -33,7 +33,7 @@ homepage shows it whole, the about page rides through it stop by stop, and the 4
 off the line.
 
 - **Drawings** live once each in `_build/art/*.svg` and are copied between `<!-- @art name -->`
-  markers by `core.py`, which also strips comments, shortens the paths and puts every shape's attributes
+  markers by `core.py`, which also strips comments, shortens the paths (each step relative or absolute, whichever is shorter) and puts every shape's attributes
   in one order (gzip likes the repeats). Edit the file, never the copy. `DRAWINGS` in `core.py` says which
   page gets which. Rows of bars (railings, shutters, fences, fins) are one thick dashed stroke, not a line each.
 - **One coordinate system**: 1600 wide, the ground at y 480, the road 498 to 520, the rail at
@@ -53,20 +53,29 @@ off the line.
   the `.story`. `.view.tall` keeps a high skyline clear of the heading. The road and the ground
   edge (`#edge`) run through every view, which is what ties them together, and each place has its own ride:
   the Whoosh on a viaduct in Bandung (`.view.deep` makes room for the piers), a TransJakarta in its busway,
-  a Shinkansen in the Pilbara, a Transperth train in Perth. The teaching stop is a street in lockdown: no
+  a quad road train on the highway in the Pilbara (set lower than the other roads, so the switchyard stays in sight),
+  a Transperth train in Perth. The teaching stop is a street in lockdown: no
   train, one courier. `#road` is the road alone, `#track` adds the ground-level railway.
 - **Equipment is real too**: the substation and the towers follow the side elevations of the site owner's Substation
-  Designer (132 kV, 9 units to the metre), in the order the current meets them.
+  Designer (132 kV, 9 units to the metre), in the order the current meets them. The mine's haul truck and excavator and
+  the road train are in `art/pilbara.svg`, to scale. A vehicle never turns round on the spot: it drives one way and
+  leaves the picture, or goes in behind something (the stockpile hides the haul truck).
 - **Motion**: `_build/journey.js` moves the ride and the line map with the scroll and plays a
   view only while it is on screen. A `.ride` states its length in `data-len` (580 if it doesn't) and goes right to
-  left with `.back`. Vehicles in one lane share one `--d`, or the fast one drives through the slow one. Only `transform` and `opacity` animate, and with reduced
-  motion everything stands still in a place that makes sense.
+  left with `.back`. Vehicles in one lane share one `--d`, or the fast one drives
+  through the slow one. Only `transform` and `opacity` animate, and with reduced motion everything stands still in a
+  place that makes sense.
 - **Sheets**: `_build/layers.js` deals each drawing into stacked copies of its `<svg>`, moving parts on their own, so the
   city is painted once and the graphics chip does the moving. A new moving class goes in its `MOVES` (whole parts) or
   `BITS` (small ones). Three things put the work back on the main thread, every frame: a loop inside something at
   `opacity: 0`, a loop shorter than about half a second, and measuring positions in `requestAnimationFrame`.
 - **The kangaroo** is in parts in `art/kit.svg`: `#rooShape` sits, `#rooHop` hops (seven joints, one .6 s loop in
   `core.css`). Use those two anywhere; don't draw another.
+- **People** are in parts too, in `art/people.svg`: `#stroll` walks (hips, knees and shoulders), `#wait` stands. Wrap
+  `#stroll` in `<g class="stroll" style="--x: 690">` (`.back` walks left, with the figure flipped); `--x` is where they
+  start. Their speed belongs to the stride: at another scale, set `--d` as `core.css` says, or the feet slide. The
+  homepage keeps the small still `#walk`.
+- **A part a drawing reuses** goes in `<defs>`. Left outside, its master copy is painted at the drawing's origin.
 
 ## Parts
 

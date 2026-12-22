@@ -10,7 +10,7 @@
 <g>
   <path fill="var(--vd-2)" d="M1118 529.4 H1342 V539 H1118 Z"/><path fill="var(--vd)" d="M1116 528.4 H1344 V531 H1116 Z"/><path fill="#F2C200" d="M1130 531.4 h200 v1.4 h-200 z"/>
   <path fill="var(--room)" opacity=".45" d="M1130 506 h200 v22.4 h-200 z"/><path class="lit" fill="var(--lit)" fill-opacity=".6" d="M1130 506 h200 v22.4 h-200 z"/>
-  <use href="#walk" transform="translate(1146 528.4)" style="--top: var(--rose)"/><use href="#walk" transform="translate(1194 528.4) scale(-1 1)" style="--top: var(--teal)"/><use href="#walk" transform="translate(1262 528.4)" style="--top: var(--flame)"/><use href="#walk" transform="translate(1314 528.4) scale(-1 1)"/>
+  <use href="#wait" transform="translate(1146 528.4) scale(.28)" style="--top: var(--rose); --scarf: #F6F8FB"/><use href="#wait" transform="translate(1194 528.4) scale(-.28 .28)" style="--top: var(--teal); --pack: #23344F"/><use href="#wait" transform="translate(1262 528.4) scale(.28)" style="--top: var(--flame)"/><use href="#wait" transform="translate(1314 528.4) scale(-.28 .28)"/>
   <rect x="1130" y="506" width="200" height="22.4" fill="url(#bwGlass)"/>
   <path d="M1167.500 512 v16.4 M1217.500 512 v16.4 M1292.500 512 v16.4" stroke="var(--steel)" stroke-width="1.6"/>
   <path fill="var(--vd)" d="M1120 503 Q 1230 489 1340 503 L 1344 506 H1116 Z"/><path fill="#1E66C8" d="M1116 506 h228 v2 h-228 z"/><path d="M1130 508 V528.4 M1330 508 V528.4" stroke="var(--steel)" stroke-width="2.4"/>

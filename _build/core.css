@@ -211,6 +211,16 @@ html { -webkit-text-size-adjust: 100%; }
 @keyframes rH { 16% { transform: rotate(4deg); } 36% { transform: rotate(40deg); } 62% { transform: rotate(22deg); } 84% { transform: rotate(-20deg); } 0%, 100% { transform: rotate(-14deg); } }
 @keyframes rK { 16% { transform: rotate(4deg); } 36% { transform: rotate(-40deg); } 62% { transform: rotate(12deg); } 84% { transform: rotate(-14deg); } 0%, 100% { transform: rotate(-10deg); } }
 @keyframes rF { 16% { transform: rotate(-8deg); } 36% { transform: rotate(34deg); } 62% { transform: rotate(30deg); } 84% { transform: rotate(26deg); } 0%, 100% { transform: rotate(24deg); } }
+/* A person walking: the joint angles of a real stride, 1.05 s for two steps. That covers 37.5 units at full size, which
+   sets --d of .stroll (3200 / 37.5 / scale * 1.05 s); any other speed and the feet slide. Without motion they stand.
+   Nobody marches: the step starts from --x, which is different for everyone. */
+.wY, .wT, .wS, .wA { animation: wY 1.05s ease-in-out calc(var(--x, 0) * -.013s) infinite; animation-play-state: var(--play, paused); }
+.wT { transform-origin: 0 -29.5px; animation-name: wT; animation-timing-function: linear; } .wS { transform-origin: 0 -15.5px; animation-name: wS; animation-timing-function: linear; }
+.wA { transform-origin: 0 -46px; animation-name: wA; } .far { animation-delay: calc(var(--x, 0) * -.013s - .525s); }
+@keyframes wY { 0%, 50%, 100% { transform: translateY(2.3px); } 30%, 80% { transform: translateY(.1px); } }
+@keyframes wT { 0%, 100% { transform: rotate(-25deg); } 12% { transform: rotate(-20deg); } 30% { transform: rotate(-5deg); } 42% { transform: rotate(6deg); } 50% { transform: rotate(11deg); } 60% { transform: rotate(5deg); } 74% { transform: rotate(-19deg); } 86% { transform: rotate(-27deg); } }
+@keyframes wS { 0%, 100% { transform: rotate(4deg); } 12% { transform: rotate(13deg); } 30% { transform: rotate(6deg); } 42% { transform: rotate(8deg); } 50% { transform: rotate(17deg); } 60% { transform: rotate(40deg); } 74% { transform: rotate(59deg); } 86% { transform: rotate(27deg); } 95% { transform: rotate(5deg); } }
+@keyframes wA { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(-20deg); } }
 .seam { stroke: #14203A; stroke-opacity: .32; stroke-width: .5; }
 .desk { fill: #FFC93C; opacity: 0; transition: opacity .3s; }
 /* @end scene */
@@ -372,10 +382,13 @@ h1 .name { color: var(--brand); }
 @keyframes afloat { from { transform: translate(-10px, 9px) rotate(-14deg); } to { transform: translate(12px, -11px) rotate(20deg); } }
 .rec, .charge { animation: rec 1.6s steps(1) infinite; animation-play-state: var(--play, paused); }
 @keyframes rec { 50% { opacity: .25; } }
-.haul { animation: haul 44s linear infinite; animation-play-state: var(--play, paused); transform-box: fill-box; transform-origin: center; }
-/* In from the left, round, tail to the shovel while it is loaded, and out again */
-@keyframes haul { 0% { transform: translateX(-520px); } 38% { transform: translateX(94px); } 42%, 50% { transform: translateX(94px) scaleX(-1); } 94% { transform: translateX(-520px) scaleX(-1); } 100% { transform: translateX(-520px); } }
-.haul use { transform-box: view-box; }
+/* One way: in from the left at a loaded truck's crawl, then out of sight behind the stockpile until the next one. */
+.haul { animation: haul 46s linear -9s infinite; animation-play-state: var(--play, paused); }
+@keyframes haul { from { transform: translateX(-900px); } 56%, 100% { transform: translateX(352px); } }
+/* People on foot: --x is where they start, and one loop takes them past both ends of the widest window. */
+.stroll { transform: translateX(calc(var(--x) * 1px)); animation: stroll var(--d, 320s) linear calc((var(--x) + 900) / -3200 * var(--d, 320s)) infinite; animation-play-state: var(--play, paused); }
+.stroll.back { animation-direction: reverse; animation-delay: calc((2300 - var(--x)) / -3200 * var(--d, 320s)); }
+@keyframes stroll { from { transform: translateX(-900px); } to { transform: translateX(2300px); } }
 .traffic { animation: traffic var(--d, 30s) linear var(--o, 0s) infinite; animation-play-state: var(--play, paused); }
 @keyframes traffic { from { transform: translateX(2300px); } to { transform: translateX(-900px); } }
 .contrail { opacity: calc(.25 + .55 * var(--sun-on)); }
@@ -571,7 +584,7 @@ footer p { margin: 0; opacity: .82; }
 .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
 @media print { .ad-slot { display: none !important; } }
 @media (prefers-reduced-motion: reduce) {
-  .fly { transform: translate(240px, 0); } .haul { transform: translateX(94px) scaleX(-1); } .traffic { transform: translateX(980px); } .traffic + .traffic { transform: translateX(520px); } .traffic + .traffic + .traffic { transform: translateX(1240px); } .traffic + .traffic + .traffic + .traffic { transform: translateX(120px); }
+  .fly { transform: translate(240px, 0); } .haul { transform: translateX(40px); } .traffic { transform: translateX(980px); } .traffic + .traffic { transform: translateX(520px); } .traffic + .traffic + .traffic { transform: translateX(1240px); } .traffic + .traffic + .traffic + .traffic { transform: translateX(120px); }
   .view .drift { transform: translateX(300px); } .view .drift + .drift { transform: translateX(1080px); } .ask { opacity: 1; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .rise { opacity: 1; transform: none; }
