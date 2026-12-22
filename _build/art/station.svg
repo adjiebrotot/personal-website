@@ -1,0 +1,34 @@
+<!-- The wrong stop: a halt in the red centre, far from any of the five in the story. Same ground line (480), road and rail
+     as everywhere else; the platform stands between the two -->
+<path class="f-peak" d="M-1400 480 V424 C -900 408 -500 420 -200 410 C 0 404 120 418 300 414 C 700 404 1100 420 1500 408 C 2200 396 2900 420 3400 412 V480 Z"/>
+<path fill="var(--mesa)" d="M-420 480 L-380 404 H-120 L-96 424 H20 L60 480 Z M1120 480 L1150 412 L1176 378 H1390 L1410 402 H1500 L1550 480 Z M2100 480 L2150 400 H2500 L2560 480 Z"/>
+<path fill="var(--mesa-2)" d="M-380 404 H-120 L-112 411 H-384 Z M1176 378 H1390 L1396 386 H1170 Z M1160 402 H1410 L1416 408 H1154 Z M2150 400 H2500 L2505 408 H2145 Z"/>
+<rect class="haze" x="-1400" y="370" width="4800" height="110"/>
+<path fill="var(--red)" d="M-1400 500 V470 C -700 460 -200 474 300 468 C 800 462 1300 474 1800 466 C 2500 458 3000 472 3400 466 V500 Z"/>
+<path fill="var(--red-2)" opacity=".5" d="M-1400 500 V486 C -600 478 0 488 600 484 C 1300 480 2000 490 3400 482 V500 Z"/>
+<use href="#gum" transform="translate(180 478) scale(1.9)"/><use href="#gum" transform="translate(70 474) scale(1.1)"/><use href="#gum" transform="translate(560 474) scale(1)"/><use href="#gum" transform="translate(1290 480) scale(2.1)"/><use href="#gum" transform="translate(1410 474) scale(1.2)"/><use href="#gum" transform="translate(-160 478) scale(1.6)"/><use href="#gum" transform="translate(1760 478) scale(1.8)"/>
+<path d="M330 482 l-7 -9 M330 482 l-2 -12 M330 482 l4 -11 M330 482 l9 -7 M470 490 l-8 -9 M470 490 l-2 -13 M470 490 l5 -12 M470 490 l9 -7 M690 484 l-7 -9 M690 484 l-1 -12 M690 484 l5 -11 M690 484 l9 -6 M1210 489 l-8 -9 M1210 489 l-2 -13 M1210 489 l5 -11 M1210 489 l9 -7 M1500 486 l-8 -9 M1500 486 l-1 -13 M1500 486 l5 -11 M1500 486 l9 -7 M20 488 l-8 -9 M20 488 l-2 -13 M20 488 l5 -11 M20 488 l9 -7" stroke="var(--hill-2)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+<use href="#track"/>
+<!-- The platform, its yellow line, and the shelter with the only light for miles -->
+<g>
+  <path class="f-cream2" d="M330 524 H1190 V541 H330 Z"/><path class="f-white" d="M326 521 H1194 V525 H326 Z"/><path d="M330 526.4 H1190" stroke="var(--flame)" stroke-width="1.6" stroke-dasharray="14 5"/>
+  <path d="M390 528 V541 M450 528 V541 M510 528 V541 M570 528 V541 M630 528 V541 M690 528 V541 M750 528 V541 M810 528 V541 M870 528 V541 M930 528 V541 M990 528 V541 M1050 528 V541 M1110 528 V541 M1170 528 V541" stroke="#0B1730" stroke-opacity=".16" stroke-width="1.2"/>
+  <ellipse class="cast" cx="1080" cy="521.6" rx="96" ry="1.8"/>
+  <path fill="var(--wallw)" d="M1010 458 H1150 V521 H1010 Z"/><path fill="var(--wallw-2)" d="M1010 458 H1150 V468 H1010 Z M1132 458 H1150 V521 H1132 Z"/>
+  <path d="M1010 480 H1150 M1010 492 H1150 M1010 504 H1150" stroke="#0B1730" stroke-opacity=".1" stroke-width="1"/>
+  <path fill="var(--wood)" d="M1026 476 H1052 V521 H1026 Z"/><path fill="none" stroke="var(--wood-2)" stroke-width="1.4" d="M1029.5 480 H1048.5 V498 H1029.5 Z M1029.5 502 H1048.5 V518 H1029.5 Z"/><circle cx="1047" cy="501" r="1.2" fill="var(--flame)"/>
+  <path fill="var(--w46-win)" d="M1070 478 H1118 V500 H1070 Z"/><path class="lit" fill="var(--lit)" d="M1070 478 H1118 V500 H1070 Z"/><path d="M1070 478 H1118 V500 H1070 Z M1086 478 V500 M1102 478 V500 M1070 489 H1118" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <path fill="var(--steel)" d="M914 462 h3.4 v59 h-3.4 z M962 462 h3.4 v59 h-3.4 z"/><path d="M917 474 L930 462 M914 474 L904 464 M965 474 L978 462 M962 474 L950 462" stroke="var(--steel)" stroke-width="1.6"/>
+  <path fill="var(--tile)" d="M886 462 L914 444 H1150 L1172 462 Z"/><path fill="var(--tile-2)" d="M886 462 H1172 V466 H886 Z"/>
+  <path d="M920 446 L896 461 M944 446 L926 461 M968 446 L956 461 M992 446 L986 461 M1016 446 V461 M1040 446 L1044 461 M1064 446 L1072 461 M1088 446 L1100 461 M1112 446 L1128 461 M1136 446 L1156 461" stroke="var(--tile-2)" stroke-width="1.4"/>
+  <path class="lit" fill="var(--lit)" opacity=".5" d="M937 466 h6 v2.4 h-6 z"/><g class="lit"><path fill="#FFD28C" opacity=".2" d="M940 468 L968 521 H912 Z"/></g>
+  <path fill="var(--wood)" d="M976 506 h30 v3 h-30 z M976 498 h30 v3 h-30 z M979 509 h2.4 v12 h-2.4 z M1000.6 509 h2.4 v12 h-2.4 z"/>
+</g>
+<!-- Every station has its name on a board -->
+<g>
+  <path fill="var(--steel)" d="M862 424 h4 v97 h-4 z M748 424 h4 v97 h-4 z"/>
+  <rect x="736" y="410" width="142" height="54" rx="6" fill="#0052CC" stroke="#fff" stroke-width="3"/><text x="807" y="449.5" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="37" letter-spacing="1" fill="#fff">404</text>
+</g>
+<g><use href="#rooShape" transform="translate(934 521) scale(.86)" class="f-copper"/><path fill="var(--wood)" d="M897 508 h20 v13 h-20 z"/><path d="M903 508 v-3 h8 v3 M897 513 h20" stroke="var(--wood-2)" stroke-width="1.4" fill="none"/></g>
+<use href="#edge"/>
+<g class="train"><use href="#tpTrain" y="515"/></g>

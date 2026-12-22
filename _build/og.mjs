@@ -19,7 +19,7 @@ await page.goto(base + '/', { waitUntil: 'load' });
 // The card is read at about 400 px wide in a chat app: the greeting alone (no roles line), as big as it fits,
 // and the skyline as the picture.
 await page.addStyleTag({ content: `
-  .top, .loc, .hub, .socials, .formal, .ground, .sky .cloud, .roles, .wave { display: none !important; }
+  .top, .loc, .hub, .socials, .formal, .ground, .sky .cloud, .roles { display: none !important; }
   .stage { min-height: 630px !important; height: 630px; }
   .hello { padding-top: 40px !important; }
   .title { font-size: 168px !important; line-height: .9 !important; letter-spacing: -.05em !important; }
@@ -33,28 +33,25 @@ await page.addStyleTag({ content: `
 await page.waitForTimeout(500);
 await page.screenshot({ path: 'assets/img/og.png' });
 
+// The story in one picture: Bandung on the left, Perth on the right, and the train on its way between them.
 await page.goto(base + '/about/', { waitUntil: 'load' });
 await page.evaluate(() => {
-  const map = document.createElement('div');
-  map.className = 'map-card';
-  map.appendChild(document.getElementById('map').cloneNode(true));
-  document.body.innerHTML = '';
-  const wrap = document.createElement('div');
-  wrap.className = 'og';
-  wrap.innerHTML = '<div class="og-text"><p class="hand og-eyebrow">about me</p><h1>From Bandung<br>to <span>Perth</span>.</h1></div>';
-  wrap.appendChild(map);
-  document.body.appendChild(wrap);
-  map.querySelector('svg').classList.add('go');
+  const view = (n) => document.querySelector('#stop-' + n + ' .view svg').innerHTML;
+  const kit = document.querySelector('body > svg').outerHTML;
+  document.body.innerHTML = kit + '<div class="og"><p class="hand og-eyebrow">about me</p><h1>From Bandung to <span>Perth</span></h1>'
+    + '<svg class="og-a" viewBox="418 116 800 475"><g>' + view(1) + '</g></svg>'
+    + '<svg class="og-b" viewBox="400 116 800 475"><g>' + view(5) + '</g></svg>'
+    + '<svg class="og-t" viewBox="0 0 1200 600"><use href="#tpTrain" transform="translate(285 517.5) scale(1.3)"/></svg></div>';
 });
 await page.addStyleTag({ content: `
-  html, body { margin: 0; height: 630px; overflow: hidden; background: linear-gradient(135deg, #D6E6FF, #F3F7FF); }
-  .og { display: grid; grid-template-columns: 1fr 600px; gap: 24px; align-items: center; height: 630px; padding: 0 0 0 60px; }
-  .og h1 { font-size: 128px; line-height: .92; letter-spacing: -.05em; margin: 0; }
+  html, body { margin: 0; height: 630px; overflow: hidden; }
+  .og { position: relative; height: 630px; overflow: hidden; background: linear-gradient(180deg, var(--sky-a), var(--sky-b) 45%, var(--sky-c) 80%); text-align: center; }
+  .og h1 { position: relative; z-index: 2; font-size: 112px; line-height: .95; letter-spacing: -.05em; margin: 0; white-space: nowrap; }
   .og h1 span { color: #0052CC; }
-  .og-eyebrow { font-size: 52px; color: #B45309; margin: 0 0 6px; transform: rotate(-3deg); display: inline-block; }
-  .og-name { font-size: 34px; font-weight: 800; margin: 0; }
-  .og-sub { font-size: 24px; color: #4C5B76; margin: 4px 0 0; }
-  .map-card { width: 600px; } .map-card svg { width: 100%; height: auto; display: block; }
+  .og-eyebrow { font-size: 52px; color: #B45309; margin: 34px 0 0; transform: rotate(-3deg); display: inline-block; }
+  .og svg { position: absolute; bottom: 0; overflow: hidden; }
+  .og-a { left: 0; width: 640px; height: 380px; } .og-b { right: 0; width: 640px; height: 380px; -webkit-mask: linear-gradient(90deg, transparent, #000 80px); } .og-t { left: 0; width: 1200px; height: 600px; }
+  .og .ride, .og .traffic, .og .fly, .og .drift, .og .edge { display: none; }
 `});
 await page.waitForTimeout(400);
 await page.screenshot({ path: 'assets/img/og-about.png' });

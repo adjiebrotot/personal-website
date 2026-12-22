@@ -1,0 +1,3 @@
+<!-- Perth's haze: the east end of the Terrace -->
+<path class="f-far" d="M1424 302 h30 v178 h-30 z M1526 324 h18 v156 h-18 z M1626 480 V330 h6 v-6 h22 v6 h6 V480 Z M1750 350 h40 v130 h-40 z M1836 362 h30 v118 h-30 z"/><path class="f-far2" d="M1662 296 h26 v184 h-26 z"/>
+<path fill="url(#hazeG)" d="M1626 480 V330 h6 v-6 h22 v6 h6 V480 Z M1750 350 h40 v130 h-40 z"/>

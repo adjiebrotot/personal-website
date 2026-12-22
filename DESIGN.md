@@ -18,12 +18,47 @@ The shared part lives in `_build/core.css` and is copied into each page's `<styl
 | Pop | `--pop-0` to `--pop-4`, colour `--pop-c` | The offset shadow: 0 pressed, 1 small bits (notes, badges, bubbles), 2 round buttons and pins, 3 cards and big buttons, 4 hover |
 | Corners | `--r-sm` `--r-md` `--r-lg` `--r-xl` | Chips and bubbles, buttons and quiet cards, sticker cards, dashed regions |
 | Handwriting | `--hand-s` `--hand-m` `--hand-l` | Caveat sizes: asides, kickers, the page eyebrow |
-| Headings | `--fs-h2` `--fs-h2-s` | A stop on the trail, and every other section heading (tracking `-.025em`) |
+| Headings | `--fs-h2` `--fs-h2-s` | Big and small section headings; a stop's own heading is one size up, over its view (tracking `-.025em`) |
 | Measure | `--measure` `--measure-wide` | Reading blocks, and rows of cards or photos |
 | Motion | `--t-fast` `--ease-pop` | Hover and press |
 
-A page keeps its own tokens (its sky, the paint for its drawings) in its own `:root` block after
-the synced one. It never redefines a shared token.
+Paint for the drawings (sky, towers, trees, soil, by day and by night) is shared too: the `scene`
+block in `core.css`. A page keeps only what no other page uses in its own `:root` block after the
+synced ones. It never redefines a shared token.
+
+## One landscape
+
+Every picture on the site is a part of the same place, so the pages read as one journey: the
+homepage shows it whole, the about page rides through it stop by stop, and the 404 is a halt
+off the line.
+
+- **Drawings** live once each in `_build/art/*.svg` and are copied between `<!-- @art name -->`
+  markers by `core.py`, which also strips comments and shortens the paths. Edit the file, never
+  the copy. `DRAWINGS` in `core.py` says which page gets which.
+- **One coordinate system**: 1600 wide, the ground at y 480, the road 498 to 520, the rail at
+  y 545. A tower drawn for one page stands on any other without scaling.
+- **Light**: the sun is on the left. Towers get a `.sunlit` overlay, things stand on a `.cast`
+  shadow, far things fade into `.haze` at the foot, and a `.glow` rises behind a city at night.
+  `.lit` is anything that only shines after dark.
+- **Real vehicles**: the plane, buses, tram and trains wear their real liveries. They are drawn once, in
+  `index.html`, and the other pages borrow them (`VEHICLES` in `core.py`), so a page never has a made-up one.
+- **Flat, side on**: everything is a straight-on 2D elevation, vehicles and boats in pure side view. A photo is for
+  picking out the shape, colours and a few telling parts; don't trace it, and never bring its perspective along.
+- **Real places**: a building is drawn from the real one and named in a comment. Fill the
+  distance with haze, not with invented landmarks.
+- **A stop** (about pages) is `.stop-top` (sky, pin, place, heading), a full-width `.view`, then
+  the `.story`. `.view.tall` keeps a high skyline clear of the heading. The road (`#track`), the
+  ground edge (`#edge`) and the train (`#tpTrain`) are the same in every view, which is what ties
+  them together.
+- **Motion**: `_build/journey.js` moves the train and the line map with the scroll and plays a
+  view only while it is on screen. Only `transform` and `opacity` animate, and with reduced
+  motion everything stands still in a place that makes sense.
+- **Sheets**: `_build/layers.js` deals each drawing into stacked copies of its `<svg>`, moving parts on their own, so the
+  city is painted once and the graphics chip does the moving. A new moving class goes in its `MOVES` (whole parts) or
+  `BITS` (small ones). Three things put the work back on the main thread, every frame: a loop inside something at
+  `opacity: 0`, a loop shorter than about half a second, and measuring positions in `requestAnimationFrame`.
+- **The kangaroo** is in parts in `art/kit.svg`: `#rooShape` sits, `#rooHop` hops (seven joints, one .6 s loop in
+  `core.css`). Use those two anywhere; don't draw another.
 
 ## Parts
 
@@ -49,7 +84,7 @@ A page's own night tokens are written twice by hand, and the check compares the 
 
 ## Adding a page or a part
 
-1. Copy the two marker pairs into the new page's `<style>`, add the page to `PAGES` in
+1. Copy the marker pairs into the new page's `<style>`, add the page to `PAGES` in
    `_build/core.py` and `MAIN` in `_build/check.py`, then run `core.py`.
 2. Build parts from the tokens. If a value is missing from a scale, add a step to `core.css`
    instead of writing a one-off.

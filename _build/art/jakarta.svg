@@ -1,0 +1,99 @@
+<defs>
+  <pattern id="bcaV" width="3.2" height="4.6" patternUnits="userSpaceOnUse"><rect width=".7" height="4.6" class="f-mull"/><rect width="3.2" height=".45" class="f-mull"/></pattern>
+  <pattern id="bcaFinV" width="2.2" height="9" patternUnits="userSpaceOnUse"><rect width=".6" height="9" class="f-mull"/><rect width="2.2" height=".35" class="f-mull" opacity=".6"/></pattern>
+  <pattern id="hiG" width="7" height="9" patternUnits="userSpaceOnUse"><rect width="7" height="1.8" fill="var(--hi-band)"/><rect width=".8" height="9" class="f-mull"/></pattern>
+  <pattern id="w46Win" width="4.4" height="5.2" patternUnits="userSpaceOnUse"><rect x="1" y="1.3" width="2.4" height="2.6" fill="var(--w46-win)"/></pattern>
+  <symbol id="lgBca" viewBox="0 0 160 50"><path d="M24 38C24 36 24 31 24 30 24 22 18 16 14 17 12 17 9 18 8 21 7 24 8 28 12 28 16 29 18 30 19 31 21 33 23 35 23 38"/><path d="M25 50C18 50 12 48 5 45L5 45 5 45C2 39 0 32 0 25 0 18 2 11 5 5L5 5 5 4C11 1 18 0 25 0 32 0 38 2 45 5L45 5 45 5C48 12 50 19 50 25 50 32 49 39 45 45L45 46 45 46C39 49 32 50 25 50M6 44C12 48 19 49 25 49 32 49 39 48 45 45 48 38 49 32 49 25 49 19 48 12 44 6 38 3 31 1 25 1 18 1 12 3 5 5 3 12 1 18 1 25 1 31 3 38 6 44"/><path d="M22 38C22 36 21 33 19 32 17 31 15 30 11 29 10 29 9 28 9 28 8 29 8 31 8 32 8 33 10 36 12 36 14 36 16 36 17 35 18 35 21 36 21 38"/><path d="M25 4C20 4 17 7 17 12 17 16 20 19 21 20 23 23 24 26 24 30 24 33 24 37 24 38L25 38C25 37 25 33 25 30 25 25 26 23 28 20 29 19 33 16 33 12 33 7 29 4 25 4"/><path d="M26 38C26 36 26 31 26 30 26 22 32 16 35 17 38 17 40 18 41 21 42 24 41 28 38 28 34 29 32 30 30 31 28 33 27 35 27 38"/><path d="M28 38C28 36 29 33 31 32 32 31 35 30 38 29 39 29 41 28 41 28 42 29 42 31 42 32 42 33 40 36 37 36 36 36 34 36 33 35 31 35 29 36 28 38"/><path d="M29 46L28 42 30 42C30 42 30 42 31 42 31 43 31 43 31 43 31 43 31 44 30 44L30 44C31 44 31 44 31 45 31 45 31 45 31 45 31 46 31 46 30 46ZM30 46C30 46 30 46 30 45 30 45 30 45 30 45 30 44 30 44 30 44L29 44 30 46ZM29 44C30 44 30 44 30 44 30 43 30 43 30 43 30 43 30 43 30 43L29 43 29 44"/><path d="M35 44C35 44 35 44 35 44 35 45 35 45 34 46 33 46 32 45 32 44L32 44C32 42 32 42 33 41 34 41 34 42 34 42 34 42 34 42 34 43L34 43C34 42 33 42 33 42 33 42 33 43 33 43L33 44C33 45 33 45 34 45 34 45 34 44 34 44"/><path d="M36 45L36 41 37 41 39 44 38 44 37 44 37 44 37 45ZM36 43L37 43 36 41"/><path d="M12 42C12 41 12 40 13 40 14 41 14 41 14 42 14 42 14 42 14 42L13 42C14 42 14 41 13 41 12 41 12 42 12 42L12 43C12 43 12 44 12 44 13 44 13 44 13 43L13 43 13 42 14 43 13 45 13 45 13 44 13 44C13 45 12 45 12 45 11 44 11 44 11 43"/><path d="M16 44L16 45 15 45 16 41 17 42C18 42 18 42 18 43 18 43 18 44 17 44L17 44C18 44 18 44 18 44 18 45 17 46 17 46L18 46 17 46C17 45 17 45 17 45 17 44 17 44 17 44 16 44 16 44 16 44ZM16 43L17 43C17 43 17 43 17 43 17 42 17 42 17 42L16 42"/><path d="M21 42L22 42 22 45C22 46 21 46 20 46 19 46 19 46 19 45L19 42 20 42 20 45C20 45 20 46 20 46 21 46 21 45 21 45"/><path d="M23 46L23 42 25 42C25 42 26 43 26 44 26 44 26 44 25 45 25 45 25 45 24 45L24 45 24 46ZM24 44L24 44C25 44 25 44 25 44 25 43 25 43 24 43L24 43"/><path d="M133 8L127 20C124 18 121 16 118 16 109 16 106 23 106 27 106 31 108 36 116 36 119 36 123 33 125 32L118 45C116 46 115 46 112 46 98 47 93 38 93 30 93 18 103 5 120 5 121 5 122 5 123 5L124 4"/><path d="M158 4L160 45 147 45 147 38 138 38 135 45 121 45 136 16 132 16 139 4ZM147 17L142 29 147 29"/><path d="M85 4C91 4 95 8 95 13 95 18 91 22 87 24 91 25 91 29 91 32 91 39 85 45 76 45L57 45 64 16 61 16 68 4C68 4 79 4 85 4M78 21C80 21 82 20 83 18 83 15 81 15 80 15L76 15 75 21ZM73 28L71 35 76 35C77 35 80 34 80 32 81 30 79 28 78 28"/></symbol>
+  <symbol id="lgUob" viewBox="0 0 214 60"><path fill="#F5333F" d="M59 27C59 27 59 27 58 27L52 27 52 2C52 0 50 0 49 0L48 0C47 0 45 0 46 2 46 2 46 2 46 3L46 27 40 27 40 2C40 0 38 0 37 0L37 0C36 0 34 0 34 2 34 2 34 2 34 3L34 27 28 27 28 2C28 0 27 0 26 0L25 0C24 0 22 0 22 2 22 2 22 2 22 3L22 27 17 27 17 2C17 0 15 0 14 0L13 0C12 0 10 0 10 2 10 2 10 2 10 3L10 27 4 27C4 27 4 27 4 27L3 27C1 27 1 29 1 30L1 30C1 30 1 30 1 31 1 33 2 33 3 33 3 33 3 33 4 33L10 33 10 57C10 57 10 58 10 58L10 58C10 60 12 60 13 60L14 60C14 60 14 60 14 60 17 60 17 59 17 58 17 58 17 58 17 58L17 33 22 33 22 57C22 57 22 58 22 58L22 58C22 60 24 60 25 60L26 60C26 60 26 60 26 60 28 60 28 59 28 58 28 58 28 58 28 58L28 33 34 33 34 57C34 57 34 58 34 58L34 58C34 60 36 60 37 60L37 60C37 60 37 60 38 60 40 60 40 59 40 58 40 58 40 58 40 58L40 33 45 33 45 57C45 57 45 58 45 58L45 58C45 60 47 60 48 60L49 60C49 60 49 60 49 60 52 60 52 59 52 58 52 58 52 58 52 58L52 33 59 33C61 33 61 32 61 30L61 30C61 29 61 27 59 27Z"/><path d="M143 4C127 4 120 12 120 30 120 48 128 56 143 56L144 56C159 56 166 47 166 30 166 13 159 4 143 4ZM143 48L143 48C134 48 130 43 130 30 130 17 134 12 143 12L143 12C153 12 156 17 156 30 156 43 152 48 143 48Z"/><path d="M80 52C83 54 87 55 94 55L95 55C102 55 106 54 109 52 114 48 115 44 115 36L115 7C115 7 115 6 114 6 114 5 112 5 109 5 107 5 105 5 105 6 104 6 104 7 104 7L104 37C104 42 104 43 102 45 100 47 97 47 94 47 92 47 89 47 87 45 85 43 85 42 85 37L85 7C85 7 85 6 84 6 83 5 82 5 79 5 77 5 75 5 74 6 74 6 74 7 74 7L74 36C74 44 75 48 80 52Z"/><path d="M206 8C203 6 200 5 194 5L174 5C173 5 172 6 172 7L172 53C172 54 173 55 174 55L195 55C201 55 205 55 208 52 212 49 213 44 213 41 213 36 211 32 208 30 207 30 206 29 204 28L203 28 204 28C208 26 210 23 210 18 210 15 209 10 206 8ZM182 12L194 12C200 12 200 15 200 19 200 24 198 26 193 26L182 26 182 12ZM193 48L182 48 182 33 194 33C201 33 202 36 202 40 202 47 200 48 193 48Z"/></symbol>
+</defs>
+<!-- Wisma 46: a cream stone shaft punched with small square windows, stepping in once; on top, a blue
+     glass crown that rounds up into a white openwork nib and the spire, the fountain pen -->
+<g>
+  <path fill="var(--w46-glass)" d="M215.5 182 V158 C 215.5 147 225 140 237 139.6 C 245 139.4 251 140.4 256.5 142 V182 Z"/>
+  <path fill="var(--w46-glass-2)" d="M244 182 V139.6 C 249 139.9 253 140.8 256.5 142 V182 Z"/>
+  <path fill="url(#mullH)" d="M215.5 182 V158 C 215.5 147 225 140 237 139.6 C 245 139.4 251 140.4 256.5 142 V182 Z"/>
+  <path d="M220.5 180 V158 C 220.5 151 224 146.4 229 144" stroke="#fff" stroke-width="2.4" fill="none" opacity=".3"/>
+  <rect x="256.5" y="139" width="3.4" height="43" fill="var(--w46-nib)"/>
+  <path d="M256.5 147 h3.4 M256.5 153 h3.4 M256.5 159 h3.4 M256.5 165 h3.4 M256.5 171 h3.4 M256.5 177 h3.4" stroke="var(--w46-glass-2)" stroke-width=".8"/>
+  <path fill="var(--w46-nib)" d="M231 140.4 C 243 139 252.6 133.6 259.9 125 V143 C 251 140.6 241 139.8 231 140.4 Z"/>
+  <path d="M240 139.6 L243 137.2 M246 138.8 L249 135.4 M251.4 137.4 L254.4 132.6 M256 135.4 L258.4 129.6" stroke="var(--w46-glass-2)" stroke-width=".6"/>
+  <circle cx="244.6" cy="138.6" r="1" fill="var(--w46-glass-2)"/><circle cx="250" cy="137" r="1.25" fill="var(--w46-glass-2)"/><circle cx="255" cy="134.6" r="1.45" fill="var(--w46-glass-2)"/>
+  <path d="M258.6 126 V108" stroke="var(--steel)" stroke-width="1.1"/>
+  <path d="M258.6 126 V117" stroke="var(--steel)" stroke-width="2.2"/>
+  <circle class="blink" cx="258.6" cy="108" r="1.5" fill="#FF5A5A"/>
+  <rect x="205" y="182" width="58" height="160" class="f-w46"/>
+  <rect x="203" y="340" width="62" height="140" class="f-w46"/>
+  <rect x="205" y="181" width="58" height="4" class="f-w462"/>
+  <rect x="209" y="187" width="40" height="152" fill="url(#w46Win)"/>
+  <rect x="207" y="344" width="44" height="120" fill="url(#w46Win)"/>
+  <rect x="251" y="185" width="12" height="155" class="f-w462"/>
+  <rect x="253" y="340" width="12" height="140" class="f-w462"/>
+  <rect x="254" y="187" width="7" height="152" fill="url(#w46Win)" opacity=".7"/>
+  <rect x="256" y="344" width="7" height="120" fill="url(#w46Win)" opacity=".7"/>
+  <rect x="203" y="338.6" width="62" height="1.6" class="f-w462"/>
+  <rect x="203" y="466" width="62" height="14" class="f-pale"/>
+  <path d="M209 466 V480 M216 466 V480 M223 466 V480 M230 466 V480 M237 466 V480 M244 466 V480 M251 466 V480 M258 466 V480 M203 466 H265" stroke="var(--w46-2)" stroke-width="1"/>
+  <rect class="sunlit" x="205" y="182" width="58" height="160"/><rect class="sunlit" x="203" y="340" width="62" height="140"/>
+  <rect x="207" y="188" width="54" height="276" fill="url(#lights2)" class="lit"/>
+</g>
+<!-- UOB Plaza -->
+<!-- UOB Plaza: blue glass, a darker return, the navy crown band with the UOB mark -->
+<g>
+  <rect x="292" y="236" width="62" height="244" class="f-blue"/>
+  <rect x="292" y="248" width="62" height="232" fill="url(#mullG)"/>
+  <rect x="340" y="236" width="14" height="244" fill="var(--g-dark)" opacity=".4"/>
+  <path d="M304.4 248 V480 M316.8 248 V480 M329.2 248 V480" stroke="var(--mullion)" stroke-width="1.4"/>
+  <rect x="292" y="248" width="62" height="214" fill="url(#gloss)"/><rect class="sunlit" x="292" y="234" width="62" height="246"/>
+  <rect x="292" y="234" width="62" height="14" fill="#21366B"/>
+  <use href="#lgUob" x="297" y="236.6" width="32" height="9" fill="#fff"/>
+  <rect x="292" y="252" width="62" height="226" fill="url(#lights)" class="lit"/>
+  <rect x="300" y="228" width="40" height="6" fill="var(--g-dark)"/><path d="M304 228 v6 M310 228 v6 M316 228 v6 M322 228 v6 M328 228 v6 M334 228 v6" stroke="var(--mullion)" stroke-width=".8"/>
+  <path d="M346 234 V212 M343.6 222 h4.8" stroke="var(--steel)" stroke-width="1"/><circle class="blink" cx="346" cy="211" r="1.4" fill="#FF5A5A"/>
+  <rect x="286" y="462" width="74" height="18" class="f-pale2"/><rect x="286" y="462" width="74" height="18" fill="url(#mullV)"/>
+  <rect x="284" y="459.6" width="78" height="3" class="f-white"/><rect x="312" y="470" width="22" height="10" fill="var(--g-dark)" opacity=".55"/><rect x="308" y="468" width="30" height="1.8" class="f-white"/>
+</g>
+<!-- Menara BCA: a convex, finned glass face carrying the BCA sign, a taller pale spine, a darker east face
+     stepping down at its corner; above, the curved glass crown rising to a lattice frame and the mast -->
+<g id="towerBca">
+  <path class="f-bcacrown" d="M426 207 C 429 190 446 172.4 466 168.8 L 484.4 168 V 200 H 426 Z"/>
+  <path fill="url(#bcaV)" d="M426 207 C 429 190 446 172.4 466 168.8 L 484.4 168 V 200 H 426 Z"/>
+  <path d="M433 204 C 437 190 451 177.6 468 174.4 L 484 173.8 M442 202 C 446 192 456 183.6 470 180.6 L 484 180" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/>
+  <path class="s-steel" stroke-width="1" d="M484.8 174.6 V196 M491 174.6 V196 M484.8 174.6 H491 M484.8 174.6 L491 180 L484.8 185.4 L491 190.8 L484.8 196 M491 174.6 L484.8 180 L491 185.4 L484.8 190.8 L491 196"/>
+  <path d="M486.4 175 V158" stroke="var(--steel)" stroke-width="1.8"/>
+  <path d="M486.4 158 V148.6" stroke="var(--steel)" stroke-width="1.1"/>
+  <path d="M486.4 151.4 h-2.6 M486.4 154.6 h-2.6 M486.4 157.8 h-2.6 M486.4 163 h2.8" stroke="var(--steel)" stroke-width=".8"/>
+  <circle class="blink" cx="486.4" cy="148.4" r="1.5" fill="#FF5A5A"/>
+  <path class="f-bca2" d="M476.6 480 V180 H492 V196.3 H506 V480 Z"/>
+  <path fill="url(#mullH)" d="M476.6 480 V180 H492 V196.3 H506 V480 Z"/>
+  <rect x="458" y="176" width="18.6" height="304" class="f-bcaspine"/>
+  <rect x="458" y="176" width="18.6" height="304" fill="url(#mullH)"/>
+  <path d="M458.4 176 V480" stroke="#fff" stroke-width=".8" opacity=".5"/>
+  <path d="M476.6 176 V480" stroke="var(--bca-side)" stroke-width="1.2"/>
+  <path class="f-bca" d="M396 480 V209 L458 191.6 V480 Z"/>
+  <path fill="url(#bcaFinV)" d="M396 480 V209 L458 191.6 V480 Z"/>
+  <path fill="var(--bca-side)" opacity=".42" d="M396 480 V209 L401.4 207.5 V480 Z"/>
+  <path fill="var(--bca-side)" opacity=".18" d="M401.4 480 V207.5 L406 206.2 V480 Z"/>
+  <rect x="410" y="210" width="3" height="270" fill="#fff" opacity=".12"/>
+  <path fill="url(#gloss)" d="M396 480 V209 L458 191.6 V480 Z"/><path class="sunlit" d="M396 480 V209 L458 191.6 V176 H492 V196.3 H506 V480 Z"/>
+  <path d="M396 209 L458 191.6 V176 H476.6 V180 H492 V196.3 H506" stroke="var(--bca-band)" stroke-width="1.2" fill="none"/>
+  <path d="M404 232 h22 M410 300 h16 M402 368 h24" stroke="#fff" stroke-width="1.6" opacity=".65"/>
+  <rect x="396" y="466" width="110" height="14" fill="var(--bhp-lobby)" opacity=".8"/>
+  <path d="M404 466 V480 M414 466 V480 M424 466 V480 M434 466 V480 M444 466 V480 M454 466 V480 M464 466 V480 M474 466 V480 M484 466 V480 M494 466 V480" stroke="var(--bca-side)" stroke-width=".8" opacity=".6"/>
+  <rect x="399" y="216" width="105" height="246" fill="url(#lights3)" class="lit"/>
+  <use href="#lgBca" x="421" y="204.6" width="34" height="10.6" fill="#fff"/>
+  <rect class="desk" id="deskBca" x="425" y="380" width="6" height="3.6"/>
+</g>
+<!-- Hotel Indonesia Kempinski and Bundaran HI -->
+<!-- Hotel Indonesia: the long green-glass slab with white floor bands, the scalloped parapet, the end wall -->
+<g>
+  <path class="f-teal" d="M544 480 V414 Q 554.25 403 564.5 414 Q 574.75 403 585 414 Q 595.25 403 605.5 414 Q 615.75 403 626 414 Q 636.25 403 646.5 414 Q 656.75 403 667 414 Q 677.25 403 687.5 414 Q 697.75 403 708 414 V480 Z"/>
+  <rect x="544" y="414" width="164" height="54" fill="url(#hiG)"/><rect x="544" y="414" width="164" height="54" fill="url(#deep)"/>
+  <path d="M544 414 Q 554.25 403 564.5 414 Q 574.75 403 585 414 Q 595.25 403 605.5 414 Q 615.75 403 626 414 Q 636.25 403 646.5 414 Q 656.75 403 667 414 Q 677.25 403 687.5 414 Q 697.75 403 708 414" fill="none" stroke="var(--hi-band)" stroke-width="1.8"/>
+  <rect x="544" y="468" width="164" height="12" fill="var(--g-dark)" opacity=".45"/>
+  <rect x="544" y="466.4" width="164" height="2" fill="var(--hi-band)"/>
+  <rect x="532" y="400" width="14" height="80" class="f-cream"/>
+  <rect x="532" y="400" width="14" height="2" class="f-cream2"/>
+  <rect x="534.4" y="410" width="9.2" height="30" rx="1" fill="var(--hi-screen)"/>
+  <rect x="535.6" y="411.4" width="6.8" height="27.2" fill="#5A91E8" opacity=".55"/>
+  <rect x="548" y="417" width="156" height="48" fill="url(#lights2)" class="lit"/>
+</g>

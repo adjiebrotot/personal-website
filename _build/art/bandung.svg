@@ -1,0 +1,123 @@
+<defs>
+  <g id="labtek">
+    <path fill="var(--side-shade)" d="M146 298 L250.4 239.2 L250.4 248.8 L146 322 Z"/>
+    <path fill="var(--rock)" d="M169 282.5 h5.6 V302.7 h-5.6 Z M189.6 271.3 h4.8 V288.7 h-4.8 Z M205.2 262.7 h4.2 V278.1 h-4.2 Z M217.5 256 h3.8 V269.7 h-3.8 Z M227.5 250.6 h3.4 V263 h-3.4 Z M235.6 246.1 h3.1 V257.4 h-3.1 Z M242.5 242.4 h2.9 V252.8 h-2.9 Z M248.3 239.2 h2.6 V248.8 h-2.6 Z"/>
+    <path fill="var(--side-wall)" d="M146 288 L250.4 235.2 L250.4 239.2 L146 298 Z"/>
+    <path fill="var(--win)" d="M146 270 L250.4 228 L250.4 235.2 L146 288 Z"/>
+    <path fill="var(--win)" d="M146 238 L250.4 215.2 L250.4 224 L146 260 Z"/>
+    <path d="M146 270 L146 288 M146 238 L146 260 M168.7 260.9 L168.7 276.5 M168.7 233 L168.7 252.2 M186.2 253.8 L186.2 267.7 M186.2 229.2 L186.2 246.2 M200 248.3 L200 260.7 M200 226.2 L200 241.4 M211.2 243.8 L211.2 255 M211.2 223.8 L211.2 237.5 M220.6 240 L220.6 250.3 M220.6 221.7 L220.6 234.3 M228.4 236.8 L228.4 246.3 M228.4 220 L228.4 231.6 M235.1 234.1 L235.1 242.9 M235.1 218.5 L235.1 229.3 M240.9 231.8 L240.9 240 M240.9 217.3 L240.9 227.3 M246 229.8 L246 237.4 M246 216.2 L246 225.5 M250.4 228 L250.4 235.2 M250.4 215.2 L250.4 224" stroke="var(--side-wall)" stroke-width="1.6"/>
+    <path d="M146 284 L146 276 M146 276 L152 273 M146 276 L157.9 270.4 M146 254 L146 244 M146 244 L152 245 M146 244 L157.9 243.4 M168.7 273 L168.7 266.1 M168.7 266.1 L168.8 265.7 M168.7 266.1 L179 261.3 M168.7 247 L168.7 238.3 M168.7 238.3 L168.8 240.5 M168.7 238.3 L179 237.8 M186.2 264.6 L186.2 258.5 M186.2 258.5 L186.2 258.1 M186.2 258.5 L195.3 254.2 M186.2 241.5 L186.2 233.8 M186.2 233.8 L186.2 235.8 M186.2 233.8 L195.3 233.4 M200 257.9 L200 252.4 M200 252.4 L200.1 252.1 M200 252.4 L208.2 248.6 M200 237.2 L200 230.3 M200 230.3 L200.1 232.1 M200 230.3 L208.2 229.9 M211.2 252.5 L211.2 247.5 M211.2 247.5 L211.3 247.2 M211.2 247.5 L218.7 244 M211.2 233.8 L211.2 227.5 M211.2 227.5 L211.3 229.1 M211.2 227.5 L218.7 227.1 M220.6 248 L220.6 243.4 M220.6 243.4 L220.6 243.2 M220.6 243.4 L227.4 240.3 M220.6 230.9 L220.6 225.1 M220.6 225.1 L220.6 226.6 M220.6 225.1 L227.4 224.8 M228.4 244.2 L228.4 240 M228.4 240 L228.5 239.8 M228.4 240 L234.7 237.1 M228.4 228.4 L228.4 223.2 M228.4 223.2 L228.5 224.5 M228.4 223.2 L234.7 222.9 M235.1 241 L235.1 237.1 M235.1 237.1 L235.2 236.9 M235.1 237.1 L240.9 234.4 M235.1 226.3 L235.1 221.5 M235.1 221.5 L235.2 222.7 M235.1 221.5 L240.9 221.2 M240.9 238.2 L240.9 234.5 M240.9 234.5 L241 234.3 M240.9 234.5 L246.3 232 M240.9 224.5 L240.9 220 M240.9 220 L241 221.2 M240.9 220 L246.3 219.7 M246 235.7 L246 232.3 M246 232.3 L246 232.2 M246 232.3 L251 230 M246 223 L246 218.7 M246 218.7 L246 219.8 M246 218.7 L251 218.5" stroke="var(--strut)" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+    <path fill="var(--side-roof)" d="M146 260 L250.4 224 L259.2 229.6 L168 274 Z"/>
+    <rect x="22" y="298" width="124" height="24" fill="var(--side-shade)"/>
+    <path fill="var(--rock)" d="M27 299 h8 v23 h-8z M57 299 h8 v23 h-8z M103 299 h8 v23 h-8z M133 299 h8 v23 h-8z"/>
+    <path fill="var(--rock-2)" d="M31 299 h4 v23 h-4z M61 299 h4 v23 h-4z M107 299 h4 v23 h-4z M137 299 h4 v23 h-4z"/>
+    <path d="M28 304 h6 M28 310 h6 M29 316 h5 M58 305 h6 M58 312 h6 M104 304 h6 M104 311 h6 M134 306 h6 M134 314 h6" stroke="var(--rock-2)" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    <rect x="20" y="288" width="128" height="10" fill="var(--wall)"/>
+    <rect x="22" y="270" width="124" height="18" fill="var(--win)"/>
+    <rect x="22" y="240" width="124" height="20" fill="var(--win)"/>
+    <path d="M22 270 V288 M22 238 V260 M47 270 V288 M47 238 V260 M72 270 V288 M72 238 V260 M96 270 V288 M96 238 V260 M121 270 V288 M121 238 V260 M146 270 V288 M146 238 V260" stroke="var(--wall)" stroke-width="2.4"/>
+    <path d="M34.4 272 V288 M34.4 241 V260 M59.4 272 V288 M59.4 241 V260 M84.4 272 V288 M84.4 241 V260 M108.4 272 V288 M108.4 241 V260 M133.4 272 V288 M133.4 241 V260" stroke="var(--wall)" stroke-width="1" opacity=".6"/>
+    <path d="M22 284 V276 L13 273 M22 276 L31 273 M22 254 V244 L13 245 M22 244 L31 245 M47 284 V276 L38 273 M47 276 L56 273 M47 254 V244 L38 245 M47 244 L56 245 M72 284 V276 L63 273 M72 276 L81 273 M72 254 V244 L63 245 M72 244 L81 245 M96 284 V276 L87 273 M96 276 L105 273 M96 254 V244 L87 245 M96 244 L105 245 M121 284 V276 L112 273 M121 276 L130 273 M121 254 V244 L112 245 M121 244 L130 245 M146 284 V276 L137 273 M146 276 L155 273 M146 254 V244 L137 245 M146 244 L155 245" stroke="var(--strut)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path fill="var(--roof)" d="M0 274 L168 274 L146 260 L22 260 Z"/>
+    <path fill="var(--roof-2)" opacity=".5" d="M0 274 H168 V275.6 H0 Z"/>
+    <path fill="var(--side-roof)" d="M124 229 L241.6 211.6 L254.4 218.4 L156 246 Z"/>
+    <path fill="var(--side-roof)" d="M107.6 155 L225.6 180 L230.4 192 L241.6 211.6 L133.8 227.6 L118.4 182 Z"/>
+    <path d="M126.9 180.6 L224.5 190.4 M138.3 203.2 L230.2 201.6 M124 229 L241.6 211.6" stroke="var(--roof-2)" stroke-width="1" opacity=".45"/>
+    <path fill="var(--roof)" d="M96.8 182 L118.4 182 L133.8 227.6 L57.8 227.6 Z"/>
+    <path fill="var(--roof-2)" opacity=".25" d="M96.8 182 L118.4 182 L133.8 227.6 L57.8 227.6 Z"/>
+    <path fill="var(--roof)" d="M96.8 182 L107.6 155 L118.4 182 Z"/>
+    <path fill="var(--win)" d="M99.5 180.2 L107.6 160.4 L115.7 180.2 Z"/>
+    <path d="M107.6 164 L107.6 179.3 M103.1 179.3 L107.6 171.2 L112.1 179.3" stroke="var(--wall)" stroke-width=".8" fill="none" opacity=".4"/>
+    <path d="M99 180.6 L116.2 180.6" stroke="var(--wall)" stroke-width="1.3" opacity=".85"/>
+    <path d="M96.8 182 L107.6 155 L118.4 182" stroke="var(--fascia)" stroke-width="1.8" fill="none" stroke-linejoin="miter" stroke-miterlimit="8"/>
+    <path fill="var(--side-roof)" d="M84 180 L107.6 182 L143.6 226.1 L124 229 L97 206 Z"/>
+    <path fill="var(--roof)" d="M12 246 L44 229 L71 206 L84 180 L97 206 L124 229 L156 246 Z"/>
+    <path d="M27.1 238 H140.9 M56.9 218 H111.1" stroke="var(--roof-2)" stroke-width="1" opacity=".4"/>
+    <path fill="var(--roof-2)" opacity=".5" d="M12 246 H156 V247.6 H12 Z"/>
+    <path d="M12 246 L44 229 L71 206 M156 246 L124 229 L97 206 M118.4 182 L133.8 227.6 M12 246 L156 246 L254.4 218.4 L241.6 211.6 L230.4 192 L225.6 180 M0 274 L22 260 M146 260 L168 274 L259.2 229.6 M0 274 H168" stroke="var(--fascia)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+    <path fill="var(--win)" d="M74 204 L84 186 L94 204 Z"/>
+    <path d="M84 190 L84 203 M79 203 L84 198 L89 203" stroke="var(--wall)" stroke-width=".8" fill="none" opacity=".4"/>
+    <path d="M73.5 204.4 L94.5 204.4" stroke="var(--wall)" stroke-width="1.3" opacity=".85"/>
+    <path d="M71 206 L84 180 L97 206" stroke="var(--fascia)" stroke-width="1.8" fill="none" stroke-linejoin="miter" stroke-miterlimit="8"/>
+  </g>
+  <g id="ftree"><path d="M0 0 C -1 -9 2 -15 -5 -24 M0 -7 C 4 -13 9 -17 10 -26 M-1 -14 C -6 -17 -11 -19 -14 -25" stroke="var(--trunk)" stroke-width="2.8" fill="none" stroke-linecap="round"/><ellipse cx="-2" cy="-31" rx="22" ry="10" fill="var(--lawn-2)"/><ellipse cx="4" cy="-37" rx="16" ry="8" fill="var(--lawn)"/><ellipse cx="-12" cy="-33" rx="9" ry="6" fill="var(--lawn)"/><g fill="var(--bloom)"><circle cx="-6" cy="-38" r="1.6"/><circle cx="8" cy="-36" r="1.5"/><circle cx="-15" cy="-31" r="1.5"/><circle cx="14" cy="-30" r="1.6"/><circle cx="1" cy="-29" r="1.3"/></g></g>
+  <g id="bollard"><rect x="-2.6" y="-6" width="5.2" height="6" rx="1" fill="var(--rock-2)"/><rect x="-2.6" y="-6" width="5.2" height="1.4" fill="var(--rock)"/></g>
+  <g id="lantern"><path d="M0 0 V-34 M-9 -32 Q -9 -36 0 -36 Q 9 -36 9 -32" stroke="var(--steel)" stroke-width="1.4" fill="none"/><path d="M-11.4 -32 h4.8 M6.6 -32 h4.8" stroke="var(--steel)" stroke-width="2.2"/></g>
+</defs>
+<!-- North of the city: Burangrang, Tangkuban Perahu (the upturned boat of the legend, long and flat) and Bukit Tunggul -->
+<path class="f-peak" d="M-1400 480 V400 C -900 372 -500 392 -120 380 C 40 372 130 330 200 300 C 226 288 246 292 268 306 C 330 342 420 372 520 372 C 566 366 604 336 640 316 C 652 309 664 306 678 306 L 706 308 L 742 303 L 792 306 L 846 302 L 884 306 C 902 308 914 314 930 324 C 980 352 1030 372 1090 374 C 1170 372 1240 340 1306 322 C 1330 316 1350 322 1372 332 C 1460 370 1580 388 1700 384 C 2200 372 2800 392 3400 384 V480 Z"/>
+<path class="f-peak2" opacity=".5" d="M268 306 C 330 342 420 372 520 372 L 500 420 H 330 C 322 380 292 350 268 306 Z M884 306 C 902 308 914 314 930 324 C 980 352 1030 372 1090 374 L 1100 420 H 960 C 940 380 906 350 884 306 Z M706 308 L 742 303 L 760 330 L 742 352 L 724 326 Z M792 306 L 846 302 L 840 328 L 822 350 L 806 330 Z M1372 332 C 1460 370 1580 388 1700 384 V430 H 1440 C 1426 390 1396 366 1372 332 Z"/>
+<path d="M694 300 q 6 -12 -1 -20 q -6 -9 3 -17" stroke="var(--blade)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/>
+<!-- The tea gardens of Lembang, in rows that follow the slope, and the roofs of Dago climbing into them -->
+<path fill="var(--tea)" d="M-1400 480 V424 C -700 404 -200 430 60 412 C 200 402 300 384 430 396 C 560 408 640 396 800 398 C 980 400 1060 386 1200 398 C 1340 410 1440 392 1600 404 C 2100 420 2800 404 3400 420 V480 Z"/>
+<g fill="none" stroke="var(--tea-2)" stroke-width="1.6" opacity=".75"><path d="M80 420 C 200 408 300 392 424 403 M60 430 C 200 418 310 402 436 412 M40 441 C 200 430 320 413 446 422 M1150 402 C 1240 404 1330 414 1450 402 M1140 411 C 1240 414 1330 424 1470 412 M1130 421 C 1240 425 1330 435 1490 423"/><path stroke-dasharray="3 2" d="M70 425 C 200 413 305 397 430 407.5 M50 435.5 C 200 424 315 407.5 441 417 M1145 406.5 C 1240 409 1330 419 1460 407 M1135 416 C 1240 419.5 1330 429.5 1480 417.5"/></g>
+<rect class="haze" x="-1400" y="330" width="4800" height="120"/>
+<path fill="var(--tea-2)" d="M-1400 480 V446 C -500 428 -100 450 90 440 C 260 430 380 446 520 442 C 760 436 960 446 1120 440 C 1300 434 1480 448 1640 440 C 2200 430 2800 452 3400 440 V480 Z"/>
+<g id="dago"><path fill="var(--wallw)" d="M38 440 h16 v11 h-16 z M62 446 h14 v10 h-14 z M96 438 h18 v12 h-18 z M128 446 h15 v10 h-15 z M4 448 h15 v10 h-15 z"/><path fill="var(--tile)" d="M35 441 l6 -7 h10 l6 7 z M59 447 l5 -6 h8 l6 6 z M93 439 l7 -8 h10 l7 8 z M125 447 l5 -6 h9 l6 6 z M1 449 l5 -6 h9 l6 6 z"/><path fill="var(--w46-win)" d="M42 444 h3 v3.6 h-3 z M48 444 h3 v3.6 h-3 z M66 449.6 h3 v3 h-3 z M100 442.6 h3.6 v3.6 h-3.6 z M107 442.6 h3.6 v3.6 h-3.6 z M133 449.6 h4 v3 h-4 z M9 451.6 h4 v3 h-4 z"/><path class="lit" fill="var(--lit)" d="M42 444 h3 v3.6 h-3 z M66 449.6 h3 v3 h-3 z M107 442.6 h3.6 v3.6 h-3.6 z M133 449.6 h4 v3 h-4 z"/></g>
+<use href="#dago" x="1050" y="-4"/><use href="#dago" x="1420" y="-14"/><use href="#dago" x="-190" y="-6"/><use href="#dago" x="1660" y="0"/>
+<rect x="-1400" y="470" width="4800" height="30" class="f-grass"/>
+<!-- Gedung Sate: white arcades under a wide hipped roof, and the stacked tower with its skewer of six -->
+<g>
+  <ellipse class="cast" cx="306" cy="481" rx="170" ry="3"/>
+  <path d="M302 318 V296" stroke="var(--steel)" stroke-width="1.6"/><g class="f-bronze"><circle cx="302" cy="298" r="1.8"/><circle cx="302" cy="302" r="2.1"/><circle cx="302" cy="306" r="2.3"/><circle cx="302" cy="310" r="2.5"/><circle cx="302" cy="314.4" r="2.7"/><circle cx="302" cy="319" r="2.9"/></g>
+  <path fill="var(--wallw)" d="M288 350 h28 v14 h-28 z M282 372 h40 v18 h-40 z M274 398 h56 v82 h-56 z"/>
+  <path fill="var(--roof)" d="M302 321 C 305 332 314 340 324 345 L 318 351 h-32 L 280 345 C 290 340 299 332 302 321 Z M288 358 h28 L 330 368 L 326 373 h-48 L 274 368 Z M282 384 h40 L 338 395 L 334 400 h-64 L 266 395 Z"/>
+  <path fill="var(--roof-2)" opacity=".5" d="M302 321 C 305 332 314 340 324 345 L 318 351 h-10 Z M306 358 h10 L 330 368 L 326 373 h-14 Z M310 384 h12 L 338 395 L 334 400 h-18 Z"/>
+  <path fill="var(--wallw)" d="M160 426 h284 v54 h-284 z"/><path fill="var(--wallw-2)" d="M160 452 h284 v2.4 h-284 z M160 474 h284 v6 h-284 z"/>
+  <path fill="var(--roof)" d="M176 404 h96 v20 h60 v-20 h96 L 454 426 l-2 3 h-300 l-2 -3 Z"/><path d="M168 412 h104 M160 419 h112 M332 412 h104 M332 419 h112" stroke="var(--roof-2)" stroke-width="1" opacity=".7"/>
+  <path fill="var(--wallw)" d="M266 404 h72 v76 h-72 z"/><path fill="var(--wallw-2)" d="M262 402 h80 v4 h-80 z"/>
+  <path fill="var(--w46-win)" id="arc" d="M166 450 v-10 a4 4 0 0 1 8 0 v10 z M180 450 v-10 a4 4 0 0 1 8 0 v10 z M194 450 v-10 a4 4 0 0 1 8 0 v10 z M208 450 v-10 a4 4 0 0 1 8 0 v10 z M222 450 v-10 a4 4 0 0 1 8 0 v10 z M236 450 v-10 a4 4 0 0 1 8 0 v10 z M250 450 v-10 a4 4 0 0 1 8 0 v10 z"/>
+  <use href="#arc" y="23"/><use href="#arc" x="180"/><use href="#arc" x="180" y="23"/>
+  <path fill="var(--w46-win)" d="M272 440 v-20 a6 6 0 0 1 12 0 v20 z M296 440 v-22 a6 6 0 0 1 12 0 v22 z M320 440 v-20 a6 6 0 0 1 12 0 v20 z M292 480 v-22 a10 10 0 0 1 20 0 v22 z M291 354 h5 v7 h-5 z M299.6 354 h5 v7 h-5 z M308 354 h5 v7 h-5 z M286 376 h6 v7 h-6 z M299 376 h6 v7 h-6 z M312 376 h6 v7 h-6 z"/>
+  <g class="lit" fill="var(--lit)"><use href="#arc" y="23" opacity=".9"/><use href="#arc" x="180" opacity=".8"/><path d="M292 480 v-22 a10 10 0 0 1 20 0 v22 z M299.6 354 h5 v7 h-5 z M286 376 h6 v7 h-6 z M312 376 h6 v7 h-6 z"/></g>
+  <rect class="sunlit" x="160" y="404" width="284" height="76"/>
+  <use href="#palm" transform="translate(148 482)"/><use href="#tree" transform="translate(228 483) scale(.8)"/><use href="#tree" transform="translate(386 483) scale(.9)"/><use href="#palm" transform="translate(462 482) scale(.8)"/>
+</g>
+<!-- The Pasupati bridge over the Cikapundung: one white mast, a fan of stays, the deck running off to the west -->
+<g>
+  <path class="f-grey" d="M1144 436 h2000 v9 h-2000 z"/><path class="f-white" d="M1144 434 h2000 v3 h-2000 z"/><path fill="#0B1730" opacity=".16" d="M1144 443 h2000 v2.6 h-2000 z"/>
+  <path class="f-grey" d="M1206 445 h12 l2 35 h-16 z M1430 445 h12 l2 35 h-16 z M1556 445 h12 l2 35 h-16 z M1690 445 h12 l2 35 h-16 z M1830 445 h12 l2 35 h-16 z M1990 445 h12 l2 35 h-16 z"/>
+  <path d="M1318 288 L1180 435 M1318 298 L1204 435 M1318 308 L1228 435 M1318 318 L1252 435 M1318 330 L1276 435 M1322 288 L1460 435 M1322 298 L1436 435 M1322 308 L1412 435 M1322 318 L1388 435 M1322 330 L1364 435" stroke="var(--halo)" stroke-width="1.1" opacity=".9"/>
+  <path class="f-white" d="M1314 480 L1317 272 h6 L1326 480 z"/><path class="f-grey" d="M1320.6 480 V272 h2.4 L1326 480 z"/><circle class="blink" cx="1320" cy="270" r="1.7" fill="#FF5A5A"/>
+  <path class="lit" stroke="var(--lit)" stroke-width="1.8" stroke-dasharray="2 22" d="M1150 433 H2600"/>
+  <path fill="#4C6FA8" d="M1236 434 v-5 l3 -3.6 h8 l4 3.6 h4 v5 z"/><path fill="#E66A6A" d="M1486 434 v-5 l3 -3.6 h8 l4 3.6 h4 v5 z"/><path class="f-white" d="M1400 434 v-8 h16 v2 h5 l2 3 v3 z"/>
+</g>
+<g id="pines"><path id="pine" d="M30 484 V404 M30 410 l-5 5 M30 410 l5 5 M30 420 l-7 6 M30 420 l7 6 M30 431 l-9 7 M30 431 l9 7 M30 443 l-11 8 M30 443 l11 8 M30 456 l-13 9 M30 456 l13 9" stroke="var(--pine)" stroke-width="3" stroke-linecap="round" fill="none"/><use href="#pine" transform="translate(28 84) scale(.82)"/></g>
+<use href="#pines" x="1140"/><use href="#pines" transform="translate(500 48) scale(-.9 .9)"/><use href="#pines" x="30"/><use href="#pines" x="1470"/>
+<!-- ITB's axis, seen from Plaza Widya Nusantara: the twin Labtek buildings either side of the lawns -->
+<path class="f-plaza" d="M452 480 H1148 L1190 498 H410 Z"/>
+<g transform="translate(448 118) scale(1.1)">
+  <path fill="var(--lawn-2)" transform="translate(-1 60)" d="M250 204 C 250 196 258 192 264 194 C 266 188 276 187 280 192 C 284 186 294 186 296 192 C 300 188 308 189 309 194 H331 C 332 189 340 188 344 192 C 346 186 356 186 360 192 C 364 187 374 188 376 194 C 382 192 390 196 390 204 Z"/>
+  <use href="#pine" transform="translate(-26 -644) scale(1.35 2)"/>
+  <path fill="var(--lawn)" d="M166 330 L250 330 L276.6 280.6 L224.5 280.6 Z"/>
+  <path fill="var(--lawn)" d="M262 340 L306 340 L311 289.6 L282.9 289.6 Z"/>
+  <path fill="var(--shrub)" d="M298.4 337 a3.6 2.9 0 0 1 7.2 0 Z M299.6 329.6 a3.4 2.7 0 0 1 6.8 0 Z M300.6 322.9 a3.2 2.6 0 0 1 6.5 0 Z M301.6 316.9 a3.1 2.5 0 0 1 6.1 0 Z M302.4 311.5 a2.9 2.3 0 0 1 5.9 0 Z M303.2 306.5 a2.8 2.2 0 0 1 5.6 0 Z M303.9 302 a2.7 2.1 0 0 1 5.4 0 Z M304.6 297.8 a2.6 2.1 0 0 1 5.1 0 Z M305.2 294 a2.5 2 0 0 1 4.9 0 Z"/>
+  <path fill="var(--lawn)" d="M474 330 L390 330 L363.4 280.6 L415.5 280.6 Z"/>
+  <path fill="var(--lawn)" d="M378 340 L334 340 L329 289.6 L357.1 289.6 Z"/>
+  <path fill="var(--shrub)" d="M334.4 337 a3.6 2.9 0 0 1 7.2 0 Z M333.6 329.6 a3.4 2.7 0 0 1 6.8 0 Z M332.9 322.9 a3.2 2.6 0 0 1 6.5 0 Z M332.3 316.9 a3.1 2.5 0 0 1 6.1 0 Z M331.7 311.5 a2.9 2.3 0 0 1 5.9 0 Z M331.2 306.5 a2.8 2.2 0 0 1 5.6 0 Z M330.7 302 a2.7 2.1 0 0 1 5.4 0 Z M330.3 297.8 a2.6 2.1 0 0 1 5.1 0 Z M329.9 294 a2.5 2 0 0 1 4.9 0 Z"/>
+  <path fill="var(--rill)" d="M308 340 L332 340 L327.7 289.6 L312.3 289.6 Z"/>
+  <path d="M314 338 L316 291.1 M326 338 L324 291.1" stroke="#fff" stroke-width="1.2" opacity=".5"/>
+  <ellipse cx="320" cy="272.8" rx="58" ry="7.4" fill="var(--rim)"/>
+  <ellipse cx="320" cy="272.4" rx="50" ry="5.6" fill="var(--pool-g)"/>
+  <path fill="var(--pool-map)" d="M296 271.6 c 4 -1 9 .4 12 1.6 l -3 .8 c -3 -.6 -6 -1 -9 -2.4 z m 16 1.4 c 4 -.4 8 .2 10 .8 l -2 .9 c -3 -.2 -6 -.6 -8 -1.7 z m 13 -1.8 c 3 .2 5 1 6 2 l -3 .4 z m -22 -1.6 c 3 -.6 5 -.2 7 .6 l -2 .6 z"/>
+  <path fill="var(--rose)" d="M371.7 270.6 h2.6 l-.4 2.2 h-1.8 Z M369.6 272.4 h2.6 l-.4 2.2 h-1.8 Z M363.3 274.1 h2.6 l-.4 2.2 h-1.8 Z M353.4 275.4 h2.6 l-.4 2.2 h-1.8 Z M340.7 276.4 h2.6 l-.4 2.2 h-1.8 Z M326.2 276.9 h2.6 l-.4 2.2 h-1.8 Z M311.2 276.9 h2.6 l-.4 2.2 h-1.8 Z M296.7 276.4 h2.6 l-.4 2.2 h-1.8 Z M284 275.4 h2.6 l-.4 2.2 h-1.8 Z M274.1 274.1 h2.6 l-.4 2.2 h-1.8 Z M267.8 272.4 h2.6 l-.4 2.2 h-1.8 Z M265.7 270.6 h2.6 l-.4 2.2 h-1.8 Z M267.8 268.8 h2.6 l-.4 2.2 h-1.8 Z M274.1 267.1 h2.6 l-.4 2.2 h-1.8 Z M284 265.8 h2.6 l-.4 2.2 h-1.8 Z M296.7 264.8 h2.6 l-.4 2.2 h-1.8 Z M311.2 264.3 h2.6 l-.4 2.2 h-1.8 Z M326.2 264.3 h2.6 l-.4 2.2 h-1.8 Z M340.7 264.8 h2.6 l-.4 2.2 h-1.8 Z M353.4 265.8 h2.6 l-.4 2.2 h-1.8 Z M363.3 267.1 h2.6 l-.4 2.2 h-1.8 Z M369.6 268.8 h2.6 l-.4 2.2 h-1.8 Z"/>
+  <path d="M320 271.8 V252.8" stroke="var(--steel)" stroke-width="2"/><circle cx="320" cy="247.8" r="6.4" fill="var(--disc)"/><circle cx="320" cy="247.8" r="3.6" fill="none" stroke="var(--steel)" stroke-width="1" opacity=".6"/>
+  <use href="#labtek" style="--side-wall: var(--wall-2); --side-roof: var(--roof-3); --side-shade: var(--shade)"/>
+  <use href="#labtek" transform="matrix(-1 0 0 1 640 0)" style="--side-wall: var(--wall); --side-roof: var(--roof-4); --side-shade: var(--shade-2)"/>
+  <path d="M18 322.6 H146 L250.4 249 M622 322.6 H494 L389.6 249" stroke="var(--rule)" stroke-width="2" fill="none"/>
+  <use href="#lantern" transform="translate(283.5 281.9) scale(0.6)"/>
+  <use href="#lantern" transform="translate(356.5 281.9) scale(0.6)"/>
+  <use href="#bollard" transform="translate(256 341)"/>
+  <use href="#bollard" transform="translate(384 341)"/>
+  <use href="#bollard" transform="translate(162 331)"/>
+  <use href="#bollard" transform="translate(478 331)"/>
+  <use href="#ftree" transform="translate(286 263) scale(0.5)"/>
+  <use href="#ftree" transform="translate(354 263) scale(0.5) scale(-1 1)"/>
+  <use href="#ftree" transform="translate(232 282) scale(0.6)"/>
+  <use href="#ftree" transform="translate(408 282) scale(0.6) scale(-1 1)"/>
+  <use href="#ftree" transform="translate(206 312) scale(0.9)"/>
+  <use href="#ftree" transform="translate(434 312) scale(0.9) scale(-1 1)"/>
+</g>
+<use href="#tree" transform="translate(438 496) scale(1.25)"/><use href="#tree" transform="translate(1166 496) scale(1.25)"/><use href="#tree" transform="translate(120 497) scale(1.1)"/><use href="#tree" transform="translate(1250 497) scale(1.1)"/><use href="#tree" transform="translate(1410 497)"/><use href="#tree" transform="translate(1540 497) scale(1.2)"/><use href="#tree" transform="translate(-40 497) scale(1.2)"/><use href="#tree" transform="translate(1700 497)"/>
+<!-- Between two lectures -->
+<use href="#walk" transform="translate(690 497)"/><use href="#walk" transform="translate(706 497.5) scale(-1 1)" style="--top: var(--rose); --bag: var(--gold-soft)"/><use href="#walk" transform="translate(906 497) scale(-1 1)" style="--top: var(--teal)"/><use href="#walk" transform="translate(1020 498) scale(1.05)" style="--top: var(--flame)"/><use href="#walk" transform="translate(560 498) scale(1.05)" style="--top: var(--board)"/>
