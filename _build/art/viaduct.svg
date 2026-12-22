@@ -1,0 +1,12 @@
+<!-- The high-speed line, on its viaduct in front of the city. This goes behind the train: the far noise barrier (the
+     panels between grey posts beside the towns, an open railing past the campus), the slab and the overhead line -->
+<defs>
+  <pattern id="vSound" width="64" height="26" y="522" patternUnits="userSpaceOnUse"><rect width="64" height="26" fill="var(--vd-3)"/><path d="M0 6.5 H64 M0 13 H64 M0 19.5 H64" stroke="var(--vd-4)" stroke-width="1"/><path d="M1.5 0 V26" stroke="var(--vd-2)" stroke-width="3"/></pattern>
+  <pattern id="vRail" width="16" height="10" y="545" patternUnits="userSpaceOnUse"><path d="M0 1 H16 M0 8.4 H16" stroke="var(--vd)" stroke-width="2"/><path d="M4 1 V9 M6.4 1 V9 M8.8 1 V9 M11.2 1 V9 M13.6 1 V9" stroke="var(--vd)" stroke-width="1.1"/><rect y="-.4" width="2.6" height="10.4" fill="var(--vd)"/><rect x="2" width=".7" height="10" fill="var(--vd-2)"/></pattern>
+  <g id="pier"><path fill="var(--vd-2)" d="M-31 571 H31 L 15 582 V604 H-15 V582 Z"/><path fill="var(--vd)" d="M-31 571 H-6 L-7 582 V604 H-15 V582 Z"/><path fill="#0B1730" opacity=".22" d="M-31 571 H31 L 26 574.4 H-26 Z"/><path fill="var(--vd-3)" d="M-23 603 H23 V608 H-23 Z"/><path d="M0 556 V571" stroke="var(--vd-4)" stroke-width="1.4"/></g>
+</defs>
+<rect x="-1400" y="544" width="4800" height="66" class="f-grass2"/><rect x="-1400" y="566" width="4800" height="44" fill="#0B1730" opacity=".12"/>
+<path fill="var(--hill-2)" d="M-1400 600 V590 q 40 -9 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V600 Z"/>
+<path fill="url(#vSound)" d="M-1400 522 H448 V546 H-1400 Z M1152 522 H3400 V546 H1152 Z"/><path d="M448 534 H1152 M448 540 H1152" stroke="var(--vd-3)" stroke-width="1.4"/><path d="M448 540 H1152" stroke="var(--vd-3)" stroke-width="13" stroke-dasharray="1.6 14.4"/>
+<rect x="-1400" y="544" width="4800" height="6" fill="var(--vd-4)"/><path d="M-1400 545.6 H3400" stroke="var(--rail)" stroke-width="1.8"/>
+<rect x="-1400" y="488" width="4800" height="57" fill="url(#masts)"/>

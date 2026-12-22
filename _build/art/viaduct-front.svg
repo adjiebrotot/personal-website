@@ -1,0 +1,7 @@
+<!-- And this in front of it, as in the photographs: the concrete railing that hides the rails, the slab's edge, the box
+     girders and a pier every 32 m -->
+<g>
+  <path fill="var(--vd-4)" d="M-1400 556 H3400 V571 H-1400 Z"/><path fill="#fff" opacity=".12" d="M-1400 558 H3400 V562 H-1400 Z"/>
+  <use href="#pier" x="-456"/><use href="#pier" x="-208"/><use href="#pier" x="40"/><use href="#pier" x="288"/><use href="#pier" x="536"/><use href="#pier" x="784"/><use href="#pier" x="1032"/><use href="#pier" x="1280"/><use href="#pier" x="1528"/><use href="#pier" x="1776"/><use href="#pier" x="2024"/>
+  <rect x="-1400" y="545" width="4800" height="10" fill="url(#vRail)"/><rect x="-1400" y="553.4" width="4800" height="5.6" fill="var(--vd)"/><rect x="-1400" y="557.6" width="4800" height="1.6" fill="var(--vd-2)"/>
+</g>

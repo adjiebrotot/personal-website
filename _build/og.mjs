@@ -38,8 +38,10 @@ await page.goto(base + '/about/', { waitUntil: 'load' });
 await page.evaluate(() => {
   const view = (n) => document.querySelector('#stop-' + n + ' .view svg').innerHTML;
   const kit = document.querySelector('body > svg').outerHTML;
+  // One track runs through both halves, so Bandung leaves its viaduct and the Whoosh on the page.
+  const bandung = view(1).replace(/<use href="#road"[\s\S]*/, '<use href="#track"></use><use href="#edge"></use>');
   document.body.innerHTML = kit + '<div class="og"><p class="hand og-eyebrow">about me</p><h1>From Bandung to <span>Perth</span></h1>'
-    + '<svg class="og-a" viewBox="418 116 800 475"><g>' + view(1) + '</g></svg>'
+    + '<svg class="og-a" viewBox="418 116 800 475"><g>' + bandung + '</g></svg>'
     + '<svg class="og-b" viewBox="400 116 800 475"><g>' + view(5) + '</g></svg>'
     + '<svg class="og-t" viewBox="0 0 1200 600"><use href="#tpTrain" transform="translate(285 517.5) scale(1.3)"/></svg></div>';
 });

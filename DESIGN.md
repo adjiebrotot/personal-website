@@ -33,8 +33,9 @@ homepage shows it whole, the about page rides through it stop by stop, and the 4
 off the line.
 
 - **Drawings** live once each in `_build/art/*.svg` and are copied between `<!-- @art name -->`
-  markers by `core.py`, which also strips comments and shortens the paths. Edit the file, never
-  the copy. `DRAWINGS` in `core.py` says which page gets which.
+  markers by `core.py`, which also strips comments, shortens the paths and puts every shape's attributes
+  in one order (gzip likes the repeats). Edit the file, never the copy. `DRAWINGS` in `core.py` says which
+  page gets which. Rows of bars (railings, shutters, fences, fins) are one thick dashed stroke, not a line each.
 - **One coordinate system**: 1600 wide, the ground at y 480, the road 498 to 520, the rail at
   y 545. A tower drawn for one page stands on any other without scaling.
 - **Light**: the sun is on the left. Towers get a `.sunlit` overlay, things stand on a `.cast`
@@ -42,16 +43,23 @@ off the line.
   `.lit` is anything that only shines after dark.
 - **Real vehicles**: the plane, buses, tram and trains wear their real liveries. They are drawn once, in
   `index.html`, and the other pages borrow them (`VEHICLES` in `core.py`), so a page never has a made-up one.
+  The Whoosh (`art/whoosh.svg`) is the homepage's CR400 with its own red swoosh off (`--sw: none`) and KCIC's
+  livery painted over it.
 - **Flat, side on**: everything is a straight-on 2D elevation, vehicles and boats in pure side view. A photo is for
   picking out the shape, colours and a few telling parts; don't trace it, and never bring its perspective along.
 - **Real places**: a building is drawn from the real one and named in a comment. Fill the
   distance with haze, not with invented landmarks.
 - **A stop** (about pages) is `.stop-top` (sky, pin, place, heading), a full-width `.view`, then
-  the `.story`. `.view.tall` keeps a high skyline clear of the heading. The road (`#track`), the
-  ground edge (`#edge`) and the train (`#tpTrain`) are the same in every view, which is what ties
-  them together.
-- **Motion**: `_build/journey.js` moves the train and the line map with the scroll and plays a
-  view only while it is on screen. Only `transform` and `opacity` animate, and with reduced
+  the `.story`. `.view.tall` keeps a high skyline clear of the heading. The road and the ground
+  edge (`#edge`) run through every view, which is what ties them together, and each place has its own ride:
+  the Whoosh on a viaduct in Bandung (`.view.deep` makes room for the piers), a TransJakarta in its busway,
+  a Shinkansen in the Pilbara, a Transperth train in Perth. The teaching stop is a street in lockdown: no
+  train, one courier. `#road` is the road alone, `#track` adds the ground-level railway.
+- **Equipment is real too**: the substation and the towers follow the side elevations of the site owner's Substation
+  Designer (132 kV, 9 units to the metre), in the order the current meets them.
+- **Motion**: `_build/journey.js` moves the ride and the line map with the scroll and plays a
+  view only while it is on screen. A `.ride` states its length in `data-len` (580 if it doesn't) and goes right to
+  left with `.back`. Vehicles in one lane share one `--d`, or the fast one drives through the slow one. Only `transform` and `opacity` animate, and with reduced
   motion everything stands still in a place that makes sense.
 - **Sheets**: `_build/layers.js` deals each drawing into stacked copies of its `<svg>`, moving parts on their own, so the
   city is painted once and the graphics chip does the moving. A new moving class goes in its `MOVES` (whole parts) or

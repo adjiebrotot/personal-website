@@ -3,8 +3,8 @@
    painted once. The markup stays one whole picture for readers without a script, and for search engines. */
 var layers = (function () {
   // Whole parts that travel or turn, and small bits that move inside a part that stands still.
-  var MOVES = '.drift, .traffic, .ride, .fly, .hop, .plane, .bus, .train, .roo, .roo-wire, .spin';
-  var BITS = '.blink, .jet, .swan, .haul, .pulse, .ask, .rec, .charge, .arcs, .hop, .flame-glow', JOINTS = ', .spin, .rY';
+  var MOVES = '.drift, .traffic, .ride, .fly, .hop, .plane, .bus, .train, .roo, .roo-wire, .virus, .spin';
+  var BITS = '.blink, .jet, .swan, .haul, .pulse, .ask, .rec, .charge, .hop, .flame-glow', JOINTS = ', .spin, .rY';
   var list = function (x) { return [].slice.call(x); };
   // Does this element, or a drawing it reuses, hold any of these?
   var holds = function (el, sel, deep) {
@@ -46,7 +46,7 @@ var layers = (function () {
     };
     list(svg.children).forEach(function (el) {
       if (el.matches('defs, title')) return;
-      var on = el.matches(MOVES) || (!el.querySelector('.f-white, .f-grey, .s-wire') && el.querySelector('.spin'));
+      var on = el.matches(MOVES) || !!(!el.querySelector('.f-white, .f-grey, .s-wire') && el.querySelector('.spin'));
       if (moving === null) moving = on;
       if (on !== moving) { sheet(on); if (on) { bits.forEach(function (b) { last.appendChild(b); }); bits = []; } }
       if (last !== svg) last.appendChild(el);
