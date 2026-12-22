@@ -29,6 +29,6 @@
   <path fill="var(--steel)" d="M862 424 h4 v97 h-4 z M748 424 h4 v97 h-4 z"/>
   <rect x="736" y="410" width="142" height="54" rx="6" fill="#0052CC" stroke="#fff" stroke-width="3"/><text x="807" y="449.5" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="37" letter-spacing="1" fill="#fff">404</text>
 </g>
-<g><use href="#rooShape" transform="translate(934 521) scale(.86)" class="f-copper"/><circle cx="955.5" cy="490.5" r="1.1" fill="#14203A"/><path fill="var(--wood)" d="M897 508 h20 v13 h-20 z"/><path d="M903 508 v-3 h8 v3 M897 513 h20" stroke="var(--wood-2)" stroke-width="1.4" fill="none"/></g>
+<g><use href="#rooShape" transform="translate(934 521) scale(.86)" class="f-copper"/><path fill="var(--wood)" d="M897 508 h20 v13 h-20 z"/><path d="M903 508 v-3 h8 v3 M897 513 h20" stroke="var(--wood-2)" stroke-width="1.4" fill="none"/></g>
 <use href="#edge"/>
 <g class="train"><use href="#tpTrain" y="515"/></g>

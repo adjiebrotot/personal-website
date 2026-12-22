@@ -149,7 +149,7 @@ html { -webkit-text-size-adjust: 100%; }
     radial-gradient(circle at 36% 34%, #FFFDF2 0, #F1EEDF 52%, #C3C6D2 100%);
 }
 .moon::before { content: ''; position: absolute; inset: -130%; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(226, 234, 255, .34) 26%, rgba(170, 196, 255, .12) 55%, rgba(170, 196, 255, 0)); }
-.cloud { position: absolute; left: 0; top: var(--y); width: calc(190px * var(--s)); overflow: visible; opacity: calc(.12 + .84 * var(--sun-on)); transition: opacity .6s; animation: drift var(--dur) linear infinite; animation-delay: var(--del); }
+.cloud { position: absolute; left: 0; top: var(--y); width: calc(190px * var(--s)); overflow: visible; opacity: calc(.12 + .84 * var(--sun-on)); transition: opacity .6s; animation: drift var(--dur) linear infinite; animation-delay: var(--del); animation-play-state: var(--play, paused); }
 @keyframes drift { from { transform: translateX(105vw); } to { transform: translateX(-260px); } }
 .stars { position: absolute; inset: 0; opacity: var(--star-on); transition: opacity .6s; -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
 .stars::before, .stars::after { content: ''; position: absolute; inset: 0; background-repeat: repeat; }
@@ -186,18 +186,32 @@ html { -webkit-text-size-adjust: 100%; }
 .s-rail { stroke: var(--rail); stroke-width: 2; }
 .s-white { fill: none; stroke: var(--white-b); }
 
-.spin { animation: spin var(--spd, 5s) linear infinite; }
+.spin { animation: spin var(--spd, 5s) linear infinite; animation-play-state: var(--play, paused); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .f-mon { fill: var(--mon); } .f-mon2 { fill: var(--mon-2); } .f-mon3 { fill: var(--mon-3); }
 .f-bhp { fill: var(--bhp); } .f-bhp2 { fill: var(--bhp-2); } .f-cp { fill: var(--cp); } .f-cp2 { fill: var(--cp-2); } .f-pal { fill: var(--pal); } .f-pal3 { fill: var(--pal-3); } .f-w46 { fill: var(--w46); } .f-w462 { fill: var(--w46-2); }
 .s-steel { fill: none; stroke: var(--steel); stroke-linecap: square; }
-.blink { animation: blink 1.6s steps(1) infinite; opacity: var(--lit-on); }
+.blink { animation: blink 1.6s steps(1) infinite; opacity: var(--lit-on); animation-play-state: var(--play, paused); }
 @keyframes blink { 50% { opacity: 0; } }
-.swan { animation: glide 22s ease-in-out infinite alternate; }
+.stad { transform: translate(1856px, 478px) scale(.76); }
+.swan { animation: glide 22s ease-in-out infinite alternate; animation-play-state: var(--play, paused); }
 @keyframes glide { from { transform: translateX(0); } to { transform: translateX(110px); } }
-.jet { transform-box: fill-box; transform-origin: 50% 100%; animation: jet 1.6s ease-in-out infinite alternate; }
+.jet { transform-box: fill-box; transform-origin: 50% 100%; animation: jet 1.6s ease-in-out infinite alternate; animation-play-state: var(--play, paused); }
 .jet:nth-of-type(2) { animation-delay: -.5s; } .jet:nth-of-type(3) { animation-delay: -1s; }
 @keyframes jet { from { transform: scaleY(.75); } to { transform: scaleY(1.08); } }
+/* The kangaroo: jointed, and one hop is .6 s. It lands, sinks, pushes off, trails its legs, tucks them and swings them
+   forward to land again, the tail working against the legs. Without motion it sits. */
+.rY, .rT, .rB, .rA, .rH, .rK, .rF { animation: rY .6s ease-in-out infinite; animation-play-state: var(--play, paused); }
+.rT, .rB, .rH { transform-origin: 5px -11.5px; } .rA { transform-origin: 16px -25px; } .rK { transform-origin: 12px -6.8px; } .rF { transform-origin: 3px -2.4px; }
+.rT { animation-name: rT; } .rB { animation-name: rB; } .rA { animation-name: rA; } .rH { animation-name: rH; } .rK { animation-name: rK; } .rF { animation-name: rF; }
+@keyframes rY { 0%, 100% { transform: translateY(-1.4px); animation-timing-function: ease-out; } 16% { transform: translateY(0.8px); animation-timing-function: ease-in; } 36% { transform: translateY(-11.9px); animation-timing-function: ease-out; } 56% { transform: translateY(-15.9px); animation-timing-function: ease-in; } }
+@keyframes rT { 16% { transform: rotate(14deg); } 36% { transform: rotate(4deg); } 62% { transform: rotate(16deg); } 84% { transform: rotate(30deg); } 0%, 100% { transform: rotate(26deg); } }
+@keyframes rB { 16% { transform: rotate(30deg); } 36% { transform: rotate(22deg); } 62% { transform: rotate(24deg); } 84% { transform: rotate(28deg); } 0%, 100% { transform: rotate(26deg); } }
+@keyframes rA { 16% { transform: rotate(12deg); } 36% { transform: rotate(2deg); } 62% { transform: rotate(-6deg); } 84% { transform: rotate(0deg); } 0%, 100% { transform: rotate(6deg); } }
+@keyframes rH { 16% { transform: rotate(4deg); } 36% { transform: rotate(40deg); } 62% { transform: rotate(22deg); } 84% { transform: rotate(-20deg); } 0%, 100% { transform: rotate(-14deg); } }
+@keyframes rK { 16% { transform: rotate(4deg); } 36% { transform: rotate(-40deg); } 62% { transform: rotate(12deg); } 84% { transform: rotate(-14deg); } 0%, 100% { transform: rotate(-10deg); } }
+@keyframes rF { 16% { transform: rotate(-8deg); } 36% { transform: rotate(34deg); } 62% { transform: rotate(30deg); } 84% { transform: rotate(26deg); } 0%, 100% { transform: rotate(24deg); } }
+.seam { stroke: #14203A; stroke-opacity: .32; stroke-width: .5; }
 .desk { fill: #FFC93C; opacity: 0; transition: opacity .3s; }
 /* @end scene */
 
@@ -337,33 +351,36 @@ h1 .name { color: var(--brand); }
 /* A skyline that reaches the top of its drawing keeps clear of the heading. */
 .view.tall { margin-top: clamp(8px, 1.6vw, 28px); }
 .view svg { position: absolute; left: 50%; bottom: 0; display: block; height: 100%; width: calc(var(--h) * 3.2654); max-width: none; transform: translateX(-50%); overflow: visible; }
-.view .ride { transform: translateX(var(--x, 560px)); }
-.view .drift { animation: drift2 var(--d, 120s) linear infinite; animation-delay: var(--o, 0s); }
+.view .ride { transform: translateX(560px); }
+.view .drift { animation: drift2 var(--d, 120s) linear infinite; animation-delay: var(--o, 0s); animation-play-state: var(--play, paused); }
 @keyframes drift2 { from { transform: translateX(-1500px); } to { transform: translateX(2900px); } }
 .view .drift use { opacity: calc(.1 + .85 * var(--sun-on)); }
-.view:not(.live) * { animation-play-state: paused !important; }
-.pulse { animation: pulse-x var(--d) linear var(--o, 0s) infinite; }
-.pulse > * { animation: pulse-y var(--d) var(--o, 0s) infinite; }
+.view.live, .hero { --play: running; }
+.js .hero:not(.live) { --play: paused; }
+.view, .end, .hero { pointer-events: none; }
+.pulse { animation: pulse-x var(--d) linear var(--o, 0s) infinite; animation-play-state: var(--play, paused); }
+.pulse > * { animation: pulse-y var(--d) var(--o, 0s) infinite; animation-play-state: var(--play, paused); }
 @keyframes pulse-x { to { transform: translateX(var(--dx)); } }
 @keyframes pulse-y { 0% { transform: none; animation-timing-function: cubic-bezier(.33, .67, .67, 1); } 50% { transform: translateY(var(--sag)); animation-timing-function: cubic-bezier(.33, 0, .67, .33); } 100% { transform: none; } }
-.ask { opacity: 0; animation: ask 8s var(--o, 0s) infinite; }
+.ask { opacity: 0; animation: ask 8s var(--o, 0s) infinite; animation-play-state: var(--play, paused); }
 @keyframes ask { 0%, 4% { opacity: 0; transform: translateY(6px); } 8%, 30% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateY(-4px); } }
-.rec, .charge { animation: rec 1.6s steps(1) infinite; }
+.rec, .charge { animation: rec 1.6s steps(1) infinite; animation-play-state: var(--play, paused); }
 @keyframes rec { 50% { opacity: .25; } }
-.haul { animation: haul 34s linear infinite; }
+.haul { animation: haul 34s linear infinite; animation-play-state: var(--play, paused); }
 @keyframes haul { from { transform: translateX(-420px); } to { transform: translateX(560px); } }
 .haul use { transform-box: view-box; }
-.traffic { animation: traffic var(--d, 30s) linear var(--o, 0s) infinite; }
+.traffic { animation: traffic var(--d, 30s) linear var(--o, 0s) infinite; animation-play-state: var(--play, paused); }
 @keyframes traffic { from { transform: translateX(2300px); } to { transform: translateX(-900px); } }
 .contrail { opacity: calc(.25 + .55 * var(--sun-on)); }
-.fly { animation: land 26s linear infinite; }
+.fly { animation: land 26s linear infinite; animation-play-state: var(--play, paused); }
 @keyframes land { from { transform: translate(-900px, -30px); } to { transform: translate(1900px, 24px); } }
-.arcs { opacity: 0; animation: arcs 7s linear infinite; }
+.arcs { opacity: 0; animation: arcs 7s linear infinite; animation-play-state: var(--play, paused); }
 @keyframes arcs { 0%, 91% { opacity: 0; } 92%, 93% { opacity: 1; } 94% { opacity: .1; } 95%, 96% { opacity: .9; } 97%, 100% { opacity: 0; } }
-.hop { animation: hop-x 16s linear infinite; }
-.hop-y { animation: hop-y .8s cubic-bezier(.3, .6, .4, 1) infinite; }
+.hop { animation: hop-x 16s linear infinite; animation-play-state: var(--play, paused); }
 @keyframes hop-x { from { transform: translateX(-140px); } to { transform: translateX(520px); } }
-@keyframes hop-y { 0%, 100% { transform: none; } 50% { transform: translateY(-16px); } }
+
+/* Perth's own stop has room for the stadium closer up. */
+.view .stad { transform: translate(1914px, 478px) scale(1.16); }
 
 /* The story under each view: words in reading columns, projects and photos in rows. */
 .story { position: relative; z-index: 1; padding: clamp(18px, 3vw, 34px) 0 clamp(44px, 8vh, 88px); }
@@ -468,13 +485,10 @@ h1 .name { color: var(--brand); }
 .js .map .heart { opacity: 0; transform: scale(.2); transition: opacity .3s, transform .4s cubic-bezier(.3, .7, .2, 1.6); }
 .js .map.landed .heart { opacity: 1; transform: none; }
 /* The homepage's roo, hopping about the south-west while the map is on screen. */
-.mroo use { fill: var(--roo); stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; }
-.mroo .eye { fill: var(--ink); }
-.mroo-x { transform-box: fill-box; transform-origin: center; animation: mroo-x 8s linear infinite paused; }
-.mroo-y { transform-box: fill-box; transform-origin: center bottom; animation: mroo-y .9s cubic-bezier(.3, .6, .4, 1) infinite paused; }
-.map.live .mroo-x, .map.live .mroo-y { animation-play-state: running; }
+.mroo { fill: var(--roo); stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; } .mroo .seam { stroke: var(--ink); stroke-opacity: 1; stroke-width: 1; }
+.mroo-x { transform-box: fill-box; transform-origin: center; animation: mroo-x 8s linear infinite; animation-play-state: var(--play, paused); }
+.map.live { --play: running; }
 @keyframes mroo-x { 0% { transform: translateX(0) scaleX(1); } 45% { transform: translateX(56px) scaleX(1); } 50% { transform: translateX(56px) scaleX(-1); } 95% { transform: translateX(0) scaleX(-1); } 100% { transform: translateX(0) scaleX(1); } }
-@keyframes mroo-y { 0%, 100% { transform: translateY(0) scale(1.08, .88); } 12% { transform: translateY(0) scale(.94, 1.08); } 50% { transform: translateY(-20px) scale(1); } 88% { transform: translateY(0) scale(1); } }
 
 /* Finale and quick answers */
 .finale { position: relative; z-index: 1; text-align: center; padding: clamp(10px, 4vh, 30px) 0 clamp(40px, 8vh, 80px); }

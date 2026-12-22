@@ -11,6 +11,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 from html.parser import HTMLParser
 
@@ -22,7 +24,7 @@ MAIN = ['index.html', 'about/index.html', 'id/about/index.html', '404.html']
 NOTES = ['not that important', 'as words', 'hope it can help you too']
 # Gzipped kB per page. The about pages carry five full scenes (_build/art/), the homepage's branded vehicles and the
 # longest text, so they get more; everything is still one request, with no image, font or script held back for the first paint.
-BUDGET = {'index.html': 60, 'about/index.html': 76, 'id/about/index.html': 76}
+BUDGET = {'index.html': 60, 'about/index.html': 80, 'id/about/index.html': 80}
 problems = []
 
 
@@ -139,6 +141,17 @@ def check_page(f):
     return s
 
 
+def check_scripts(f, s):
+    """One stray bracket stops a whole page's script without a word. Node (already needed for og.mjs) reads each one."""
+    if not shutil.which('node'):
+        print('%s: scripts not checked, node is missing' % f)
+        return
+    for n, m in enumerate(re.finditer(r'<script(?![^>]*(?:\bsrc=|ld\+json))[^>]*>(.*?)</script>', s, re.S), 1):
+        r = subprocess.run(['node', '--check', '-'], input=m.group(1), capture_output=True, text=True)
+        if r.returncode:
+            bad(f, 'inline script %d: %s' % (n, next((l for l in r.stderr.splitlines() if 'Error' in l), 'does not parse')))
+
+
 def style_of(s):
     return '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', s, re.S))
 
@@ -182,6 +195,7 @@ def main():
             continue
         s = check_page(f)
         check_design(f, s)
+        check_scripts(f, s)
         if f in MAIN[:3]:
             sizes[f] = (len(s.encode()), len(gzip.compress(s.encode(), 9)))
     # Sitemap: every URL is a real page.

@@ -22,13 +22,13 @@ ART = '_build/art/%s.svg'
 JS = '_build/%s.js'
 # Which blocks each page carries. The 404 has no top bar, so no chrome.
 PAGES = {
-    'index.html': ['core', 'chrome', 'scene'],
-    'about/index.html': ['core', 'chrome', 'scene', 'about', 'journey'],
-    'id/about/index.html': ['core', 'chrome', 'scene', 'about', 'journey'],
+    'index.html': ['core', 'chrome', 'scene', 'layers'],
+    'about/index.html': ['core', 'chrome', 'scene', 'about', 'layers', 'journey'],
+    'id/about/index.html': ['core', 'chrome', 'scene', 'about', 'layers', 'journey'],
     '404.html': ['core', 'scene'],
 }
 # Blocks that are a script of their own instead of a part of core.css.
-SCRIPTS = ['journey']
+SCRIPTS = ['layers', 'journey']
 # The drawings each page carries, in the order they are painted.
 DRAWINGS = {
     'index.html': ['sky', 'kit', 'jakarta-far', 'perth-far', 'monas', 'jakarta', 'perth', 'bundaran'],
@@ -108,6 +108,8 @@ def lean(text, kind):
         text = re.sub(r'>\s+<', '><', text)
         return re.sub(r'\s+(?=/?>)', '', text).strip()
     text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    if kind == 'js':
+        text = re.sub(r'^\s*//.*$', '', text, flags=re.M)
     if kind == 'css':
         text = re.sub(r' *([{};]) *', r'\1', text.replace(': ', ':').replace(', ', ',')).replace(';}', '}')
     return '\n'.join(l.strip() for l in text.split('\n') if l.strip())

@@ -27,7 +27,7 @@ about page's text), or not at all.
   site and the blog use.
 - Animate only `transform` and `opacity`; honour `prefers-reduced-motion`; pause the skyline
   and the about views when they're off screen.
-- `_build/check.py` holds the gzipped budget: 60 kB for the homepage, 76 kB for the about pages.
+- `_build/check.py` holds the gzipped budget: 60 kB for the homepage, 80 kB for the about pages.
 - Images are WebP with `width`/`height`, `loading="lazy"` below the fold.
 
 ## One design system
@@ -36,7 +36,8 @@ about page's text), or not at all.
   `/* @sync ... */` markers by `python3 _build/core.py`. Never edit between the markers, and never
   redefine a shared token in a page. `DESIGN.md` explains the scales and the parts.
 - Drawings live in `_build/art/*.svg` (copied between `<!-- @art name -->` markers) and the about pages' script in
-  `_build/journey.js`, both by the same `core.py`. All scenes share one coordinate system and one light; see "One
+  `_build/journey.js`, both by the same `core.py`. `_build/layers.js` keeps the scenes' motion off the main thread
+  (rules under "Sheets" in `DESIGN.md`). All scenes share one coordinate system and one light; see "One
   landscape" in `DESIGN.md`.
 - The plane, buses, tram and trains are the owner's branded designs (real liveries: Singapore Airlines, Qantas,
   Transperth, TransJakarta, PTV and so on), drawn in `index.html`. Every other page borrows them from there through

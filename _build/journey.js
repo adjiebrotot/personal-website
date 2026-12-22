@@ -13,9 +13,13 @@
     if (on) { el.classList.add('in'); if (io) io.unobserve(el); }
   });
 
-  /* Only a view that is on screen moves. */
+  /* Only what is on screen moves, and a view is dealt into sheets (layers.js) shortly before it is first seen. */
   var map = document.getElementById('map');
-  watch(all('.view').concat(map), { rootMargin: '80px' }, function (el, on) { el.classList.toggle('live', on); });
+  if (!still) layers.unpack(map.querySelector('svg') || map);
+  if (!still) watch(all('.view > svg'), { rootMargin: '600px' }, function (svg, on, io) {
+    if (on) { layers(svg); if (io) io.unobserve(svg); }
+  });
+  watch(all('.view').concat(map, all('.hero')), { rootMargin: '80px' }, function (el, on) { el.classList.toggle('live', on); });
 
   /* The train crosses each view while the reader scrolls past it, in at the left and out at the right. */
   var rides = all('.ride').map(function (g) { return { g: g, view: g.closest('.view, .end') }; });
@@ -25,39 +29,47 @@
     if (b.bottom < -60 || b.top > innerHeight + 60) return;
     var half = innerWidth / 2 / (b.height / (end ? 66 : 490));
     var p = still ? .5 : end ? clamp((innerHeight - b.top) / (b.height + 90)) * .62 : clamp((innerHeight - b.top) / (innerHeight + b.height));
-    r.g.style.setProperty('--x', (800 - half - TRAIN + (2 * half + TRAIN + 20) * p).toFixed(1) + 'px');
+    return function () { r.g.style.transform = 'translateX(' + (800 - half - TRAIN + (2 * half + TRAIN + 20) * p).toFixed(1) + 'px)'; };
   }
 
   /* The line map: --at runs 0 to 1, one quarter for each leg. The train pulls in as a stop reaches the top of the
      screen (where its link lands); the name lights up a little sooner, once the stop is what the reader is looking at. */
-  var line = document.querySelector('.line'), links = all('a', line), stops = all('.stop');
+  var line = document.querySelector('.line'), links = all('a', line), stops = all('.stop'), shown = -1;
   function where() {
     var n = stops.length - 1, at = 0, now = 0, tops = stops.map(function (s) { return s.getBoundingClientRect().top; });
     tops.forEach(function (t, i) {
       if (t < innerHeight * .45) now = i;
       if (t < 80) at = i < n ? i + clamp((80 - t) / (tops[i + 1] - t)) : n;
     });
-    line.style.setProperty('--at', (at / n).toFixed(4));
-    links.forEach(function (a, i) {
-      a.classList.toggle('been', i <= now);
-      if (i === now) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
-    });
+    return function () {
+      line.style.setProperty('--at', (at / n).toFixed(4));
+      if (now !== shown) links.forEach(function (a, i) {
+        a.classList.toggle('been', i <= now);
+        if (i === now) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+      });
+      shown = now;
+    };
   }
 
   /* Jakarta to Perth: the plane flies as far as the reader has scrolled, and a heart waits at the other end. */
-  var route = map.querySelector('.route-on'), jet = map.querySelector('.jet-on'), len = route.getTotalLength();
+  var route = map.querySelector('.route-on'), jet = map.querySelector('.jet-on'), len = route.getTotalLength(), flown = -1;
   route.style.strokeDasharray = len + ' ' + len;
   function fly() {
     var b = map.getBoundingClientRect(), p = still ? 1 : clamp((innerHeight * .8 - b.top) / (innerHeight * .75));
+    if (p === flown) return;
+    flown = p;
     var e = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p), at = len * e;
     var a = route.getPointAtLength(Math.max(0, at - 1)), z = route.getPointAtLength(Math.min(len, at + 1)), c = route.getPointAtLength(at);
-    jet.setAttribute('transform', 'translate(' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ') rotate(' + (Math.atan2(z.y - a.y, z.x - a.x) * 180 / Math.PI).toFixed(1) + ')');
-    route.style.strokeDashoffset = (len - at).toFixed(1);
-    map.classList.toggle('landed', p > .97);
+    return function () {
+      jet.setAttribute('transform', 'translate(' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ') rotate(' + (Math.atan2(z.y - a.y, z.x - a.x) * 180 / Math.PI).toFixed(1) + ')');
+      route.style.strokeDashoffset = (len - at).toFixed(1);
+      map.classList.toggle('landed', p > .97);
+    };
   }
 
   var queued = false;
-  function update() { queued = false; rides.forEach(ride); where(); fly(); }
+  // Everything is measured first and moved after, so the page is laid out once a frame at most.
+  function update() { queued = false; rides.map(ride).concat(where(), fly()).forEach(function (go) { if (go) go(); }); }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);

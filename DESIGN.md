@@ -51,6 +51,12 @@ off the line.
 - **Motion**: `_build/journey.js` moves the train and the line map with the scroll and plays a
   view only while it is on screen. Only `transform` and `opacity` animate, and with reduced
   motion everything stands still in a place that makes sense.
+- **Sheets**: `_build/layers.js` deals each drawing into stacked copies of its `<svg>`, moving parts on their own, so the
+  city is painted once and the graphics chip does the moving. A new moving class goes in its `MOVES` (whole parts) or
+  `BITS` (small ones). Three things put the work back on the main thread, every frame: a loop inside something at
+  `opacity: 0`, a loop shorter than about half a second, and measuring positions in `requestAnimationFrame`.
+- **The kangaroo** is in parts in `art/kit.svg`: `#rooShape` sits, `#rooHop` hops (seven joints, one .6 s loop in
+  `core.css`). Use those two anywhere; don't draw another.
 
 ## Parts
 
