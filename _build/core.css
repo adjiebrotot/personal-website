@@ -232,8 +232,8 @@ html { -webkit-text-size-adjust: 100%; }
   --land-id: #5A91E8; --land-au: #F3C27A; --land-nb: #D3DDEC; --roo: #C8774A;
   --roof: #7A6C64; --roof-2: #65574F; --roof-3: #54473F; --roof-4: #8E8078; --wall: #FFFFFF; --wall-2: #E7EBF2; --win: #2D3A4F; --strut: #B8394A; --fascia: #B02E40;
   --lawn: #8CCB9F; --lawn-2: #6DB585; --rock: #A39A8E; --rock-2: #857C71; --shade: #4A5568; --shade-2: #5C6880; --trunk: #8C7A6B; --pine: #3E7A5C; --bloom: #EE9AC4;
-  --pool-g: #A7D8B9; --pool-map: #3FA884; --rim: #8E9AAE; --shrub: #7A3D74; --rill: #C4DDF6; --disc: #B9C1CC;
-  --show: none; --chase: none; --patina: #5BA595; --patina-2: #3C7F74; --plaque: #43322A; --vine: #EE8A2E; --granite: #232A38; --cube: #F4F7FB; --vd: #DAD8D1; --vd-2: #BCB9B1; --vd-3: #99A4B0; --vd-4: #84888F; --busway: #A35B4E; --tank: #93A0B3; --tank-2: #66748B;
+  --pool-g: #CBD27A; --pool-map: #3F9E86; --rim: #8E9AAE; --shrub: #7A3D74; --rill: #C4DDF6; --disc: #B9C1CC;
+  --show: none; --chase: none; --patina: #5BA595; --patina-2: #3C7F74; --plaque: #43322A; --granite: #232A38; --cube: #F4F7FB; --vd: #DAD8D1; --vd-2: #BCB9B1; --vd-3: #99A4B0; --vd-4: #84888F; --busway: #A35B4E; --tank: #93A0B3; --tank-2: #66748B;
   --chip-blue: #E3EDFF; --chip-blue-ink: #1F4C99; --chip-gold: #FFF0D9; --chip-gold-ink: #8A4A00; --chip-teal: #DDF3EA; --chip-teal-ink: #1E6B52; --chip-rose: #FDE7EA; --chip-rose-ink: #9C2C3E;
 }
 @dark {
@@ -241,8 +241,8 @@ html { -webkit-text-size-adjust: 100%; }
   --land-id: #3A6BC0; --land-au: #9C7440; --land-nb: #26344F; --roo: #E0A070;
   --roof: #4E4650; --roof-2: #3C3540; --roof-3: #332D38; --roof-4: #5A515C; --wall: #7C86A0; --wall-2: #58627C; --win: #8A6B45; --strut: #A8394A; --fascia: #8E2A37;
   --lawn: #24493E; --lawn-2: #1D3D34; --rock: #5E5A68; --rock-2: #4A4654; --shade: #0B1220; --shade-2: #121B2E; --trunk: #5E5248; --pine: #1C3D33; --bloom: #A0507D;
-  --pool-g: #1F4A3C; --pool-map: #2E6E58; --rim: #3A4660; --shrub: #4A2848; --rill: #2B5291; --disc: #5A6478;
-  --show: show; --chase: chase; --patina: #3A7268; --patina-2: #27534C; --plaque: #1E1A20; --vine: #A9612B; --granite: #0A0F1A; --cube: #B9C6DC; --vd: #59627A; --vd-2: #454E66; --vd-3: #323D55; --vd-4: #2A3348; --busway: #4A2F35; --tank: #54627C; --tank-2: #3D4A63;
+  --pool-g: #56672F; --pool-map: #2C6A58; --rim: #3A4660; --shrub: #4A2848; --rill: #2B5291; --disc: #5A6478;
+  --show: show; --chase: chase; --patina: #3A7268; --patina-2: #27534C; --plaque: #1E1A20; --granite: #0A0F1A; --cube: #B9C6DC; --vd: #59627A; --vd-2: #454E66; --vd-3: #323D55; --vd-4: #2A3348; --busway: #4A2F35; --tank: #54627C; --tank-2: #3D4A63;
   --chip-blue: #1C3358; --chip-blue-ink: #B3D1FF; --chip-gold: #3D3018; --chip-gold-ink: #FFD28C; --chip-teal: #173A33; --chip-teal-ink: #8FCDBD; --chip-rose: #3E1E26; --chip-rose-ink: #FFB3BA;
 }
 

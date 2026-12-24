@@ -49,14 +49,16 @@ off the line.
 - **Flat, side on**: everything is a straight-on 2D elevation, vehicles and boats in pure side view. A photo is for
   picking out the shape, colours and a few telling parts; don't trace it, and never bring its perspective along.
 - **Real places**: a building is drawn from the real one and named in a comment. Fill the
-  distance with haze, not with invented landmarks. A sign on a tower is the real tenant's logo, where the photos show it;
-  a tower without one in the photos (Treasury Tower) gets none. Jakarta reads north to south: Kota Tua (`kota-tua`), Monas, Istiqlal
+  distance with haze, not with invented landmarks. A sign on a tower is the real tenant's logo, and there are few of
+  them on purpose: behind the stadium only PwC on WTC 3 and FWD and Citi on FWD Tower. Don't add more. Jakarta reads north to south: Kota Tua (`kota-tua`), Monas, Istiqlal
   and the Cathedral, Thamrin with the tallest towers behind it (`jakarta-tall`), then Senayan, which is
   the Gelora Bung Karno stadium (`senayan`), with the World Trade Center and SCBD standing behind it (`scbd`; their
   heights are eased so the white towers clear the stadium roof). Bandung reads west to east the way a visitor meets it:
   Gedung Sate, ITB, the Pasupati bridge (all in `bandung`), then Al Jabbar over its lake (`al-jabbar`). ITB is seen along its
-  axis: Tugu Bendera and Tugu Kubus stand in front, then the pond, and the Labtek Kembar either side (`#labtek`, mirrored).
-  Its long side is the one thing on the site that goes back in depth; every line of it runs to the same point, x 800, y 337. Indonesia 1 is drawn under construction: when it opens, take off its bare
+  axis: Tugu Bendera and Tugu Kubus stand in front, then the round pond with its map, its jet (`.jet`) and the disc sculpture
+  on its post, and the Labtek Kembar either side (`#labtek`, mirrored). A Labtek's end is symmetrical: a narrow gabled roof
+  stands in front of a wider, higher one on the same middle line, over a skirt roof as wide as the building. Its long side
+  is the one thing on the site that goes back in depth; every line of it runs to the same point, x 800, y 426. Indonesia 1 is drawn under construction: when it opens, take off its bare
   floors and its cranes (`#jib`, `#crane` and the `.slew`, `.rope` and `.load` rules in `core.css`).
 - **The light shows** on the stadium, FWD Tower and the stays of the Pasupati bridge are two copies of the same lights in
   two sets of colours (`.show` and `.show.alt`), one fading in as the other goes. `--o` starts one later than the next, which
