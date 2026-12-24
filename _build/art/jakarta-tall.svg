@@ -1,0 +1,41 @@
+<!-- The tallest in Jakarta, drawn in the coordinates of jakarta.svg and painted behind it.
+     Autograph Tower (Thamrin Nine, beside UOB Plaza), the tallest in the country: a slim louvred slab with a bright reveal
+     up its corner, a shoulder that stops short, and the glass observation box that juts out near the top -->
+<g>
+  <path fill="var(--bca-side)" d="M396 480 V152 H410 V480 Z"/>
+  <path class="f-pale" d="M347 480 V66 L399 62 V480 Z"/><path class="f-bca2" d="M384 480 V63 L399 62 V480 Z"/>
+  <path fill="url(#mullH)" d="M347 480 V66 H399 V152 H410 V480 Z"/><path fill="url(#gloss)" d="M347 480 V66 L399 62 V480 Z"/>
+  <path d="M383.4 63 V480 M347 66 L399 62" stroke="var(--bca-band)" stroke-width="1.6"/>
+  <path class="sunlit" d="M347 480 V66 L399 62 V152 H410 V480 Z"/><rect class="lit" x="349" y="72" width="48" height="190" fill="url(#lights3)"/>
+  <path fill="var(--bca-side)" d="M347 168 h44 v6 h-44 z"/><rect x="340" y="140" width="51" height="28" fill="var(--bca-crown)"/><path fill="url(#mullV)" d="M340 140 h51 v28 h-51 z"/><rect class="lit" x="340" y="140" width="51" height="28" fill="var(--lit)" fill-opacity=".75"/><path d="M340 140.6 h51 M340 154 h51 M340 167.4 h51" stroke="var(--white-b)" stroke-width="1.6"/>
+  <circle class="blink" cx="397" cy="60" r="1.5" fill="#FF5A5A"/>
+</g>
+<!-- Indonesia 1, twin towers still going up behind Hotel Indonesia: bronze glass as far as it has come, then bare floors
+     round a concrete core, green safety netting and the red steel of the top -->
+<g id="indo1">
+  <path d="M572 163 V130 M592 163 V124" stroke="var(--rio)" stroke-width="3"/><path d="M572 163 V130 M592 163 V124" stroke="var(--white-b)" stroke-width="3" stroke-dasharray="4 4"/>
+  <rect x="573" y="160" width="18" height="76" class="f-mon3"/><path d="M577 172 V234 M587 172 V234" stroke="var(--pylon)" stroke-width="2.4" stroke-dasharray="3 5"/>
+  <path d="M561 190 H603 M561 198 H603 M561 206 H603 M561 214 H603 M561 222 H603 M561 230 H603" stroke="var(--cream-2)" stroke-width="2.4"/><path d="M563 236 V188 M569 236 V188 M595 236 V188 M601 236 V188" stroke="var(--cream-2)" stroke-width="1.6"/>
+  <path d="M562 188 V163 H602 V188 M562 175.5 H602 M575 163 V188 M589 163 V188 M562 188 L575 163 M602 188 L589 163" fill="none" stroke="var(--red)" stroke-width="1.6"/>
+  <path class="f-teal" opacity=".6" d="M560 212 h12 v24 h-12 z M592 188 h12 v24 h-12 z"/><path class="lit" d="M564 210 H572 M592 218 H600 M592 226 H600" stroke="var(--lit)" stroke-width="4"/>
+  <rect x="561" y="236" width="42" height="232" fill="var(--wood-2)"/><path class="f-pale" opacity=".3" d="M561 236 h42 v232 h-42 z"/><path fill="url(#mullG)" d="M561 236 h42 v232 h-42 z"/><path class="f-w462" opacity=".5" d="M561 322 h42 v5 h-42 z"/><rect class="sunlit" x="561" y="236" width="42" height="232"/>
+</g>
+<use href="#indo1" transform="translate(74 12)"/>
+<!-- Its tower cranes: a luffing jib on an A-frame with the counterweight behind. .slew swings one round its mast, .rope
+     and .load bring a skip up from behind the hotel and set it down on the tower -->
+<defs>
+  <g id="jib"><path fill="var(--steel)" d="M-12 -9 h6 v8 h-6 z M-10 -3 h16 v3 h-16 z"/><path d="M-6 -3 L-3 -18 L3 -3 M-9 -6 L-3 -18 L31 -42 V-34" fill="none" stroke="var(--steel)" stroke-width=".8"/><path d="M7 -3 L31 -42 L2 -3 L6 -8 L13 -12 L13 -18 L19 -22 L20 -27 L25 -32 L27 -37" fill="none" stroke="var(--rio)" stroke-width="1.1"/><rect x="2" y="-9" width="6" height="7" class="f-white"/><circle class="blink" cx="31" cy="-43" r="1.4" fill="#FF5A5A"/></g>
+  <g id="crane"><g class="slew"><use href="#jib"/><path class="rope" d="M31 -42 V250" stroke="var(--steel)" stroke-width=".7"/><path class="load f-flame" d="M27 249 h8 l-1.5 8 h-5 z"/></g></g>
+</defs>
+<use href="#crane" transform="translate(572 130) scale(-1 1)"/><use href="#crane" transform="translate(666 136)" style="--o:-19s"/>
+<g transform="translate(592 124) scale(-1 1)"><g class="slew" style="--d:58s;--o:-9s"><use href="#jib"/></g></g><g transform="translate(646 142)"><g class="slew" style="--d:58s;--o:-41s"><use href="#jib"/></g></g>
+<!-- Gama Tower, the second tallest: banded pale glass beside a darker face, a slot across it, and a crown in two steps -->
+<g>
+  <path fill="var(--bhp)" d="M731 100 h22 v14 h-22 z M726 112 h32 v24 h-32 z"/><path class="f-pale" d="M731 100 h12 v14 h-12 z M726 112 h17 v24 h-17 z"/>
+  <rect x="716" y="134" width="54" height="346" fill="var(--bhp)"/><rect x="716" y="134" width="27" height="346" class="f-pale"/>
+  <path fill="url(#mullH)" d="M716 134 h54 v346 h-54 z M726 112 h32 v22 h-32 z"/><path fill="url(#mullV)" d="M744 134 h26 v346 h-26 z"/><path fill="url(#gloss)" d="M716 134 h54 v346 h-54 z"/>
+  <path d="M738 222 h32 M757 360 h13" stroke="var(--bhp-slot)" stroke-width="3.4"/><path d="M716 134 h54 M726 112 h32 M731 100 h22" stroke="var(--bca-band)" stroke-width="1.4"/>
+  <path class="sunlit" d="M716 480 V134 H726 V112 H731 V100 H753 V112 H758 V134 H770 V480 Z"/><rect class="lit" x="718" y="138" width="50" height="324" fill="url(#lights2)"/>
+  <rect x="714" y="465" width="58" height="15" class="f-pale2"/><path fill="url(#mullV)" d="M714 465 h58 v15 h-58 z"/>
+  <path d="M742 100 V84" stroke="var(--steel)" stroke-width="1.2"/><circle class="blink" cx="742" cy="84" r="1.5" fill="#FF5A5A"/>
+</g>

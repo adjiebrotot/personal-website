@@ -1,0 +1,20 @@
+<!-- Museum Fatahillah, the old town hall of Batavia in Kota Tua: two white floors of tall windows with green shutters, a
+     hipped tile roof with dormers, the middle bay with its pediment and three-arched porch, and the cupola with its vane -->
+<g>
+  <path fill="var(--tile-2)" d="M0 447 L11 428 H149 L160 447 Z"/><path fill="var(--tile)" d="M0 447 L11 428 H128 L120 447 Z"/>
+  <path d="M8 433 H152 M5 439 H155" stroke="var(--tile-2)" stroke-width=".8"/>
+  <path class="f-white" d="M21 443 v-6 l5 -4 l5 4 v6 z M43 443 v-6 l5 -4 l5 4 v6 z M107 443 v-6 l5 -4 l5 4 v6 z M129 443 v-6 l5 -4 l5 4 v6 z"/>
+  <path d="M26 438 v4 M48 438 v4 M112 438 v4 M134 438 v4" stroke="var(--pal)" stroke-width="3.4"/>
+  <rect x="4" y="446" width="152" height="34" class="f-white"/>
+  <path d="M8 455 H61 M99 455 H153 M8 471 H61 M99 471 H153" stroke="var(--pal)" stroke-width="9" stroke-dasharray="6.4 2.9"/>
+  <path d="M10.2 455 H61 M101.2 455 H153 M10.2 471 H61 M101.2 471 H153" stroke="var(--w46-win)" stroke-width="9" stroke-dasharray="2 7.3"/>
+  <path class="lit" d="M10.2 455 H61 M101.2 471 H153" stroke="var(--lit)" stroke-width="9" stroke-dasharray="2 7.3"/>
+  <path d="M3 446 H157 M4 463 H156 M4 479 H156" stroke="var(--grey-b)" stroke-width="1.8"/>
+  <rect x="62" y="442" width="36" height="38" class="f-white"/><path class="f-grey" d="M59 444 L80 432 L101 444 Z"/><path class="f-white" d="M66 442 L80 434 L94 442 Z"/>
+  <path d="M68 454 H93" stroke="var(--pal)" stroke-width="9" stroke-dasharray="6 3"/><path d="M70 454 H93" stroke="var(--w46-win)" stroke-width="9" stroke-dasharray="2 7"/>
+  <rect x="64" y="462" width="32" height="18" class="f-grey"/><rect x="62" y="461" width="36" height="2" class="f-white"/>
+  <path fill="var(--g-dark)" opacity=".6" d="M67 480 V470 a3 3 0 0 1 7 0 V480 Z M77 480 V470 a3 3 0 0 1 7 0 V480 Z M87 480 V470 a3 3 0 0 1 7 0 V480 Z"/>
+  <rect x="74" y="417" width="12" height="15" class="f-white"/><path d="M76.4 425 H85" stroke="var(--pal)" stroke-width="8" stroke-dasharray="1.8 1"/><path class="f-grey" d="M73 416 h14 v2 h-14 z M73 430 h14 v2 h-14 z"/>
+  <path fill="var(--pal)" d="M73 416 C 74 410 78 409 79 405 H81 C 82 409 86 410 87 416 Z"/><path d="M80 405 V395 M80 398 h5" stroke="var(--steel)" stroke-width=".9"/><circle cx="80" cy="402.4" r="1.2" class="f-flame"/>
+  <path class="sunlit" d="M4 446 H156 V480 H4 Z"/>
+</g>

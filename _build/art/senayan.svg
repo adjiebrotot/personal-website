@@ -1,0 +1,19 @@
+<!-- Stadion Utama Gelora Bung Karno, side on: the concrete bowl leaning out on its fins, with four open decks and a dark
+     ground floor behind the gates; over it the temu gelang, one pleated steel roof all the way round, oversailing the bowl on
+     an open truss, with its lightning masts. Zero is the middle, and each half is drawn once. By night the fins and the truss
+     carry the light show: .show is red fins under a blue roof, .show.alt the other way round. -->
+<g transform="translate(1362 0)">
+  <path fill="var(--steel)" d="M-182 466 H182 V480 H-182 Z"/><path fill="var(--bhp-slot)" opacity=".8" d="M-200 419 H200 L190 466 H-190 Z"/><path class="lit" fill="#EAF1FF" fill-opacity=".7" d="M-199 421 H199 L193 452 H-193 Z M-180 470 H180 V480 H-180 Z"/>
+  <path fill="var(--steel)" opacity=".8" d="M-226 403 H226 L202 418 H-202 Z"/>
+  <g id="gbkH"><path d="M0 430 H198 M0 441 H196 M0 453 H193" stroke="var(--mon-3)" stroke-width="2.6"/><path d="M0 426 H199 M0 437 H196 M0 449 H194 M0 461 H192" stroke="var(--mon-2)" stroke-width=".5"/>
+    <path d="M14 452 l13 -10 M64 440 l12 -9 M102 452 l12 -10 M136 440 l10 -9" stroke="var(--mon-3)" stroke-width="1.8"/>
+        <g fill="none" stroke="var(--white-b)" stroke-width="2.8"><path id="gbkF" d="M0 466 L0 420 M23.9 466 L25.2 420 M47.5 466 L50 420 M70.3 466 L74 420 M92 466 L96.8 420 M112.3 466 L118.1 420 M130.7 466 L137.6 420 M147.2 466 L154.9 420 M161.3 466 L169.7 420 M172.8 466 L181.9 420 M181.7 466 L191.2 420 M187.6 466 L197.4 420 M190.6 466 L200.6 420"/></g><g fill="none" stroke="var(--grey-b)" stroke-width=".9"><path id="gbkT" d="M0 404 L9 414 L20 404 L28 414 L41 404 L46 414 L61 404 L63 414 L80 404 L81 414 L99 404 L97 414 L117 404 L113 414 L134 404 L128 414 L150 404 L142 414 L165 404 L154 414 L178 404 L165 414 L190 404 L175 414 L200 404 L184 414 L209 404 L191 414 L216 404 L196 414 L221 404 L200 414 L224 404 L202 414 L226 404"/></g>
+    <path class="f-grey" d="M0 390 H108 L228 402 V404 H0 Z"/><path d="M24 402 L11 390 M47 402 L22 390 M70 402 L33 390 M92 402 L44 390 M113 402 L54 390 M133 402 L63 390 M151 402 L72 390 M168 402 L80 390 M183 402 L87 390 M196 402 L94 390 M206 402 L99 390 M215 402 L103 390 M221 402 L106 390 M225 402 L107 390" stroke="var(--pylon)" stroke-width=".7" opacity=".7"/><path d="M0 402 v-12 M55 402 v-12 M106 402 v-12 M151 402 v-12 M187 402 v-12 M215 402 v-12" stroke="var(--pylon)" stroke-width=".6"/>
+    <path class="f-white" d="M0 417 H204 L202 421 H0 Z M0 464 H196 L193 468 H0 Z M0 402.6 H228 V404.6 H0 Z"/>
+    <path d="M4 475 H180" stroke="var(--white-b)" stroke-width="9" stroke-dasharray="13 9 3 9"/><path d="M4 471 H180" stroke="var(--rose)" stroke-width="2" stroke-dasharray="13 21"/>
+    <path d="M232 480 V388" stroke="var(--pylon)" stroke-width="1.4"/><ellipse cx="232" cy="387" rx="6" ry="1.4" class="f-white"/><circle class="lit" cx="232" cy="388" r="15" fill="url(#lampPool)"/></g>
+  <use href="#gbkH" transform="scale(-1 1)"/>
+  <path class="sunlit" d="M-228 404 L-108 390 H108 L228 404 L203 419 L193 468 H182 V480 H-182 V468 H-193 L-203 419 Z"/>
+  <g class="show" fill="none" stroke-width="1.6"><g id="gbkA"><path d="M0 404 H226 L203 417 H0 Z" fill="#3D6BFF" fill-opacity=".4"/><use href="#gbkF" stroke="#FF3348"/><use href="#gbkT" stroke="#7FA2FF"/></g><use href="#gbkA" transform="scale(-1 1)"/></g>
+  <g class="show alt" fill="none" stroke-width="1.6"><g id="gbkB"><path d="M0 404 H226 L203 417 H0 Z" fill="#FF3348" fill-opacity=".4"/><use href="#gbkF" stroke="#5B86FF"/><use href="#gbkT" stroke="#FF7381"/></g><use href="#gbkB" transform="scale(-1 1)"/></g>
+</g>

@@ -8,7 +8,7 @@ A page opts into a block by carrying its markers, and everything between them is
 never edit there: edit the source.
 
     /* @sync core */ ... /* @end core */          CSS from _build/core.css, or a script from _build/<name>.js
-    <!-- @art perth --> ... <!-- @end perth -->    a drawing from _build/art/<name>.svg
+    <!-- @art perth --> ... <!-- @end -->          a drawing from _build/art/<name>.svg
 
 A drawing exists once, in _build/art/, however many pages it appears on. The copy in a page is the same
 picture without comments and line breaks, its numbers, colours and attributes in their shortest common
@@ -32,9 +32,9 @@ PAGES = {
 SCRIPTS = ['layers', 'journey']
 # The drawings each page carries, in the order they are painted.
 DRAWINGS = {
-    'index.html': ['sky', 'kit', 'kit-home', 'jakarta-far', 'perth-far', 'monas', 'jakarta', 'perth', 'bundaran'],
-    'about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
-    'id/about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
+    'index.html': ['sky', 'kit', 'kit-home', 'jakarta-peaks', 'jakarta-far', 'perth-far', 'istiqlal', 'monas', 'jakarta', 'perth', 'bundaran'],
+    'about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-peaks', 'kota-tua', 'istiqlal', 'cathedral', 'senayan', 'monas', 'jakarta-tall', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
+    'id/about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-peaks', 'kota-tua', 'istiqlal', 'cathedral', 'senayan', 'monas', 'jakarta-tall', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
     '404.html': ['sky', 'kit', 'traffic', 'station'],
 }
 # The plane, the buses and the trains are the site owner's own branded designs, drawn in index.html. Other pages borrow
@@ -79,6 +79,19 @@ def colours(text):
     return re.sub(r'(?<=[:, ("])#(\w)\1(\w)\2(\w)\3(?=[;, )}"]|$)', r'#\1\2\3', text)
 
 
+def boxes(svg):
+    """A plain <rect> as the path it is: the same pixels, with one name to spell instead of four. One with round corners, an
+    id or a transform stays a rect, and so does one that a path's single decimal would move."""
+    def box(m):
+        at = dict(re.findall(r'\s([\w:-]+)="([^"]*)"', m[1]))
+        side = [at.pop(k, '0') for k in ('x', 'y', 'width', 'height')]
+        if set(at) & {'rx', 'ry', 'id', 'transform', 'style'} or not all(re.fullmatch(r'-?\d*\.?\d?', v) and v for v in side):
+            return m[0]
+        x, y, w, h = side
+        return '<path d="M%s %s h%s v%s H%s z"%s/>' % (x, y, w, h, x, ''.join(' %s="%s"' % a for a in at.items()))
+    return re.sub(r'<rect((?:\s+[\w:-]+="[^"]*")+)\s*/>', box, svg)
+
+
 def shorten(svg):
     """The same picture in fewer bytes: short paths, numbers and colours, attributes in one order."""
     def value(name, v):
@@ -95,7 +108,7 @@ def shorten(svg):
     def tag(m):
         at = sorted(re.findall(r'\s([\w:-]+)="([^"]*)"', m[2]), key=lambda a: ORDER.get(a[0], 99))
         return '<%s%s%s>' % (m[1], ''.join(' %s="%s"' % (n, value(n, v)) for n, v in at), m[3])
-    return re.sub(r'<(\w+)((?:\s+[\w:-]+="[^"]*")+)\s*(/?)>', tag, svg)
+    return re.sub(r'<(\w+)((?:\s+[\w:-]+="[^"]*")+)\s*(/?)>', tag, boxes(svg))
 
 
 def straight(x, y, v):
@@ -105,9 +118,9 @@ def straight(x, y, v):
                and min(0, dy) - 1e-6 <= b - y <= max(0, dy) + 1e-6 for a, b in (v[:2], v[2:4]))
 
 
-def short(d):
+def short(d, by=1, places=1):
     """A path in as few bytes as it takes: each step from where it stands or from the origin, whichever is shorter (a tie
-    stays relative, which repeats better), one decimal, no spare spaces."""
+    stays relative, which repeats better), one decimal, no spare spaces. by makes it that many times smaller."""
     tok = re.findall(r'[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)', d)
     out, last, i, c = '', '', 0, 'M'
     x = y = sx = sy = 0.0
@@ -124,7 +137,7 @@ def short(d):
         if tok[i].isalpha():
             c, i = tok[i], i + 1
         up = c.upper()
-        v, i = [float(t) for t in tok[i:i + ARGS[up]]], i + ARGS[up]
+        v, i = [float(t) / (1 if up == 'A' and 2 <= k <= 4 else by) for k, t in enumerate(tok[i:i + ARGS[up]])], i + ARGS[up]
         if up == 'Z':
             out, last, x, y = out + 'z', 'z', sx, sy
             continue
@@ -132,7 +145,7 @@ def short(d):
         at = {'H': [x], 'V': [y], 'A': [0, 0, 0, 0, 0, x, y]}.get(up, [x, y] * (len(v) // 2))
         if c.islower():
             v = [a + b for a, b in zip(v, at)]
-        v = [round(a, 1) for a in v]
+        v = [round(a, places) for a in v]
         # Traced logos are full of curves that run dead straight.
         if up == 'C' and straight(x, y, v):
             up, v, at = 'L', v[4:], at[4:]
@@ -142,6 +155,10 @@ def short(d):
             up, v, at = 'H', v[:1], [x]
         elif up == 'L' and v[0] == round(x, 1):
             up, v, at = 'V', v[1:], [y]
+        # A line back to the start just before a z: the z draws it.
+        if up in 'LHV' and tok[i:i + 1] in (['z'], ['Z']) and (round((x if up == 'V' else v[0]) - sx, 1), round((y if up == 'H' else v[-1]) - sy, 1)) == (0, 0):
+            x, y = sx, sy
+            continue
         ways = []
         for cmd, numbers in ((up.lower(), [a - b for a, b in zip(v, at)]), (up, v)):
             s = join([num(n) for n in numbers], up == 'A')
@@ -197,7 +214,7 @@ def blocks():
 
 
 def render(name, source, body):
-    return ('/* @sync %s */ /* from %s: edit it there, then run _build/core.py */\n%s\n%s/* @end %s */'
+    return ('/* @sync %s */ /* edit %s */\n%s\n%s/* @end %s */'
             % (name, source, body, INDENT, name))
 
 
@@ -210,6 +227,26 @@ def element(text, start):
         if depth == 0:
             return text[start:start + m.end()]
     raise ValueError('unclosed <%s>' % tag)
+
+
+def coarse(svg):
+    """The traced logos on the vehicles are drawn up to a hundred times too big and scaled down, so their numbers run to a
+    hundredth of a pixel. Here they count in steps of a twentieth of a unit, which moves no edge by more than .025. One that
+    is reused carries the scale itself, so nothing that uses it, on a vehicle or a station sign, has to know."""
+    size = lambda t: max([float(v) for v in re.findall(r'(?:scale|matrix)\(([\d.]+)', t)] or [1])
+
+    def path(m):
+        name = re.search(r'\bid="([\w-]+)"', m[0])
+        uses = [u for u in re.findall(r'<use\b[^>]*>', svg) if name and 'href="#%s"' % name[1] in u]
+        n = int(.05 / max(size(u) for u in uses or [m[0]]))
+        if n < 2 or 'stroke' in m[0] or (name and 'transform' in m[0]):
+            return m[0]
+        el = re.sub(r'(?<= d=")[^"]*', lambda d: short(d[0], n, 0), m[0])
+        if name:
+            return el.replace('<path', '<path transform="scale(%d)"' % n)
+        return re.sub(r'(scale|matrix)\(([^)]*)\)', lambda t: '%s(%s)' % (t[1], ' '.join(
+            '%.6g' % (float(v) * (n if k < 4 else 1)) for k, v in enumerate(t[2].split()))), el)
+    return re.sub(r'<path\b[^>]*>', path, svg)
 
 
 def vehicles(names):
@@ -232,7 +269,7 @@ def vehicles(names):
                 have.add(ref)
                 at = home.index(' id="%s"' % ref)
                 out.append(element(home, home.rindex('<', 0, at)))
-    return re.sub(r'>\s+<', '><', shorten(''.join(out)))
+    return re.sub(r'>\s+<', '><', shorten(coarse(''.join(out))))
 
 
 def sync(check=False):
@@ -240,7 +277,7 @@ def sync(check=False):
     src = blocks()
     problems = []
     page_re = r'/\* @sync %s \*/.*?/\* @end %s \*/'
-    art_re = r'( *)<!-- @art %s -->.*?<!-- @end %s -->'
+    art_re = r'( *)<!-- @art %s -->.*?<!-- @end -->'
     for page, names in PAGES.items():
         s = open(page, encoding='utf-8').read()
         new = s
@@ -251,7 +288,7 @@ def sync(check=False):
                 continue
             new = re.sub(pat, lambda m, n=name: render(n, *src[n]), new, count=1, flags=re.S)
         for name in DRAWINGS[page]:
-            pat = art_re % (name, name)
+            pat = art_re % name
             if not re.search(pat, new, re.S):
                 problems.append('%s: no "@art %s" block' % (page, name))
                 continue
@@ -259,13 +296,13 @@ def sync(check=False):
                 problems.append('%s is missing' % (ART % name))
                 continue
             art = open(ART % name, encoding='utf-8').read()
-            new = re.sub(pat, lambda m, n=name: '%s<!-- @art %s -->\n%s\n%s<!-- @end %s -->'
-                         % (m.group(1), n, indent(lean(art, 'svg'), m.group(1)), m.group(1), n), new, count=1, flags=re.S)
+            new = re.sub(pat, lambda m, n=name: '%s<!-- @art %s -->\n%s\n%s<!-- @end -->'
+                         % (m.group(1), n, indent(lean(art, 'svg'), m.group(1)), m.group(1)), new, count=1, flags=re.S)
         if page in VEHICLES:
-            pat = r'( *)<!-- @vehicles -->.*?<!-- @end vehicles -->'
+            pat = r'( *)<!-- @vehicles -->.*?<!-- @end -->'
             if not re.search(pat, new, re.S):
                 problems.append('%s: no "@vehicles" block' % page)
-            new = re.sub(pat, lambda m: '%s<!-- @vehicles -->\n%s%s\n%s<!-- @end vehicles -->'
+            new = re.sub(pat, lambda m: '%s<!-- @vehicles -->\n%s%s\n%s<!-- @end -->'
                          % (m.group(1), m.group(1), vehicles(VEHICLES[page]), m.group(1)), new, count=1, flags=re.S)
         for name in re.findall(r'<!-- @art ([\w-]+) -->', new):
             if name not in DRAWINGS[page]:
