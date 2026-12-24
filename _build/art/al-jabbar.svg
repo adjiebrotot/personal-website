@@ -1,0 +1,27 @@
+<!-- Masjid Raya Al Jabbar on its lake in Gedebage, side on from across the water: a dome of white petals in tiers, each one a
+     hood over a kite of stained glass, ten bays of lattice at the bottom, a gold finial and the two near minarets. Zero is
+     the middle at the waterline. By night the glass glows from inside and the lake gives it back. -->
+<defs>
+  <pattern id="jabG" width="5" height="6.4" patternUnits="userSpaceOnUse"><path d="M2.5 0 L5 3.2 L2.5 6.4 L0 3.2 Z" fill="#8FD0C0" fill-opacity=".26"/><path d="M0 0 L5 6.4 M5 0 L0 6.4" stroke="var(--wallw)" stroke-width=".4" opacity=".6"/></pattern>
+  <linearGradient id="jabL" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1FA9B8"/><stop offset=".45" stop-color="#3FC79A"/><stop offset="1" stop-color="#FFC45E"/></linearGradient>
+  <path id="jabO" d="M-117.2 -16.7 Q-116.4 -24 -105 -39.4 L-97.6 -41.5 Q-95.5 -51 -88.5 -55.2 L-83.3 -57.5 Q-79.3 -71.9 -62.7 -76.6 L-57.5 -78 Q-52.3 -87.6 -37.8 -90.4 L-34.1 -91.6 Q-16.5 -102.4 0 -104.7 Q16.5 -102.4 34.1 -91.6 L37.8 -90.4 Q52.3 -87.6 57.5 -78 L62.7 -76.6 Q79.3 -71.9 83.3 -57.5 L88.5 -55.2 Q95.5 -51 97.6 -41.5 L105 -39.4 Q116.4 -24 117.2 -16.7 V0 H-117.2 Z"/><path id="jabM" d="M-105.6 -24 L-103.6 -85.9 L-99.8 -105.6 L-96 -85.9 L-94.1 -24 Z M94.1 -24 L96 -85.9 L99.8 -105.6 L103.6 -85.9 L105.6 -24 Z"/>
+  <path id="jabP" d="M-9.4 -40.1 Q-4.2 -43.5 0 -44.6 Q4.2 -43.5 9.4 -40.1 L0 -17.8 Z M34.1 -40.1 Q39.3 -43.5 43.5 -44.6 Q47.8 -43.5 53 -40.1 L43.5 -17.8 Z M-53 -40.1 Q-47.8 -43.5 -43.5 -44.6 Q-39.3 -43.5 -34.1 -40.1 L-43.5 -17.8 Z M79.1 -40.1 Q84.3 -43.5 88.5 -44.6 Q92.7 -43.5 97.9 -40.1 L88.5 -17.8 Z M-97.9 -40.1 Q-92.7 -43.5 -88.5 -44.6 Q-84.3 -43.5 -79.1 -40.1 L-88.5 -17.8 Z M1.6 -57.5 Q12.1 -67.1 20.7 -68.1 Q29.4 -67.1 39.9 -57.5 L20.7 -17.8 Z M-39.9 -57.5 Q-29.4 -67.1 -20.7 -68.1 Q-12.1 -67.1 -1.6 -57.5 L-20.7 -17.8 Z M43.5 -57.5 Q54.1 -67.1 62.7 -68.1 Q71.3 -67.1 81.9 -57.5 L62.7 -17.8 Z M-81.9 -57.5 Q-71.3 -67.1 -62.7 -68.1 Q-54.1 -67.1 -43.5 -57.5 L-62.7 -17.8 Z M19.7 -76.3 Q29.6 -84.7 37.8 -85.7 Q46 -84.7 55.9 -76.3 L41.6 -58.5 Z M-55.9 -76.3 Q-46 -84.7 -37.8 -85.7 Q-29.6 -84.7 -19.7 -76.3 L-41.6 -58.5 Z M-33.4 -90.6 Q-15.1 -98.9 0 -100 Q15.1 -98.9 33.4 -90.6 L0 -58.5 Z"/>
+  <g id="jabbar">
+    <use href="#jabM" fill="var(--heritage)"/><path fill="var(--heritage-2)" d="M-98.8 -24 L-99.8 -105.6 L-96 -85.9 L-94.1 -24 Z M100.9 -24 L99.8 -105.6 L103.6 -85.9 L105.6 -24 Z"/><use class="lit" href="#jabM" fill="url(#up)"/>
+    <path d="M0 -104.2 V-118.1" stroke="var(--steel)" stroke-width=".7"/><path d="M0 -104.5 V-112.5" stroke="var(--flame)" stroke-width="3" stroke-dasharray="1.3 .4"/>
+    <use href="#jabO" fill="var(--wallw)"/>
+    <path fill="var(--wallw-2)" d="M11.5 -39 L22.3 -17.4 L11.5 -21.9 Z M34.7 -39 L45.5 -17.4 L34.7 -21.9 Z M57.8 -39 L68.6 -17.4 L57.8 -21.9 Z M81 -39 L91.8 -17.4 L81 -21.9 Z M105 -39 L115.8 -17.4 L105 -21.9 Z M-11.5 -39 L-0.7 -17.4 L-11.5 -21.9 Z M-34.7 -39 L-23.9 -17.4 L-34.7 -21.9 Z M-57.8 -39 L-47 -17.4 L-57.8 -21.9 Z M-81 -39 L-70.2 -17.4 L-81 -21.9 Z M-105 -39 L-94.2 -17.4 L-105 -21.9 Z M0 -55.2 L9.9 -40.2 L0 -44.9 Z M43.5 -55.2 L53.5 -40.2 L43.5 -44.9 Z M-43.5 -55.2 L-33.6 -40.2 L-43.5 -44.9 Z M88.5 -55.2 L98.4 -40.2 L88.5 -44.9 Z M-88.5 -55.2 L-78.6 -40.2 L-88.5 -44.9 Z M20.7 -76.6 L40.4 -57.8 L20.7 -68.5 Z M-20.7 -76.6 L-1 -57.8 L-20.7 -68.5 Z M62.7 -76.6 L82.4 -57.8 L62.7 -68.5 Z M-62.7 -76.6 L-43 -57.8 L-62.7 -68.5 Z M37.8 -90.4 L56.6 -76.6 L37.8 -86.1 Z M-37.8 -90.4 L-19 -76.6 L-37.8 -86.1 Z M0 -104.7 L34.1 -91.3 L0 -100.3 Z"/>
+    <path d="M-88.1 -8.6 H93" stroke="var(--wallw-2)" stroke-width="12.5" stroke-dasharray="14 9.2"/><path d="M-88.1 -10 H93" stroke="var(--wallw)" stroke-width="8" stroke-dasharray="1 1"/>
+    <path fill="var(--wallw-2)" d="M-113 -15 h15 v13 h-15 z M98 -15 h15 v13 h-15 z"/><path d="M-117.2 -16.7 Q-105 -26.8 -92.7 -16.7 M-92.7 -16.7 Q-81.1 -26.8 -69.5 -16.7 M-69.5 -16.7 Q-57.9 -26.8 -46.3 -16.7 M-46.3 -16.7 Q-34.8 -26.8 -23.2 -16.7 M-23.2 -16.7 Q-11.6 -26.8 0 -16.7 M0 -16.7 Q11.6 -26.8 23.2 -16.7 M23.2 -16.7 Q34.8 -26.8 46.3 -16.7 M46.3 -16.7 Q57.9 -26.8 69.5 -16.7 M69.5 -16.7 Q81.1 -26.8 92.7 -16.7 M92.7 -16.7 Q105 -26.8 117.2 -16.7 M0 0 V-16.8 M23.2 0 V-16.8 M-23.2 0 V-16.8 M46.3 0 V-16.8 M-46.3 0 V-16.8 M69.5 0 V-16.8 M-69.5 0 V-16.8 M92.7 0 V-16.8 M-92.7 0 V-16.8" stroke="var(--wallw-2)" stroke-width="1" fill="none"/>
+    <use class="lit" href="#jabO" fill="url(#up)"/>
+    <path fill="var(--win)" d="M-86.3 -1.4 a5.2 4.4 0 0 1 10.4 0 z M-63.1 -1.4 a5.2 4.4 0 0 1 10.4 0 z M-40 -1.4 a5.2 4.4 0 0 1 10.4 0 z M-16.8 -1.4 a5.2 4.4 0 0 1 10.4 0 z M6.4 -1.4 a5.2 4.4 0 0 1 10.4 0 z M29.6 -1.4 a5.2 4.4 0 0 1 10.4 0 z M52.7 -1.4 a5.2 4.4 0 0 1 10.4 0 z M75.9 -1.4 a5.2 4.4 0 0 1 10.4 0 z"/><use href="#jabP" fill="var(--shade)"/><use class="lit" href="#jabP" fill="url(#jabL)"/><use href="#jabP" fill="url(#jabG)"/>
+    <path class="f-white" d="M-134 -1.6 H134 V1.2 H-134 Z"/>
+  </g>
+</defs>
+<g transform="translate(1474 482)">
+  <path class="f-water" d="M-146 0 H560 C 590 4 590 11 556 15 H-128 C -160 11 -162 4 -146 0 Z"/>
+  <use href="#jabbar" transform="scale(1 -.13)" opacity=".45"/>
+  <path d="M-120 6 h34 M-60 11 h50 M30 5 h26 M70 10 h44 M150 6 h40 M230 11 h60 M-20 3.4 h22" stroke="var(--water-hi)" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+  <use href="#jabbar"/>
+  <use href="#tree" transform="translate(-138 3) scale(.8)"/><use href="#palm" transform="translate(140 2) scale(.7)"/><use href="#palm" transform="translate(154 3) scale(.6)"/>
+</g>

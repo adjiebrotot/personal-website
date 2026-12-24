@@ -49,12 +49,22 @@ off the line.
 - **Flat, side on**: everything is a straight-on 2D elevation, vehicles and boats in pure side view. A photo is for
   picking out the shape, colours and a few telling parts; don't trace it, and never bring its perspective along.
 - **Real places**: a building is drawn from the real one and named in a comment. Fill the
-  distance with haze, not with invented landmarks. Jakarta reads north to south: Kota Tua (`kota-tua`), Monas, Istiqlal
+  distance with haze, not with invented landmarks. A sign on a tower is the real tenant's logo, and there are few of
+  them on purpose: behind the stadium only PwC on WTC 3 and FWD and Citi on FWD Tower. Don't add more. Jakarta reads north to south: Kota Tua (`kota-tua`), Monas, Istiqlal
   and the Cathedral, Thamrin with the tallest towers behind it (`jakarta-tall`), then Senayan, which is
-  the Gelora Bung Karno stadium (`senayan`). Indonesia 1 is drawn under construction: when it opens, take off its bare
+  the Gelora Bung Karno stadium (`senayan`), with the World Trade Center and SCBD standing behind it (`scbd`; their
+  heights are eased so the white towers clear the stadium roof). The bus stop, Bundaran HI (in `busway`), is the real
+  two-storey one, built like a ship: arches in a patterned hull, a silver gunwale that rises at both ends, an open deck on top. Bandung reads west to east the way a visitor meets it:
+  Gedung Sate, ITB, the Pasupati bridge (all in `bandung`), then Al Jabbar over its lake (`al-jabbar`). ITB is seen along its
+  axis: Tugu Bendera and Tugu Kubus stand in front, then the round pond with its map, its jet (`.jet`) and the disc sculpture
+  on its post, and the Labtek Kembar either side (`#labtek`, mirrored). A Labtek's end is symmetrical: a narrow gabled roof
+  stands in front of a wider, higher one on the same middle line, over a skirt roof as wide as the building. Its long side
+  is the one thing on the site that goes back in depth; every line of it runs to the same point, x 800, y 426. Indonesia 1 is drawn under construction: when it opens, take off its bare
   floors and its cranes (`#jib`, `#crane` and the `.slew`, `.rope` and `.load` rules in `core.css`).
-- **The light show** on the stadium is two copies of the same lights, red fins under a blue roof (`.show`) and the other
-  way round (`.show.alt`), one fading in as the other goes. `--show` names the animation by night and is `none` by day.
+- **The light shows** on the stadium, FWD Tower and the stays of the Pasupati bridge are two copies of the same lights in
+  two sets of colours (`.show` and `.show.alt`), one fading in as the other goes. `--o` starts one later than the next, which
+  is how the colours run along the bridge. The wave that climbs FWD Tower is `.chase`, one fin at a time. `--show` and
+  `--chase` name the animations by night and are `none` by day.
 - **A stop** (about pages) is `.stop-top` (sky, pin, place, heading), a full-width `.view`, then
   the `.story`. `.view.tall` keeps a high skyline clear of the heading, and `--over` on it makes room for one that rises
   past the top of its drawing (a share of the height). The road and the ground
@@ -70,12 +80,14 @@ off the line.
 - **Motion**: `_build/journey.js` moves the ride and the line map with the scroll and plays a
   view only while it is on screen. A `.ride` states its length in `data-len` (580 if it doesn't) and goes right to
   left with `.back`. Vehicles in one lane share one `--d`, or the fast one drives
-  through the slow one. Only `transform` and `opacity` animate, and with reduced motion everything stands still in a
+  through the slow one. The cars on the Pasupati bridge (`.traffic.deck`) come and go behind the right-hand Labtek. Only `transform` and `opacity` animate, and with reduced motion everything stands still in a
   place that makes sense.
 - **Sheets**: `_build/layers.js` deals each drawing into stacked copies of its `<svg>`, moving parts on their own, so the
   city is painted once and the graphics chip does the moving. A new moving class goes in its `MOVES` (whole parts) or
   `BITS` (small ones). Three things put the work back on the main thread, every frame: a loop inside something at
-  `opacity: 0`, a loop shorter than about half a second, and measuring positions in `requestAnimationFrame`.
+  `opacity: 0`, a loop shorter than about half a second, and measuring positions in `requestAnimationFrame`. A `BITS` element
+  comes up onto the next moving sheet, so it is painted over everything that stands still before that sheet: keep lights
+  clear of what should cover them (FWD's stop at the stadium roof), and give a sign that hangs over lights `.sign`.
 - **The kangaroo** is in parts in `art/kit.svg`: `#rooShape` sits, `#rooHop` hops (seven joints, one .6 s loop in
   `core.css`). Use those two anywhere; don't draw another.
 - **People** are in parts too, in `art/people.svg`: `#stroll` walks (hips, knees and shoulders), `#wait` stands. Wrap

@@ -33,8 +33,8 @@ SCRIPTS = ['layers', 'journey']
 # The drawings each page carries, in the order they are painted.
 DRAWINGS = {
     'index.html': ['sky', 'kit', 'kit-home', 'jakarta-peaks', 'jakarta-far', 'perth-far', 'istiqlal', 'monas', 'jakarta', 'perth', 'bundaran'],
-    'about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-peaks', 'kota-tua', 'istiqlal', 'cathedral', 'senayan', 'monas', 'jakarta-tall', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
-    'id/about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-peaks', 'kota-tua', 'istiqlal', 'cathedral', 'senayan', 'monas', 'jakarta-tall', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
+    'about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'bandung', 'al-jabbar', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-peaks', 'scbd', 'kota-tua', 'istiqlal', 'cathedral', 'senayan', 'monas', 'jakarta-tall', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
+    'id/about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'bandung', 'al-jabbar', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-peaks', 'scbd', 'kota-tua', 'istiqlal', 'cathedral', 'senayan', 'monas', 'jakarta-tall', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
     '404.html': ['sky', 'kit', 'traffic', 'station'],
 }
 # The plane, the buses and the trains are the site owner's own branded designs, drawn in index.html. Other pages borrow

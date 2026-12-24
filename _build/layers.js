@@ -4,7 +4,7 @@
 var layers = (function () {
   // Whole parts that travel or turn, and small bits that move inside a part that stands still.
   var MOVES = '.drift, .traffic, .ride, .fly, .hop, .plane, .bus, .train, .roo, .roo-wire, .virus, .stroll, .haul, .spin';
-  var BITS = '.blink, .jet, .swan, .pulse, .ask, .rec, .charge, .hop, .flame-glow, .slew, .show', JOINTS = ', .spin, .rY, .wY';
+  var BITS = '.blink, .jet, .swan, .pulse, .ask, .rec, .charge, .hop, .flame-glow, .slew, .show, .chase, .sign, .wave', JOINTS = ', .spin, .rY, .wY';
   var list = function (x) { return [].slice.call(x); };
   // Does this element, or a drawing it reuses, hold any of these?
   var holds = function (el, sel, deep) {

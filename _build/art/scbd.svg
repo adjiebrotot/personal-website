@@ -1,0 +1,56 @@
+<!-- South of Thamrin, behind the stadium and drawn before it: the World Trade Center on Jalan Sudirman, then SCBD. The haze
+     goes over their feet. The signs are the real ones, from the towers themselves, and few on purpose: PwC on WTC 3, FWD and Citi on
+     FWD Tower, and no others. -->
+<defs>
+  <path id="lgFwd" d="M81 6c0 1-1 3-2 6v2l-8 30-8-38c-1-3-3-6-8-6h-52c-3 0-3 3-3 3v61c0 0 0 1 1 1h5c4 0 8-2 8-8v-19h19c7 0 8-5 8-8v-1c0-1 0-2-1-2h-26v-15h36l11 43c1 1 3 8 3 8 0 2 0 2 2 2h5c5 0 7-3 8-5 0-2 1-2 2-5l9-37 10 37c1 1 2 8 2 8 1 2 1 2 3 2h5c5 0 7-3 8-5 0-2 1-3 2-6l10-42h31c2 0 4 0 6 1 3 1 5 3 7 6 2 3 3 8 3 14 0 7-2 13-6 17-1 1-2 1-3 2-2 0-3 0-4 1h-5 0-7-9c-3 0-3 1-3 2v2c0 4 3 8 10 8h0 12 8l6-3c3-1 5-2 6-4 3-2 4-4 6-7l3-9c1-3 1-5 1-9h0c0-12-4-21-11-27-2-2-5-4-9-5-3 0-6-1-11-1h-37c-2 0-5 1-7 6l-8 38-8-30h0l-1-2c-1-3-2-5-2-7-1-1-1-2-3-3-1-1-3-2-5-2-2 0-4 1-6 2-1 1-2 2-3 4z"/>
+  <linearGradient id="ledA" gradientUnits="userSpaceOnUse" x1="1370" y1="200" x2="1430" y2="262" spreadMethod="reflect"><stop offset="0" stop-color="#2E6BFF"/><stop offset=".35" stop-color="#22D3EE"/><stop offset=".7" stop-color="#A855F7"/><stop offset="1" stop-color="#FF4FA3"/></linearGradient>
+  <linearGradient id="ledB" gradientUnits="userSpaceOnUse" x1="1440" y1="200" x2="1384" y2="276" spreadMethod="reflect"><stop offset="0" stop-color="#FF7A1A"/><stop offset=".4" stop-color="#FFC93C"/><stop offset=".75" stop-color="#FF4D6A"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
+  <linearGradient id="ledC" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="346" y2="386"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<!-- Treasury Tower, the tallest in SCBD: it steps in twice to a crown of glass fins, a taller bay up the middle -->
+<g>
+  <path class="f-bca" d="M1464 430 V176 H1530 V430 Z"/><path class="f-bcaspine" d="M1469 430 V148 H1525 V430 Z"/>
+  <path fill="var(--bca-crown)" d="M1475 176 V124 H1519 V176 Z M1483 430 V118 H1511 V430 Z"/>
+  <path d="M1464 184 h19 M1511 184 h19 M1464 200 h19 M1511 200 h19 M1464 216 h19 M1511 216 h19 M1464 232 h19 M1511 232 h19 M1464 264 h19 M1511 264 h19 M1464 280 h19 M1511 280 h19 M1464 296 h19 M1511 296 h19 M1464 312 h19 M1511 312 h19 M1464 328 h19 M1511 328 h19 M1464 344 h19 M1511 344 h19 M1464 360 h19 M1511 360 h19" stroke="var(--bca-side)" stroke-width="1" opacity=".6"/>
+  <path d="M1483 118 V430 M1511 118 V430 M1464 176 V430 M1530 176 V430" stroke="var(--bca-band)" stroke-width="1.2"/>
+  <path fill="url(#mullV)" d="M1464 176 H1530 V430 H1464 Z M1475 124 H1519 V176 H1475 Z"/><path fill="url(#gloss)" d="M1464 176 H1530 V430 H1464 Z"/>
+  <path d="M1464 246 H1530" stroke="var(--bhp-slot)" stroke-width="5.4"/><path d="M1464 246 H1530" stroke="var(--bca-band)" stroke-width="5.4" stroke-dasharray=".5 1.5" opacity=".5"/>
+  <path d="M1475.5 122 H1483 M1511 122 H1519 M1484 115.6 H1511 M1469.5 146 H1475 M1519 146 H1525" stroke="var(--bca-band)" stroke-width="5" stroke-dasharray=".8 1.9"/>
+  <path class="sunlit" d="M1464 430 V176 H1469 V148 H1475 V124 H1483 V118 H1511 V124 H1519 V148 H1525 V176 H1530 V430 Z"/>
+  <path class="lit" fill="url(#lights3)" d="M1466 180 H1528 V242 H1466 Z M1466 252 H1528 V400 H1466 Z"/><path class="lit" fill="#E8F1FF" fill-opacity=".2" d="M1475 148 V124 H1483 V118 H1511 V124 H1519 V148 Z"/>
+  <circle class="blink" cx="1484" cy="112" r="1.4" fill="#FF5A5A"/><circle class="blink" cx="1510" cy="112" r="1.4" fill="#FF5A5A"/>
+</g>
+<!-- FWD Tower (Pacific Century Place): a plain slab of dark glass behind white fins, a light in every fin. By night the fins
+     are the screen: two sets of colours fade into each other (.show) and a white wave climbs from floor to floor (.chase) -->
+<g>
+  <path fill="var(--shade)" d="M1370 196 H1440 V430 H1370 Z"/><path d="M1405 197 V430" stroke="var(--cp)" stroke-width="72" stroke-dasharray="1.7 3.3"/>
+  <path class="sunlit" d="M1369 196 H1441 V430 H1369 Z"/><path class="lit" fill="url(#lights2)" d="M1372 200 H1438 V400 H1372 Z" opacity=".5"/>
+  <path class="show" d="M1405 197 V388" stroke="url(#ledA)" stroke-width="72" stroke-dasharray="1.7 3.3"/><path class="show alt" d="M1405 197 V388" stroke="url(#ledB)" stroke-width="72" stroke-dasharray="1.7 3.3"/>
+  <path class="chase" d="M1405 347 V387" stroke="url(#ledC)" stroke-width="72" stroke-dasharray="1.7 3.3"/>
+</g>
+<g class="sign">
+  <path fill="var(--shade)" d="M1381 232.5 h48 v19 h-48 z M1416 198.5 h23 v14.6 h-23 z"/>
+  <g transform="translate(1384.5 234.6) scale(.215)"><use href="#lgFwd" fill="#fff"/><path fill="#EE7623" d="M156 31c0 0 1 1 1 2l-1 1-12 12c-1 0-1 1-2 1h-1c-1-1-1-2-1-3v-23c0-1 0-2 1-2h3l12 12"/></g>
+  <g transform="translate(1418 199.6) scale(.077)"><path fill="#fff" d="M77 128h0c-7 7-15 11-23 11-17 0-30-13-30-31 0-18 12-31 30-31 8 0 16 4 23 11h0l11-13h0c-9-11-20-16-34-16-14 0-26 5-35 13-10 9-15 22-15 36 0 15 5 28 15 36 9 8 21 13 35 13 14 0 25-5 34-16h0zm22 28h19v-95h-19zm96-20c-5 3-10 5-14 5-6 0-9-3-9-11v-51h20v-18h-20v-30l-19 10v19h-16v18h16v54c0 15 9 25 22 25 9 0 14-2 17-4h0l5-18-1 1zm16 20h20v-95h-20z"/><path fill="#E8262A" d="M242 44c-18-25-47-40-78-40-30 0-60 15-78 40l-1 1h22 0c15-16 35-24 56-24 21 0 41 8 56 24h0 22l-1-1z"/></g>
+</g>
+<!-- WTC 3: blue glass with white mullions that run past the roof, a pale return on its left, the louvred belt halfway up,
+     PwC at the top -->
+<g>
+  <path class="f-pale" d="M1174 430 V194 L1188 184 V430 Z"/><path fill="url(#mullH)" d="M1174 430 V194 L1188 184 V430 Z"/><path class="f-blue" d="M1188 430 V188 L1232 197 V430 Z"/><path class="f-teal" d="M1232 430 V192 L1236 194 V430 Z"/>
+  <path fill="url(#deep)" d="M1188 188 H1232 V430 H1188 Z"/><path fill="url(#mullG)" d="M1188 430 V188 L1232 197 V430 Z"/>
+  <path d="M1191 185.6 V430 M1196 186.6 V430 M1201 187.6 V430 M1206 188.6 V430 M1211 189.6 V430 M1216 190.6 V430 M1221 191.6 V430 M1226 192.6 V430" stroke="var(--cp)" stroke-width=".7" opacity=".75"/><path fill="url(#gloss)" d="M1188 188 H1232 V430 H1188 Z"/>
+  <path class="sunlit" d="M1174 430 V194 L1188 184 V188 L1232 197 V192 L1236 194 V430 Z"/><path class="lit" fill="url(#lights3)" d="M1190 216 H1231 V262 H1190 Z M1190 280 H1231 V400 H1190 Z"/>
+  <path fill="var(--bhp-slot)" d="M1174 265 H1232 V277 H1174 Z"/><path d="M1174 268 H1232 M1174 271 H1232 M1174 274 H1232" stroke="var(--steel)" stroke-width=".6" opacity=".7"/>
+  <g transform="translate(1191 194.5) scale(.224)"><path fill="#E669A2" d="M80 29 H125 V41 H80 Z"/><path fill="#F3BE26" d="M80 12 H119 V29 H80 Z"/><path fill="#D85604" d="M80 0 H103 V41 H80 Z"/><path fill="#E0301E" d="M80 29 H107 V41 H80 Z M56 41 H80 V47 H56 Z"/><path fill="#fff" d="M85 63c-4 1-6 4-6 9 0 5 3 9 7 9 2 0 4-1 7-3v4c-4 2-7 3-11 3-4 0-7-1-9-3-2-2-4-5-4-9 0-7 6-13 14-13 5 0 9 3 9 6 0 2-2 4-4 4-1 0-2 0-4-1m-19 4c4-4 5-6 5-9 0-2-2-4-4-4-1 0-3 1-3 1v9l-6 8v-18h-6l-9 15v-15h-3l-9 2v2h5v19h6l9-15v15h7m-45-2h1c5 0 7-3 7-9 0-5-2-7-6-7h-3v16zm0 10 4 1v2h-15v-2l4-1v-27h-4v-2l9-3h2v3c4-3 6-3 8-3 5 0 9 5 9 11 0 8-5 13-13 13h-4"/></g>
+  <circle class="blink" cx="1188" cy="182" r="1.4" fill="#FF5A5A"/>
+</g>
+<!-- The three white towers of the complex, tiled in white, with their windows in bands and no signs: one end on, WTC 1 with its
+     arch, Metropolitan II long side on -->
+<g>
+  <path fill="var(--wallw)" d="M1128 480 V314 H1182 V480 Z M1228 430 V300 H1286 V430 Z M1292 430 V318 H1360 V430 Z"/>
+  <path fill="var(--wallw-2)" d="M1172 480 V314 H1182 V480 Z M1128 314 H1182 V316.4 H1128 Z M1228 300 H1286 V302.4 H1228 Z M1292 318 H1360 V320.4 H1292 Z"/>
+  <path d="M1149 328 V480" stroke-width="20" stroke-dasharray="4.6 3.4" stroke="var(--win)"/><path d="M1257 331 V430" stroke-width="20" stroke-dasharray="4.4 3.2" stroke="var(--win)"/><path d="M1257 331 V430" stroke-width="34" stroke-dasharray="4.4 3.2" stroke="var(--win)"/><path d="M1326 325 V430" stroke-width="62" stroke-dasharray="4.4 3.6" stroke="var(--win)"/>
+  <path fill="var(--wallw)" d="M1244.5 330 h2.6 v100 h-2.6 z M1267 330 h2.6 v100 h-2.6 z"/><path d="M1301 324 V430 M1311 324 V430 M1321 324 V430 M1331 324 V430 M1341 324 V430 M1351 324 V430" stroke="var(--wallw)" stroke-width="2.4"/>
+  <path fill="var(--win)" d="M1247 329 a10 10 0 0 1 20 0 z"/><path class="lit" d="M1149 352 V480 M1257 338.6 V430" stroke="var(--lit)" stroke-width="20" stroke-dasharray="4.4 27.6"/>
+  <path class="sunlit" d="M1128 480 V314 H1182 V480 Z"/><path class="sunlit" d="M1228 430 V300 H1286 V430 Z"/><path class="sunlit" d="M1292 430 V318 H1360 V430 Z"/>
+</g>
