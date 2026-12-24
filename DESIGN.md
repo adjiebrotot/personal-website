@@ -34,7 +34,8 @@ off the line.
 
 - **Drawings** live once each in `_build/art/*.svg` and are copied between `<!-- @art name -->`
   markers by `core.py`, which also strips comments, shortens the paths (each step relative or absolute, whichever is shorter) and puts every shape's attributes
-  in one order (gzip likes the repeats); a plain rect is published as the path it is. Edit the file, never the copy. `DRAWINGS` in `core.py` says which
+  in one order (gzip likes the repeats); a plain rect is published as the path it is. The logos on the borrowed vehicles are
+  rounded to a twentieth of a unit on the way (`coarse`), so refine them in `index.html`. Edit the file, never the copy. `DRAWINGS` in `core.py` says which
   page gets which. Rows of bars (railings, shutters, fences, fins) are one thick dashed stroke, not a line each.
 - **One coordinate system**: 1600 wide, the ground at y 480, the road 498 to 520, the rail at
   y 545. A tower drawn for one page stands on any other without scaling.
@@ -49,8 +50,11 @@ off the line.
   picking out the shape, colours and a few telling parts; don't trace it, and never bring its perspective along.
 - **Real places**: a building is drawn from the real one and named in a comment. Fill the
   distance with haze, not with invented landmarks. Jakarta reads north to south: Kota Tua (`kota-tua`), Monas, Istiqlal
-  and the Cathedral, Thamrin with the tallest towers behind it (`jakarta-tall`), then Senayan (`senayan`). Indonesia 1 is
-  drawn under construction: when it opens, take off its cranes and bare floors.
+  and the Cathedral, Thamrin with the tallest towers behind it (`jakarta-tall`), then Senayan, which is
+  the Gelora Bung Karno stadium (`senayan`). Indonesia 1 is drawn under construction: when it opens, take off its bare
+  floors and its cranes (`#jib`, `#crane` and the `.slew`, `.rope` and `.load` rules in `core.css`).
+- **The light show** on the stadium is two copies of the same lights, red fins under a blue roof (`.show`) and the other
+  way round (`.show.alt`), one fading in as the other goes. `--show` names the animation by night and is `none` by day.
 - **A stop** (about pages) is `.stop-top` (sky, pin, place, heading), a full-width `.view`, then
   the `.story`. `.view.tall` keeps a high skyline clear of the heading, and `--over` on it makes room for one that rises
   past the top of its drawing (a share of the height). The road and the ground

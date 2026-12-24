@@ -11,11 +11,9 @@
   <circle class="blink" cx="397" cy="60" r="1.5" fill="#FF5A5A"/>
 </g>
 <!-- Indonesia 1, twin towers still going up behind Hotel Indonesia: bronze glass as far as it has come, then bare floors
-     round a concrete core, green safety netting, the red steel of the top, and the cranes -->
+     round a concrete core, green safety netting and the red steel of the top -->
 <g id="indo1">
-  <path d="M572 163 V134 M592 163 V128" stroke="var(--pylon)" stroke-width="2.4"/><path d="M579 137 L571 133 L556 104 M599 131 L591 127 L608 94" fill="none" stroke="var(--rio)" stroke-width="2"/>
-  <path d="M579 137 L573 126 L556 104 V122 M585 131 L590 118 L608 94 V116 M585 131 L591 127" fill="none" stroke="var(--steel)" stroke-width=".7"/><path class="f-white" d="M568 131 h8 v5.4 h-8 z M588 125 h8 v5.4 h-8 z"/>
-  <circle class="blink" cx="556" cy="103" r="1.4" fill="#FF5A5A"/><circle class="blink" cx="608" cy="93" r="1.4" fill="#FF5A5A"/>
+  <path d="M572 163 V130 M592 163 V124" stroke="var(--rio)" stroke-width="3"/><path d="M572 163 V130 M592 163 V124" stroke="var(--white-b)" stroke-width="3" stroke-dasharray="4 4"/>
   <rect x="573" y="160" width="18" height="76" class="f-mon3"/><path d="M577 172 V234 M587 172 V234" stroke="var(--pylon)" stroke-width="2.4" stroke-dasharray="3 5"/>
   <path d="M561 190 H603 M561 198 H603 M561 206 H603 M561 214 H603 M561 222 H603 M561 230 H603" stroke="var(--cream-2)" stroke-width="2.4"/><path d="M563 236 V188 M569 236 V188 M595 236 V188 M601 236 V188" stroke="var(--cream-2)" stroke-width="1.6"/>
   <path d="M562 188 V163 H602 V188 M562 175.5 H602 M575 163 V188 M589 163 V188 M562 188 L575 163 M602 188 L589 163" fill="none" stroke="var(--red)" stroke-width="1.6"/>
@@ -23,6 +21,14 @@
   <rect x="561" y="236" width="42" height="232" fill="var(--wood-2)"/><path class="f-pale" opacity=".3" d="M561 236 h42 v232 h-42 z"/><path fill="url(#mullG)" d="M561 236 h42 v232 h-42 z"/><path class="f-w462" opacity=".5" d="M561 322 h42 v5 h-42 z"/><rect class="sunlit" x="561" y="236" width="42" height="232"/>
 </g>
 <use href="#indo1" transform="translate(74 12)"/>
+<!-- Its tower cranes: a luffing jib on an A-frame with the counterweight behind. .slew swings one round its mast, .rope
+     and .load bring a skip up from behind the hotel and set it down on the tower -->
+<defs>
+  <g id="jib"><path fill="var(--steel)" d="M-12 -9 h6 v8 h-6 z M-10 -3 h16 v3 h-16 z"/><path d="M-6 -3 L-3 -18 L3 -3 M-9 -6 L-3 -18 L31 -42 V-34" fill="none" stroke="var(--steel)" stroke-width=".8"/><path d="M7 -3 L31 -42 L2 -3 L6 -8 L13 -12 L13 -18 L19 -22 L20 -27 L25 -32 L27 -37" fill="none" stroke="var(--rio)" stroke-width="1.1"/><rect x="2" y="-9" width="6" height="7" class="f-white"/><circle class="blink" cx="31" cy="-43" r="1.4" fill="#FF5A5A"/></g>
+  <g id="crane"><g class="slew"><use href="#jib"/><path class="rope" d="M31 -42 V250" stroke="var(--steel)" stroke-width=".7"/><path class="load f-flame" d="M27 249 h8 l-1.5 8 h-5 z"/></g></g>
+</defs>
+<use href="#crane" transform="translate(572 130) scale(-1 1)"/><use href="#crane" transform="translate(666 136)" style="--o:-19s"/>
+<g transform="translate(592 124) scale(-1 1)"><g class="slew" style="--d:58s;--o:-9s"><use href="#jib"/></g></g><g transform="translate(646 142)"><g class="slew" style="--d:58s;--o:-41s"><use href="#jib"/></g></g>
 <!-- Gama Tower, the second tallest: banded pale glass beside a darker face, a slot across it, and a crown in two steps -->
 <g>
   <path fill="var(--bhp)" d="M731 100 h22 v14 h-22 z M726 112 h32 v24 h-32 z"/><path class="f-pale" d="M731 100 h12 v14 h-12 z M726 112 h17 v24 h-17 z"/>
