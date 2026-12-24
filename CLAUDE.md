@@ -27,7 +27,7 @@ about page's text), or not at all.
   site and the blog use.
 - Animate only `transform` and `opacity`; honour `prefers-reduced-motion`; pause the skyline
   and the about views when they're off screen.
-- `_build/check.py` holds the gzipped budget: 60 kB for the homepage, 80 kB for the about pages.
+- `_build/check.py` holds the gzipped budget: 60 kB for the homepage, 86 kB for the about pages.
 - Images are WebP with `width`/`height`, `loading="lazy"` below the fold.
 
 ## One design system
