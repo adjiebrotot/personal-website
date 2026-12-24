@@ -53,7 +53,8 @@ off the line.
   them on purpose: behind the stadium only PwC on WTC 3 and FWD and Citi on FWD Tower. Don't add more. Jakarta reads north to south: Kota Tua (`kota-tua`), Monas, Istiqlal
   and the Cathedral, Thamrin with the tallest towers behind it (`jakarta-tall`), then Senayan, which is
   the Gelora Bung Karno stadium (`senayan`), with the World Trade Center and SCBD standing behind it (`scbd`; their
-  heights are eased so the white towers clear the stadium roof). Bandung reads west to east the way a visitor meets it:
+  heights are eased so the white towers clear the stadium roof). The bus stop, Bundaran HI (in `busway`), is the real
+  two-storey one, built like a ship: arches in a patterned hull, a silver gunwale that rises at both ends, an open deck on top. Bandung reads west to east the way a visitor meets it:
   Gedung Sate, ITB, the Pasupati bridge (all in `bandung`), then Al Jabbar over its lake (`al-jabbar`). ITB is seen along its
   axis: Tugu Bendera and Tugu Kubus stand in front, then the round pond with its map, its jet (`.jet`) and the disc sculpture
   on its post, and the Labtek Kembar either side (`#labtek`, mirrored). A Labtek's end is symmetrical: a narrow gabled roof
