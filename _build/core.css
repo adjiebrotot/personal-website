@@ -362,8 +362,9 @@ h1 .name { color: var(--brand); }
 .view { --h: clamp(250px, 30.6vw, 660px); position: relative; height: var(--h); margin-top: clamp(-34px, -2vw, 0px); overflow-x: clip; }
 /* A viaduct needs more room under the train: 44 units of ground below the usual edge. */
 .view.deep { height: calc(var(--h) * 1.0898); }
-/* A skyline that reaches the top of its drawing keeps clear of the heading. */
-.view.tall { margin-top: clamp(8px, 1.6vw, 28px); }
+/* A skyline that reaches the top of its drawing keeps clear of the heading; --over is how far it rises past the top, as
+   a share of the height. */
+.view.tall { margin-top: calc(clamp(8px, 1.6vw, 28px) + var(--h) * var(--over, 0)); }
 .view svg { position: absolute; left: 50%; bottom: 0; display: block; height: 100%; width: calc(var(--h) * 3.2654); max-width: none; transform: translateX(-50%); overflow: visible; }
 .view .ride { transform: translateX(560px); }
 .view .drift { animation: drift2 var(--d, 120s) linear infinite; animation-delay: var(--o, 0s); animation-play-state: var(--play, paused); }

@@ -1,0 +1,16 @@
+<!-- Jakarta Cathedral, across the street from Istiqlal: the west front with its rose window between two towers, each with
+     a tall openwork iron spire, and the smaller spire over the crossing behind them -->
+<g>
+  <path class="f-w462" d="M0 480 V452 L6 446 H70 L76 452 V480 Z"/><path d="M4 480 V456 M72 480 V456" stroke="var(--w46)" stroke-width="3"/>
+  <path fill="var(--pylon)" d="M34 434 L38 392 L42 434 Z"/><path d="M38 394 V386 M36 389 h4" stroke="var(--steel)" stroke-width=".9"/>
+  <path fill="var(--steel)" d="M20 446 L38 424 L56 446 Z"/>
+  <path class="f-w46" d="M24 480 V446 L38 429 L52 446 V480 Z"/>
+  <path d="M23 447 L38 429 L53 447" fill="none" stroke="var(--w46-2)" stroke-width="1.8"/>
+  <circle cx="38" cy="449" r="6.6" class="f-w462"/><circle cx="38" cy="449" r="5.2" fill="var(--w46-win)"/><circle class="lit" cx="38" cy="449" r="5.2" fill="var(--lit)"/><path d="M38 444 v10 M33 449 h10 M34.5 445.5 l7 7 M41.5 445.5 l-7 7" stroke="var(--w46)" stroke-width=".9"/>
+  <path class="f-w462" d="M29 480 V471 Q 30 462 38 458 Q 46 462 47 471 V480 Z"/><path fill="var(--wood-2)" d="M32 480 V472 Q 33 466 38 462 Q 43 466 44 472 V480 Z"/><path d="M38 462 V480" stroke="var(--w46-2)"/>
+  <g id="cathT"><path fill="var(--grey-b)" d="M9 424 L16 376 L23 424 Z"/><path d="M10 419 H22 L11 411 H21 L12 403 H20 L13 395 H19 L14 387 H18 L13 395 M10 419 L21 411 L12 403 M11 411 L20 403 L13 395 M12 403 L19 395 L14 387 M16 380 V424" fill="none" stroke="var(--pylon)" stroke-width=".7"/>
+    <path d="M16 377 V367 M14 370 h4" stroke="var(--steel)"/>
+    <path class="f-w46" d="M7 480 V424 H25 V480 Z M6 425 L8 414 L10 425 Z M22 425 L24 414 L26 425 Z"/><path class="f-w462" d="M21 480 V424 H25 V480 Z M6 423 h20 v2 h-20 z M6 443 h20 v2 h-20 z M6 461 h20 v2 h-20 z"/>
+    <path fill="var(--w46-win)" d="M10 441 V432 q2 -4 4 0 V441 Z M16 441 V432 q2 -4 4 0 V441 Z M12 459 V451 q3 -5 6 0 V459 Z M12 476 V469 q3 -5 6 0 V476 Z"/><path class="lit" fill="var(--lit)" d="M10 441 V432 q2 -4 4 0 V441 Z M16 441 V432 q2 -4 4 0 V441 Z M12 459 V451 q3 -5 6 0 V459 Z"/></g>
+  <use href="#cathT" x="44"/>
+</g>

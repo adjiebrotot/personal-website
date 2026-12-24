@@ -1,0 +1,15 @@
+<!-- Istiqlal, north-east of Monas: the great dome on its drum, the prayer hall's long colonnade, the one minaret -->
+<g>
+  <rect x="-12" y="440" width="76" height="40" class="f-white"/>
+  <rect x="-12" y="440" width="76" height="3" class="f-grey"/>
+  <path d="M-8 446 V480 M-2 446 V480 M4 446 V480 M10 446 V480 M16 446 V480 M22 446 V480 M28 446 V480 M34 446 V480 M40 446 V480 M46 446 V480 M52 446 V480 M58 446 V480" stroke="var(--grey-b)" stroke-width="1.6"/>
+  <rect x="-12" y="460" width="76" height="1.6" class="f-white"/>
+  <rect x="0" y="431" width="48" height="9" class="f-white"/><path d="M4 433 v5 M10 433 v5 M16 433 v5 M22 433 v5 M28 433 v5 M34 433 v5 M40 433 v5 M46 433 v5" stroke="var(--grey-b)" stroke-width="1.4"/>
+  <path class="f-white" d="M1 431 A 23 23 0 0 1 47 431 Z"/>
+  <path class="f-grey" d="M24 408 A 23 23 0 0 1 47 431 H30 C 30 422 28 414 24 408 Z"/>
+  <path d="M8 431 C 9 420 14 412 24 408 M16 431 C 17 420 20 412 24 408 M38 431 C 37.4 420 32 412 24 408" fill="none" stroke="var(--grey-b)" stroke-width=".6"/>
+  <path d="M24 408 V399" stroke="var(--steel)" stroke-width=".9"/><circle cx="24" cy="398" r="1.5" fill="var(--flame)"/>
+  <path class="f-white" d="M62 480 V372 h5.2 V480 Z"/><path class="f-grey" d="M65 480 V372 h2.2 V480 Z"/>
+  <rect x="60.6" y="384" width="8" height="2.2" class="f-white"/><rect x="60.6" y="404" width="8" height="1.6" class="f-grey"/>
+  <path class="f-grey" d="M62.6 372 L64.6 352 L66.6 372 Z"/><path d="M64.6 352 V344" stroke="var(--steel)" stroke-width=".8"/>
+</g>

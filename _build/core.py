@@ -32,9 +32,9 @@ PAGES = {
 SCRIPTS = ['layers', 'journey']
 # The drawings each page carries, in the order they are painted.
 DRAWINGS = {
-    'index.html': ['sky', 'kit', 'kit-home', 'jakarta-far', 'perth-far', 'monas', 'jakarta', 'perth', 'bundaran'],
-    'about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
-    'id/about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'shops', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-far', 'monas', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
+    'index.html': ['sky', 'kit', 'kit-home', 'jakarta-peaks', 'jakarta-far', 'perth-far', 'istiqlal', 'monas', 'jakarta', 'perth', 'bundaran'],
+    'about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-peaks', 'kota-tua', 'istiqlal', 'cathedral', 'senayan', 'monas', 'jakarta-tall', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
+    'id/about/index.html': ['sky', 'kit', 'traffic', 'people', 'pilbara', 'whoosh', 'bandung', 'viaduct', 'viaduct-front', 'classroom', 'jakarta-peaks', 'kota-tua', 'istiqlal', 'cathedral', 'senayan', 'monas', 'jakarta-tall', 'jakarta', 'bundaran', 'busway', 'energy', 'perth-far', 'perth', 'kings-park', 'map', 'badges'],
     '404.html': ['sky', 'kit', 'traffic', 'station'],
 }
 # The plane, the buses and the trains are the site owner's own branded designs, drawn in index.html. Other pages borrow
@@ -79,6 +79,19 @@ def colours(text):
     return re.sub(r'(?<=[:, ("])#(\w)\1(\w)\2(\w)\3(?=[;, )}"]|$)', r'#\1\2\3', text)
 
 
+def boxes(svg):
+    """A plain <rect> as the path it is: the same pixels, with one name to spell instead of four. One with round corners, an
+    id or a transform stays a rect, and so does one that a path's single decimal would move."""
+    def box(m):
+        at = dict(re.findall(r'\s([\w:-]+)="([^"]*)"', m[1]))
+        side = [at.pop(k, '0') for k in ('x', 'y', 'width', 'height')]
+        if set(at) & {'rx', 'ry', 'id', 'transform', 'style'} or not all(re.fullmatch(r'-?\d*\.?\d?', v) and v for v in side):
+            return m[0]
+        x, y, w, h = side
+        return '<path d="M%s %s h%s v%s H%s z"%s/>' % (x, y, w, h, x, ''.join(' %s="%s"' % a for a in at.items()))
+    return re.sub(r'<rect((?:\s+[\w:-]+="[^"]*")+)\s*/>', box, svg)
+
+
 def shorten(svg):
     """The same picture in fewer bytes: short paths, numbers and colours, attributes in one order."""
     def value(name, v):
@@ -95,7 +108,7 @@ def shorten(svg):
     def tag(m):
         at = sorted(re.findall(r'\s([\w:-]+)="([^"]*)"', m[2]), key=lambda a: ORDER.get(a[0], 99))
         return '<%s%s%s>' % (m[1], ''.join(' %s="%s"' % (n, value(n, v)) for n, v in at), m[3])
-    return re.sub(r'<(\w+)((?:\s+[\w:-]+="[^"]*")+)\s*(/?)>', tag, svg)
+    return re.sub(r'<(\w+)((?:\s+[\w:-]+="[^"]*")+)\s*(/?)>', tag, boxes(svg))
 
 
 def straight(x, y, v):
@@ -142,6 +155,10 @@ def short(d):
             up, v, at = 'H', v[:1], [x]
         elif up == 'L' and v[0] == round(x, 1):
             up, v, at = 'V', v[1:], [y]
+        # A line back to the start just before a z: the z draws it.
+        if up in 'LHV' and tok[i:i + 1] in (['z'], ['Z']) and (round((x if up == 'V' else v[0]) - sx, 1), round((y if up == 'H' else v[-1]) - sy, 1)) == (0, 0):
+            x, y = sx, sy
+            continue
         ways = []
         for cmd, numbers in ((up.lower(), [a - b for a, b in zip(v, at)]), (up, v)):
             s = join([num(n) for n in numbers], up == 'A')
