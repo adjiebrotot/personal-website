@@ -24,7 +24,7 @@ MAIN = ['index.html', 'about/index.html', 'id/about/index.html', '404.html']
 NOTES = ['not that important', 'as words', 'hope it can help you too']
 # Gzipped kB per page. The about pages carry five full scenes (_build/art/), the towers' real logos, the homepage's branded vehicles and the
 # longest text, so they get more; everything is still one request, with no image, font or script held back for the first paint.
-BUDGET = {'index.html': 60, 'about/index.html': 86, 'id/about/index.html': 86}
+BUDGET = {'index.html': 60, 'about/index.html': 90, 'id/about/index.html': 90}
 problems = []
 
 

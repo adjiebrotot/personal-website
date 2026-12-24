@@ -54,7 +54,9 @@ off the line.
   and the Cathedral, Thamrin with the tallest towers behind it (`jakarta-tall`), then Senayan, which is
   the Gelora Bung Karno stadium (`senayan`), with the World Trade Center and SCBD standing behind it (`scbd`; their
   heights are eased so the white towers clear the stadium roof). Bandung reads west to east the way a visitor meets it:
-  Gedung Sate, ITB, the Pasupati bridge (all in `bandung`), then Al Jabbar over its lake (`al-jabbar`). Indonesia 1 is drawn under construction: when it opens, take off its bare
+  Gedung Sate, ITB, the Pasupati bridge (all in `bandung`), then Al Jabbar over its lake (`al-jabbar`). ITB is seen along its
+  axis: Tugu Bendera and Tugu Kubus stand in front, then the pond, and the Labtek Kembar either side (`#labtek`, mirrored).
+  Its long side is the one thing on the site that goes back in depth; every line of it runs to the same point, x 800, y 337. Indonesia 1 is drawn under construction: when it opens, take off its bare
   floors and its cranes (`#jib`, `#crane` and the `.slew`, `.rope` and `.load` rules in `core.css`).
 - **The light shows** on the stadium, FWD Tower and the stays of the Pasupati bridge are two copies of the same lights in
   two sets of colours (`.show` and `.show.alt`), one fading in as the other goes. `--o` starts one later than the next, which
