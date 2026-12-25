@@ -96,6 +96,26 @@ off the line.
   homepage keeps the small still `#walk`.
 - **A part a drawing reuses** goes in `<defs>`. Left outside, its master copy is painted at the drawing's origin.
 
+## The incursion
+
+A second button in the homepage's header (two Earths colliding) brings another universe down on the skyline: the same
+city, upside down and tinted purple. The roo, the bus and the train stop, look up and comment; Magneto, Shang-Chi and
+Namor hold it off for a while and fail; the towers crash, the lights go out, and all that is left is "Rebuild the world".
+
+- **Files**: `_build/incursion/` (`incursion.js`, `incursion.css`, the song as MIDI) and `_build/art/heroes.svg`. `core.py` packs
+  them into `assets/incursion.js`, which `index.html` fetches on the first press. Only the button and its few lines are on the page.
+- **The city is the page's own.** The script copies the drawings that are already there, so a new tower joins the crash by
+  itself, and the vehicles are whichever real ones are on the page. Nothing of the skyline is drawn twice.
+- **The clock** is the song: every time in the script is a second of it. `LINES` holds who says what and when, `TOUCH`, `DARK` and
+  `BACK` the turning points. `track()` takes `[second, frame, easing]`. To look at one moment, call it with `from: 30`.
+- **Motion**: each part is a picture painted once, and only `transform` and `opacity` change, never per frame from script. Nothing
+  inside a drawing loops there (`--play: paused`), or the whole city would repaint. With reduced motion nothing moves: the
+  other city, the heroes and the dark come and go as fades.
+- **A new vehicle** on the homepage needs a line in `NOSE` and `EYES` (its front and where its eyes sit) and in the lines that
+  differ by vehicle.
+- **It leaves nothing behind.** The night it turns on is not saved as the reader's pick. The round button and Escape stop it at
+  any point, and its overlay, styles and sound are gone afterwards.
+
 ## Parts
 
 - **Sticker** (button, card, pin): `background: var(--card)`, `border: 2px solid var(--line)`,

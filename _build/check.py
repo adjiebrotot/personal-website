@@ -25,6 +25,8 @@ NOTES = ['not that important', 'as words', 'hope it can help you too']
 # Gzipped kB per page. The about pages carry five full scenes (_build/art/), the towers' real logos, the homepage's branded vehicles and the
 # longest text, so they get more; everything is still one request, with no image, font or script held back for the first paint.
 BUDGET = {'index.html': 60, 'about/index.html': 90, 'id/about/index.html': 90}
+# The homepage's egg (_build/incursion/), script, styles, drawings and song in one: only ever fetched by the press of its button.
+EGG, EGG_BUDGET = 'assets/incursion.js', 20
 problems = []
 
 
@@ -183,6 +185,31 @@ def check_design(f, s):
             bad(f, 'var(%s) is used but never defined' % name)
 
 
+def check_egg():
+    """The incursion comes with the first press of its button: no page may load it, or get heavier for it."""
+    s = open(EGG, encoding='utf-8').read()
+    for f in MAIN:
+        if re.search(r'<(?:script|link)\b[^>]*%s' % re.escape(EGG), open(f, encoding='utf-8').read()):
+            bad(f, 'loads %s up front; only the button may fetch it' % EGG)
+    if "s.src = '/%s'" % EGG not in open('index.html', encoding='utf-8').read():
+        bad('index.html', 'the incursion button no longer fetches %s' % EGG)
+    # It borrows the homepage's tokens, so those have to be there. (Its own start on its .inc- rules, or are set by its script.)
+    known = open('index.html', encoding='utf-8').read() + s
+    for name in sorted(set(re.findall(r'var\((--[\w-]+)\)', s))):
+        if not re.search(re.escape(name) + r"\s*:|setProperty\(\s*'%s'" % re.escape(name), known):
+            bad(EGG, 'var(%s) is used but never defined' % name)
+    if '\u2014' in s:
+        bad(EGG, 'em-dash in a line')
+    if shutil.which('node'):
+        r = subprocess.run(['node', '--check', EGG], capture_output=True, text=True)
+        if r.returncode:
+            bad(EGG, next((l for l in r.stderr.splitlines() if 'Error' in l), 'does not parse'))
+    gz = len(gzip.compress(s.encode(), 9))
+    print('%-20s %6.1f kB, %5.1f kB gzipped (on request)' % (EGG, len(s.encode()) / 1024, gz / 1024))
+    if gz > EGG_BUDGET * 1024:
+        bad(EGG, 'over the %d kB gzipped budget' % EGG_BUDGET)
+
+
 def main():
     pages = list(MAIN)
     sizes = {}
@@ -208,6 +235,7 @@ def main():
         print('%-20s %6.1f kB, %5.1f kB gzipped' % (f, raw / 1024, gz / 1024))
         if gz > BUDGET[f] * 1024:
             bad(f, 'over the %d kB gzipped budget' % BUDGET[f])
+    check_egg()
     fonts = sum(os.path.getsize(p) for p in glob.glob('assets/fonts/*.woff2'))
     print('%-20s %6.1f kB' % ('fonts', fonts / 1024))
     if problems:

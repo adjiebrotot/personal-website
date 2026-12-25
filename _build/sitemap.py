@@ -7,7 +7,7 @@ Bump a page's date in PAGES when its content changes.
 """
 SITE = 'https://www.adjiebrotots.com'
 PAGES = [
-    ('/', '2026-12-22', '1.0'),
+    ('/', '2026-12-25', '1.0'),
     ('/about/', '2026-12-22', '0.9'),
     ('/id/about/', '2026-12-22', '0.9'),
 ]

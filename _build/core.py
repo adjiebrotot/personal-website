@@ -14,6 +14,8 @@ A drawing exists once, in _build/art/, however many pages it appears on. The cop
 picture without comments and line breaks, its numbers, colours and attributes in their shortest common
 form; the source stays readable.
 """
+import base64
+import json
 import os
 import re
 import sys
@@ -44,6 +46,12 @@ VEHICLES = {
     'id/about/index.html': ['tpTrain', '#crH', '#crM', 'tj', 'tpBus', 'sia'],
     '404.html': ['tpTrain'],
 }
+# The incursion, the homepage's egg: one file of its own that index.html fetches on the first press of the button, so no
+# visit pays for it unasked. Made from these: its script, with its styles, its drawings and its song written into it.
+INCURSION = 'assets/incursion.js'
+INCURSION_FROM = '_build/incursion/incursion.%s'
+INCURSION_ART = 'heroes'
+INCURSION_SONG = '_build/incursion/the-end-of-the-world.mid'
 INDENT = '    '
 BLOCK = r'/\* @sync %s \*/\n(.*?)/\* @end %s \*/'
 
@@ -272,6 +280,19 @@ def vehicles(names):
     return re.sub(r'>\s+<', '><', shorten(coarse(''.join(out))))
 
 
+def incursion():
+    """assets/incursion.js, whole."""
+    read = lambda f: open(f, encoding='utf-8').read()
+    js = lean(read(INCURSION_FROM % 'js'), 'js')
+    for mark, text in (('@css', lean(read(INCURSION_FROM % 'css'), 'css')),
+                       ('@art', lean(read(ART % INCURSION_ART), 'svg')),
+                       ('@song', base64.b64encode(open(INCURSION_SONG, 'rb').read()).decode())):
+        if js.count("'%s'" % mark) != 1:
+            sys.exit("%s: no '%s'" % (INCURSION_FROM % 'js', mark))
+        js = js.replace("'%s'" % mark, json.dumps(text, ensure_ascii=False))
+    return '/* Made by _build/core.py from _build/incursion/ and _build/art/%s.svg: edit those. */\n%s\n' % (INCURSION_ART, js)
+
+
 def sync(check=False):
     """Returns the list of problems; writes the pages unless check is set."""
     src = blocks()
@@ -313,6 +334,13 @@ def sync(check=False):
             else:
                 open(page, 'w', encoding='utf-8').write(new)
                 print('updated', page)
+    new = incursion()
+    if not os.path.exists(INCURSION) or open(INCURSION, encoding='utf-8').read() != new:
+        if check:
+            problems.append('%s: differs from _build/ (run python3 _build/core.py)' % INCURSION)
+        else:
+            open(INCURSION, 'w', encoding='utf-8').write(new)
+            print('updated', INCURSION)
     return problems
 
 

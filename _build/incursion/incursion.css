@@ -1,0 +1,70 @@
+/* The incursion's own styles, put on the page by its script and taken off again with it. Two worlds hang in .inc, which
+   lies over the page's own night sky; --u is one unit of the drawings (_build/art/) in pixels. */
+.inc-on { overflow: hidden; }
+.inc-on .hello, .inc-on .top { opacity: 0; transition: opacity .7s; }
+.inc-on.inc-gone .hello { display: none; }
+/* The page's own city rests, unseen, while its double is on. By opacity: the double borrows its patterns, and what a pattern
+   holds would go hidden with it. */
+.inc-on .scene-wrap { --play: paused; opacity: 0; }
+.inc-on .scene-wrap * { animation-play-state: paused !important; }
+.inc-back .hello, .inc-back .top { animation: inc-in 1.4s .5s both; }
+.inc-back .scene-wrap { animation: inc-in 1.2s both; }
+@keyframes inc-in { from { opacity: 0; transform: translateY(18px); } }
+
+.inc { position: fixed; inset: 0; z-index: 50; overflow: hidden; --play: paused; color: var(--ink); }
+/* The wind drops and the beacons freeze: a loop inside a drawing would paint all of it again, every frame. Only the roo hops. */
+.inc-roo { --play: running; }
+.inc div, .inc > svg { position: absolute; }
+.inc svg { display: block; position: absolute; }
+.inc-view, .inc-cam, .inc-mid { inset: 0; }
+.inc-world { left: 0; width: calc(var(--u) * 1920px); height: calc(var(--u) * 490px); will-change: transform; transform-origin: 0 100%; }
+.inc-low { bottom: 0; }
+.inc-high { top: 0; }
+/* The other universe is ours upside down, a little off in its colours. */
+.inc-flip { inset: 0; transform: scaleY(-1); --g-dark: #2A1C4A; --g-blue: #3A2468; --g-bca: #38285E; --g-bca-2: #2C1E4C; --bhp: #35204F; --bhp-2: #2B1A42; --far: #221A3A; --far-2: #2A2045; --peak: #221C40; --peak-2: #1C1635; --hill: #33243C; --hill-2: #2B1E34; --grass: #2C2036; --grass-2: #241A2E; --road: #241E33; --water: #3A2360; --water-hi: #5E3B91; --plaza: #302640; }
+.inc-body { left: 0; right: 0; top: calc(100% - 1px); height: 110vh; background: var(--grass-2) linear-gradient(transparent calc(var(--u) * 120px), #000 calc(var(--u) * 360px)); }
+.inc-body svg { width: 100%; height: calc(var(--u) * 360px); }
+.inc-part { will-change: transform; }
+.inc-out .lit, .inc-out .glow { opacity: 0; transition: none; }
+
+.inc-look { transition: transform .4s cubic-bezier(.45, 0, .4, 1); }
+.inc-up .inc-look { transform: translate(0, -2.2px); }
+.inc-aside .inc-look { transform: translate(-1.6px, -1.6px); } .inc-aside .inc-bus .inc-look { transform: translate(1.6px, -1.6px); }
+
+/* Behind both worlds: the sky going wrong, and what holds it back */
+.inc-veil { inset: 0; background: radial-gradient(ellipse 95% 52% at 50% 56%, rgba(255, 84, 40, .62), rgba(150, 20, 44, .42) 48%, rgba(40, 4, 30, .25) 100%); opacity: 0; }
+.inc-rift { left: -10%; right: -10%; top: -17vh; height: 34vh; background: radial-gradient(ellipse 50% 50%, #FFF6DE, rgba(255, 190, 110, .85) 22%, rgba(255, 96, 40, .4) 52%, rgba(255, 60, 30, 0)); opacity: 0; }
+.inc-field { opacity: .002; }
+.inc-field svg { animation: inc-pulse 1.8s ease-in-out infinite alternate; }
+.inc-field svg:nth-child(2) { animation-delay: -.6s; } .inc-field svg:nth-child(3) { animation-delay: -1.2s; } .inc-field svg:nth-child(4) { animation-delay: -1.8s; }
+@keyframes inc-pulse { from { opacity: .16; transform: scaleX(.94); } to { opacity: .95; transform: scaleX(1.05); } }
+.inc-sea { will-change: transform; }
+.inc-flow { inset: 0; overflow: hidden; }
+.inc-flow div { left: 0; width: 100%; animation: inc-flow 1.5s linear infinite; }
+@keyframes inc-flow { to { transform: translateY(var(--tile)); } }
+
+/* In front: the heroes, their rings, what falls */
+.inc-hero, .inc-ring { will-change: transform; }
+.inc-bob { inset: 0; animation: inc-bob 1.7s ease-in-out infinite alternate; }
+@keyframes inc-bob { from { transform: translateY(-5px) rotate(-1.2deg); } to { transform: translateY(6px) rotate(1.2deg); } }
+.inc-chip { opacity: 0; will-change: transform; border-radius: 1px; }
+.inc-dust { width: calc(var(--u) * 240px); height: calc(var(--u) * 170px); margin: calc(var(--u) * -85px) 0 0 calc(var(--u) * -120px); border-radius: 50%; background: radial-gradient(closest-side, rgba(98, 82, 104, .95), rgba(74, 60, 84, .6) 50%, rgba(60, 48, 70, 0)); opacity: 0; will-change: transform; }
+.inc-spark { width: calc(var(--u) * 130px); height: calc(var(--u) * 130px); margin: calc(var(--u) * -65px) 0 0 calc(var(--u) * -65px); opacity: 0; will-change: transform; }
+.inc-spark svg { width: 100%; height: 100%; }
+
+/* Speech, in the page's own bubble (.callout), a size up: here it is the show. */
+.inc .callout { left: 0; top: 0; transition: none; z-index: 3; }
+.inc .callout p { font-size: 1.25rem; padding: .3rem .7rem .36rem; max-width: min(250px, calc(100vw - 32px)); text-wrap: balance; }
+.inc .callout.on p { opacity: 1; }
+
+.inc-stop { position: absolute; z-index: 4; top: 18px; right: max(16px, calc(50% - 590px)); }
+.inc-black { inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; }
+.inc-again {
+  position: absolute; z-index: 6; left: 50%; top: 50%; width: max-content; padding: .85rem 1.5rem;
+  font: 800 1.15rem/1.2 'DM Sans', system-ui, sans-serif; color: var(--ink); cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--pop-3);
+  transform: translate(-50%, -50%) rotate(-2deg); transition: transform .18s var(--ease-pop), box-shadow .18s; animation: inc-dawn 1.2s both;
+}
+@keyframes inc-dawn { from { opacity: 0; } }
+.inc-again:hover, .inc-again:focus-visible { transform: translate(-50%, -50%) translate(-2px, -2px); box-shadow: var(--pop-4); }
+.inc-again:active { transform: translate(-50%, -50%) translate(2px, 2px); box-shadow: var(--pop-0); }
