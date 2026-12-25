@@ -25,9 +25,13 @@ about page's text), or not at all.
 - Each page inlines its own CSS, SVG and JS. No frameworks, no external scripts or fonts. The
   one exception is the async AdSense loader in the about pages' `<head>`, the same tag the tool
   site and the blog use.
+- The homepage's incursion (the two-Earths button) is a second file, `assets/incursion.js`, on purpose: fetched on the
+  first press, never before, so no visit pays for it. Never load or preload it from a page. It is generated: edit
+  `_build/incursion/` and `_build/art/heroes.svg`, then run `core.py`. Its rules are under "The incursion" in `DESIGN.md`.
 - Animate only `transform` and `opacity`; honour `prefers-reduced-motion`; pause the skyline
   and the about views when they're off screen.
-- `_build/check.py` holds the gzipped budget: 60 kB for the homepage, 90 kB for the about pages.
+- `_build/check.py` holds the gzipped budget: 60 kB for the homepage, 90 kB for the about pages,
+  20 kB for `assets/incursion.js`.
 - Images are WebP with `width`/`height`, `loading="lazy"` below the fold.
 
 ## One design system

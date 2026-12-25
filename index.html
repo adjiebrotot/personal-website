@@ -109,6 +109,10 @@
       width: min(100% - 32px, 1180px); margin: 0 auto; padding: 18px 0 0;
     }
 
+    .top-btns { display: flex; gap: 12px; }
+    #incBtn svg { width: 28px; height: 28px; }
+    #incBtn[aria-busy] svg { animation: spin 1.2s linear infinite; }
+
     /* ── Hello ────────────────────────────────────────────────────────── */
     .hello {
       flex: 1 0 auto;
@@ -644,10 +648,15 @@
         <img src="/logos/logo.svg" alt="" width="32" height="32">
         <span>Adjie <b>Brotot</b></span>
       </a>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch day or night" title="Switch day or night">
-        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      </button>
+      <div class="top-btns">
+        <button class="theme-btn" id="incBtn" type="button" aria-label="Start an incursion (with music)" title="Incursion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g id="incHalf" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><g transform="translate(7.3 16.7) scale(.93)"><circle r="6"/><path fill="currentColor" stroke="none" d="M-4.6-3.3C-3.4-5-1.5-5.7.2-5.6.6-4.5-.4-3.9-.9-3.1-1.3-2.3-2.4-2.2-2.3-1.2-2.2-.2-.7-.4-.2.5.3 1.5-.6 2.3-1.1 3.2-1.5 3.9-1.5 4.7-2 5.2-3.2 4-2.9 2.7-3.5 1.5-4.1.4-5.5.3-5.7-.8-5.6-1.7-5.2-2.5-4.6-3.3ZM2.4-3.4C3.3-3.9 4.2-3.7 4.7-3 5.4-1.9 5.7-.7 5.6.5 4.9 1.1 4.6 2.3 3.7 2.1 2.9 1.9 3.2.8 2.6.2 2-.4 1.2-.7 1.3-1.6 1.4-2.3 1.7-3 2.4-3.4Z"/></g><path d="M8.2 8.2 5.6 5.6M9.9 6.2 9 3.4M6.2 9.9 3.4 9"/></g><use href="#incHalf" transform="rotate(180 12 12)"/></svg>
+        </button>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch day or night" title="Switch day or night">
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
     </header>
 
     <main class="hello">
@@ -1461,13 +1470,14 @@ return deal;
         return null;
       };
       document.addEventListener('click', function (e) {
-        if (e.target.closest('a, button')) return;
+        if (held || e.target.closest('a, button')) return;
         var p = picked(e.clientX, e.clientY);
         if (!p) return;
         p.r.next();
         p.a.poke(Date.now());
       });
       var check = function () {
+        if (held) return;
         var now = Date.now(), w = wrap.getBoundingClientRect();
         if (ptr && ptr.until < now) ptr = null;
         // Only measure them when the pointer is over the scene, or just above it where the plane flies.
@@ -1476,6 +1486,30 @@ return deal;
         // A mouse over one of them: it can be clicked.
         root.classList.toggle('pick', zone && ptr.until === Infinity && !!picked(ptr.x, ptr.y));
       };
+      /* The incursion (_build/incursion/): another universe comes down on this one. Its script, drawings and song are one
+         file that comes with the first press and never before. The lights it turns on are not the reader's pick of a theme. */
+      var incBtn = document.getElementById('incBtn'), held = false;
+      incBtn.addEventListener('click', function () {
+        if (held || incBtn.hasAttribute('aria-busy')) return;
+        // Made inside the press: Safari keeps a sound that starts later silent.
+        var sound = null;
+        try { sound = new (window.AudioContext || window.webkitAudioContext)(); sound.resume(); } catch (e) {}
+        var go = function () {
+          incBtn.removeAttribute('aria-busy');
+          incursion({
+            wrap: wrap, button: incBtn, sound: sound,
+            night: function () { root.setAttribute('data-theme', 'dark'); label(); },
+            hold: function (on) { held = on; if (on) { stop(); hitSay.hide(); deskSay.hide(); } }
+          });
+        };
+        if (window.incursion) return go();
+        incBtn.setAttribute('aria-busy', 'true');
+        var s = document.createElement('script');
+        s.src = '/assets/incursion.js';
+        s.onload = go;
+        s.onerror = function () { s.remove(); incBtn.removeAttribute('aria-busy'); if (sound) sound.close(); };
+        document.head.appendChild(s);
+      });
       var queued = 0;
       var queue = function () { if (!queued) queued = requestAnimationFrame(function () { queued = 0; check(); }); };
       addEventListener('pointermove', function (e) {
@@ -1490,7 +1524,7 @@ return deal;
       setInterval(function () {
         // They move on their own, so they can run into a pointer that's standing still.
         check();
-        if (wrap.classList.contains('is-paused')) return;
+        if (held || wrap.classList.contains('is-paused')) return;
         // The roo's lines are timed off its own animation; without one, a plain clock keeps the laps.
         clock += 150;
         var t = rooAnim ? rooAnim.currentTime || 0 : clock, n = Math.floor(t / LAP), at = t % LAP;
