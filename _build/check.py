@@ -26,7 +26,7 @@ NOTES = ['not that important', 'as words', 'hope it can help you too']
 # longest text, so they get more; everything is still one request, with no image, font or script held back for the first paint.
 BUDGET = {'index.html': 60, 'about/index.html': 90, 'id/about/index.html': 90}
 # The homepage's egg (_build/incursion/), script, styles, drawings and song in one: only ever fetched by the press of its button.
-EGG, EGG_BUDGET = 'assets/incursion.js', 20
+EGG, EGG_BUDGET = 'assets/incursion.js', 26
 problems = []
 
 

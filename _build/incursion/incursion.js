@@ -4,10 +4,11 @@
    the page: index.html fetches this one file, assets/incursion.js, on the first press of the button. python3 _build/core.py
    makes that file from this one, incursion.css, art/heroes.svg and the song. Edit those, never the copy.
 
-   How it moves: the page's own city is dealt into parts, once for each world: the towers one by one (each in two pieces,
-   for when it breaks) and what stands behind and in front of them. Every part is its own small picture, painted once. After that
-   only transform and opacity change, in animations that all share one clock (seconds of the song), so the crash costs a
-   phone no more than a scroll. Nothing measures or paints per frame.
+   How it moves: the page's own city is dealt into parts, once for each world: the towers one by one (each in two or three
+   pieces, broken in other places in each world), the wind turbines, the transmission line, and what stands behind and in front.
+   Every part is its own small picture, painted once. How it all comes down is worked out once, before it starts (ruin, below),
+   and is different every time. After that only transform and opacity change, in animations that all share one clock (seconds
+   of the song), so the crash costs a phone no more than a scroll. Nothing measures or paints per frame.
 
    incursion(page): page.wrap is the scene, page.button the one that was pressed, page.sound an AudioContext or null,
    page.night() turns the lights on, page.hold(on) hushes the page's own callouts. page.from starts it that many seconds
@@ -103,14 +104,24 @@ var incursion = (function () {
         var b = [(r.left - m.e) / m.a - 2, (r.top - m.f) / m.d - 2, (r.right - m.e) / m.a + 2, (r.bottom - m.f) / m.d + 2];
         var tall = el.tagName === 'g' && b[3] - b[1] > 120 && b[1] < 345 && (b[3] > 465 && b[3] < 495 || el.querySelector('.spin'));
         if (tall) standing = true;
+        if (tall && dealt && el.querySelector('.spin')) return list(el.children).forEach(function (g) { parts.push(last = mill(g, m)); });
+        if (dealt && el.querySelector('.s-wire')) return parts.push(last = { kind: 'grid', el: el, box: b });
         // The towers in the haze, one part for each city; behind the first tower stays behind, the rest goes in front.
         var haze = el.matches('.f-far, .f-far2, [fill="url(#hazeG)"]');
         add(tall ? 'tower' : haze ? (b[0] < 1000 ? 'far' : 'far2') : standing ? 'front' : 'back', el, b);
       });
     });
     if (front) parts.push(front);
-    parts.forEach(function (p) { p.box[0] = Math.max(-30, p.box[0]); p.box[2] = Math.min(WIDE + 30, p.box[2]); p.box[3] = Math.min(FOOT, p.box[3]); });
+    parts.forEach(function (p) { if (p.box) p.box[0] = Math.max(-30, p.box[0]); p.box[2] = Math.min(WIDE + 30, p.box[2]); p.box[3] = Math.min(FOOT, p.box[3]); });
     return parts;
+  };
+  // A wind turbine: its foot, its hub, its size and how its rotor stands and turns at this moment.
+  var mill = function (g, m) {
+    var spin = g.querySelector('.spin'), f = g.getScreenCTM(), h = spin.getScreenCTM(), x = function (e) { return (e.e - m.e) / m.a; }, y = function (e) { return (e.f - m.f) / m.d; };
+    var k = f.a / m.a, hub = [x(h), y(h)], pole = g.cloneNode(true);
+    pole.querySelector('.spin').remove();
+    return { kind: 'mill', els: [pole], rotor: list(spin.children), hub: hub, size: k, turned: Math.atan2(h.b, h.a) * 180 / Math.PI, spd: parseFloat(g.style.getPropertyValue('--spd')) || 6,
+      box: [x(f) - 24 * k, hub[1] - 9 * k, x(f) + 24 * k, y(f) + 3 * k] };
   };
   var copy = function (els) {
     return els.map(function (el) {
@@ -119,20 +130,198 @@ var incursion = (function () {
       return c;
     });
   };
-  // One part of the city as its own picture, in its place. rip is where it breaks: a row of heights, left to right.
-  var cut = function (part, into, rip, upper) {
-    var b = part.box, y0 = b[1], y1 = b[3];
-    if (rip) { if (upper) y1 = Math.max.apply(null, rip) + 1; else y0 = Math.min.apply(null, rip) - 3; }
-    var s = picture([b[0], y0, b[2] - b[0], y1 - y0], into), px = function (v) { return 'calc(var(--u) * ' + v.toFixed(2) + 'px)'; };
+  // One part of the city as its own picture, in its place. under and over are where it breaks away from what is below and
+  // above it: rows of heights, left to right.
+  var px = function (v) { return 'calc(var(--u) * ' + v.toFixed(2) + 'px)'; };
+  var place = function (el, b) { el.style.cssText = 'left:' + px(b[0]) + ';top:' + px(b[1] - TOP) + ';width:' + px(b[2] - b[0]) + ';height:' + px(b[3] - b[1]); return el; };
+  var cut = function (part, into, under, over) {
+    var b = part.box, y0 = over ? Math.min.apply(null, over) - 14 : b[1], y1 = under ? Math.max.apply(null, under) + 1 : b[3], box = [b[0], y0, b[2], y1];
+    var s = place(picture([b[0], y0, b[2] - b[0], y1 - y0], into), box);
     s.setAttribute('class', 'inc-part');
-    s.style.cssText = 'left:' + px(b[0]) + ';top:' + px(y0 - TOP) + ';width:' + px(b[2] - b[0]) + ';height:' + px(y1 - y0);
-    if (rip) {
-      // The lower piece reaches a little up behind the upper one, so the break doesn't show before it breaks.
-      var edge = rip.map(function (y, i) { return (i / (rip.length - 1) * 100).toFixed(1) + '% ' + ((y - (upper ? 0 : 2) - y0) / (y1 - y0) * 100).toFixed(2) + '%'; });
-      s.style.clipPath = 'polygon(' + (upper ? '100% 0,0 0,' : '100% 100%,0 100%,') + edge.join(',') + ')';
+    if (under || over) {
+      var at = function (x, y) { return x.toFixed(1) + '% ' + ((y - y0) / (y1 - y0) * 100).toFixed(2) + '%'; }, edge = [];
+      // The lower piece reaches a little up behind the upper one, so the break doesn't show before it breaks. Bars stick out of it.
+      if (over) over.forEach(function (y, i) {
+        var x = i / (over.length - 1) * 100;
+        edge.push(at(x, y - 2));
+        if (i && i < over.length - 1 && Math.random() < .6) edge.push(at(x + .6, y - rand(6, 13)), at(x + 1.6, y - 2));
+      }); else edge.push('0 0', '100% 0');
+      if (under) under.map(function (y, i) { return at(i / (under.length - 1) * 100, y); }).reverse().forEach(function (e) { edge.push(e); }); else edge.push('100% 100%', '0 100%');
+      s.style.clipPath = 'polygon(' + edge.join(',') + ')';
     }
     copy(part.els).forEach(function (c) { s.appendChild(c); });
-    return s;
+    return { el: s, x: (b[0] + b[2]) / 2, y: (y0 + y1) / 2, w: b[2] - b[0], h: y1 - y0, foot: under ? under.reduce(function (a, y) { return a + y; }) / under.length : b[3] };
+  };
+  // A tower, cut where this world breaks it: its pieces from the ground up.
+  var pieces = function (part, into) {
+    var b = part.box, h = b[3] - b[1], cuts = h > 290 && Math.random() < .7 ? [rand(.28, .44), rand(.62, .8)] : [rand(.36, .68)], out = [], under = null;
+    cuts.concat(1).forEach(function (c) {
+      var slant = rand(-14, 14), bite = rand(1, 7), over = c === 1 ? null : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { return b[3] - h * c + slant * (i / 5 - 1) + rand(-7, 7) + (Math.abs(i - bite) < 1.5 ? rand(5, 16) : 0); });
+      out.push(cut(part, into, under, over));
+      under = over;
+    });
+    return out;
+  };
+
+  // A turbine: its tower, with the rotor on it as a thing of its own that turns, and can come off.
+  var turbine = function (part, into) {
+    var b = part.box, k = part.size, r = 76 * k, pole = place(div('inc-part', into), b), hub = part.hub;
+    var s = picture([b[0], b[1], b[2] - b[0], b[3] - b[1]], pole), rot = div('inc-part', pole), blades = picture([-76, -76, 152, 152], rot);
+    s.setAttribute('class', 'inc-fill'); blades.setAttribute('class', 'inc-fill inc-rotor');
+    copy(part.els).forEach(function (c) { s.appendChild(c); });
+    copy(part.rotor).forEach(function (c) { blades.appendChild(c); });
+    rot.style.cssText = 'left:' + px(hub[0] - r - b[0]) + ';top:' + px(hub[1] - r - b[1]) + ';width:' + px(2 * r) + ';height:' + px(2 * r);
+    return { pole: { el: pole, x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, w: 10 * k, h: b[3] - b[1] }, rotor: { el: rot, x: hub[0], y: hub[1], w: 2 * r, h: 2 * r }, blades: blades, spd: part.spd, turned: part.turned };
+  };
+  // The transmission line: each pylon with its half of every wire on it, and the whole wires, which show until they are cut.
+  var line = function (part, into) {
+    // The first path runs from pylon to pylon, the other one on to the towns.
+    var wires = list(part.el.querySelectorAll('.s-wire')).map(function (w) { return w.getAttribute('d'); }), spans = wires[0].split('M').slice(1).map(function (d) { return d.match(/-?[\d.]+/g).map(Number); });
+    var feet = list(part.el.querySelectorAll('use')).map(function (e) { return +/translate\(([\d.]+)/.exec(e.getAttribute('transform'))[1]; });
+    var mix = function (a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }, wire = function (d) { return '<path class="s-wire" d="' + d + '"/>'; }, halves = ['', ''];
+    spans.forEach(function (q) {
+      var k = rand(.3, .7), a = [q[0], q[1]], c = [q[2], q[3]], z = [q[4], q[5]], l = mix(a, c, k), m = mix(c, z, k), at = mix(l, m, k);
+      halves[0] += 'M' + a + 'Q' + l + ' ' + at; halves[1] += 'M' + z + 'Q' + m + ' ' + at;
+    });
+    var x0 = feet[0] - 120, whole = place(picture([x0, 370, feet[1] - x0 + 120, 110], into, wire(wires.join(''))), [x0, 370, feet[1] + 120, 480]);
+    whole.setAttribute('class', 'inc-part inc-wires');
+    return { whole: whole, pylons: feet.map(function (x, i) {
+      var b = [x - 30, 366, x + 30, 482], el = place(div('inc-part', into), b), s = picture([b[0], b[1], 60, 116], el, '<use href="#pylon" transform="translate(' + x + ' 480)"/>');
+      var half = picture([b[0], b[1], 60, 116], el, wire(halves[i]));
+      s.setAttribute('class', 'inc-fill'); half.setAttribute('class', 'inc-fill inc-half');
+      return { el: el, x: x, y: 424, w: 24, h: 116, half: half };
+    }) };
+  };
+
+  /* ── How it comes down ────────────────────────────────────────────── */
+  // Everything here is in the drawings' units, seconds of the song, and our side up: y grows towards our ground, which is
+  // where everything falls, from both worlds. Their heights read the other way round: what is at y over there is at
+  // 2 * TIP - y + crush here, crush being how far the worlds have gone into each other.
+  var GROUND = 480, PULL = 640, CRUSH = 600, TICK = .05;
+  var crush = function (t) {
+    var node = function (n) { return CRUSH * Math.pow(n / 2 / (DARK - TOUCH), 1.3); }, n = Math.max(0, (t - TOUCH) * 2), i = Math.floor(n);
+    return node(i) + (node(i + 1) - node(i)) * (n - i);
+  };
+  // What is left of two cities. Returns what moves ([second, x, y, degrees], each in its own world) and what comes of it: dust, sparks,
+  // heaps, fires, and when the line goes. towers: [their pieces, our pieces]; mills and grids: [theirs, ours].
+  var ruin = function (towers, mills, grids) {
+    var out = { moves: [], puffs: [], sparks: [], heaps: [], fires: [], dark: [], snap: 0 }, free = [], side = function () { return Math.random() < .5 ? -1 : 1; };
+    var steps = Math.round((DARK - TOUCH) / TICK), rad = Math.PI / 180;
+    var reach = function (p) { return (Math.abs(p.h * Math.cos(p.a * rad)) + Math.abs(p.w * Math.sin(p.a * rad))) / 2; };
+    // It ends up partly in the ground, among what it broke.
+    var deep = function (p) { return reach(p) * (p.how.thin ? .8 : .55); };
+    var body = function (p, up) {
+      p.up = up; p.keys = [[TOUCH, 0, 0, 0]]; p.a = 0; p.sunk = 0;
+      out.moves.push(p);
+      return p;
+    };
+    var key = function (p, t) { p.keys.push(p.up ? [t, p.X - p.x, 2 * TIP + crush(t) - p.Y - p.y, -p.a] : [t, p.X - p.x, p.Y - p.y, p.a]); };
+    // Let go of a piece: it hangs on by a corner first (hinge: which side, and where that corner is), or just falls.
+    var loose = function (p, t, how) {
+      p.X = p.x; p.Y = p.up ? 2 * TIP - p.y + crush(t) - p.sunk : p.y + p.sunk;
+      p.vx = how.vx || 0; p.vy = 0; p.spin = how.spin || 0; p.how = how; p.state = how.hinge ? 'hinge' : 'free';
+      if (how.hinge) { p.spin = how.hinge * 4; p.px = p.X + how.hinge * (how.thin ? 0 : p.w / 2); p.py = p.Y + p.h / 2; p.let = rand(50, 78); }
+      p.keys.push([t, 0, p.sunk, 0]);
+      free.push(p);
+    };
+    var land = function (p, t) {
+      p.Y = GROUND - deep(p); p.vy = 0; p.state = 'down'; key(p, t);
+      p.a += p.spin * .05; p.X += p.vx * .06; p.Y -= 5; key(p, t + .1);
+      p.a += p.spin * .03; p.X += p.vx * .04; p.Y += 7; key(p, t + .24);
+      p.rest = t + .24;
+      var big = Math.sqrt(p.w * p.h);
+      if (!p.how.thin) { out.puffs.push([t, p.X, GROUND - 24, big * 2.2]); out.heaps.push([t, p.X, clamp(big * 1.3, 60, 170)]); if (out.fires.length < 10 && Math.random() < .5) out.fires.push([t + rand(.2, .7), p.X + rand(-20, 20), rand(26, 48)]); }
+    };
+    var step = function (p, t) {
+      if (p.state === 'hinge') {
+        // Turning about the corner it still hangs by, faster and faster.
+        p.spin += PULL * 1.1 / p.h * Math.sin(Math.min(90, Math.abs(p.a) + 4) * rad) / rad * TICK * p.how.hinge;
+        p.a += p.spin * TICK;
+        var c = Math.cos(p.a * rad), s = Math.sin(p.a * rad), rx = p.how.thin ? 0 : -p.how.hinge * p.w / 2, ry = -p.h / 2;
+        p.X = p.px + rx * c - ry * s; p.Y = p.py + rx * s + ry * c;
+        if (p.how.stop && Math.abs(p.a) > p.how.stop) {
+          p.a = p.how.hinge * p.how.stop; key(p, t); p.a -= p.how.hinge * 5; key(p, t + .13); p.a += p.how.hinge * 6; key(p, t + .28);
+          p.state = 'down'; p.rest = t + .28;
+          out.puffs.push([t, p.px + p.how.hinge * p.h * .6, GROUND - 30, p.h * .9]);
+        } else if (!p.how.stop && Math.abs(p.a) > p.let) {
+          p.state = 'free'; p.vx = -p.spin * rad * (p.Y - p.py); p.vy = p.spin * rad * (p.X - p.px); p.spin *= .7;
+        }
+      } else if (p.state === 'free') {
+        p.vy += PULL * TICK; p.X += p.vx * TICK; p.Y += p.vy * TICK; p.a += p.spin * TICK;
+        var under = p.how.on, foot = p.Y + reach(p);
+        // Theirs comes down on ours: it glances off to one side, and ours gives.
+        if (under && !p.hit && foot > GROUND - under.tall + under.sunk) {
+          p.hit = true; p.vy *= .3;
+          var way = p.vx < 0 ? -1 : 1;
+          p.vx = way * rand(45, 105); p.spin = way * rand(25, 95);
+          out.sparks.push([t, p.X, foot, rand(90, 150)]);
+          under.strain += rand(8, 40);
+        }
+        if (p.how.line && !out.snap && p.Y > 424) { out.snap = t; out.sparks.push([t, p.X, 426, 150], [t + .18, p.X - 60, 420, 90], [t + .3, p.X + 70, 420, 100]); }
+        if (p.Y + deep(p) > GROUND) land(p, t);
+      }
+    };
+
+    var pairs = towers.map(function (two) {
+      return two.map(function (ps, i) {
+        ps.forEach(function (p) { body(p, !i); });
+        return { ps: ps, up: !i, tall: GROUND - (ps[ps.length - 1].y - ps[ps.length - 1].h / 2), sunk: 0, strain: 0, gives: rand(8, 34), share: 0, out: 0 };
+      });
+    });
+    pairs.forEach(function (two) { two[0].share = rand(.2, .8); two[1].share = 1 - two[0].share; two[0].late = rand(TOUCH + 1.6, 47.4); });
+    var breaks = function (s, t, other) {
+      var p = s.ps.pop(), way = side();
+      p.sunk = s.sunk;
+      s.tall = GROUND - p.foot; s.strain = 0; s.gives = rand(10, 60);
+      out.puffs.push([t, p.x, s.up ? 2 * TIP - p.foot + crush(t) - s.sunk : p.foot + s.sunk, p.w * 1.8]);
+      out.dark.push([p.el, t + rand(0, .15)]);
+      loose(p, t, s.up ? { vx: way * rand(4, 26), spin: way * rand(6, 40), on: other } : Math.random() < .7 ? { hinge: way } : { vx: way * rand(35, 80), spin: way * rand(20, 60) });
+    };
+
+    // The wind farms: some rotors come off, some towers go over, one only stops. Theirs has the rotor that cuts our line.
+    var spins = [];
+    [0, 1].forEach(function (w) {
+      var up = !w, set = mills.map(function (m) { return m[w]; }).sort(function () { return Math.random() - .5; });
+      set.forEach(function (m, i) {
+        var when = up ? [TOUCH + .5, rand(42, 43.2), rand(43.4, 44.8), rand(45, 46.4)][i] : [rand(42.9, 43.8), rand(44, 45), rand(45.4, 46.8), 0][i], first = !i;
+        body(first ? m.rotor : m.pole, up);
+        spins.push({ m: m, up: up, at: when, off: first });
+        if (when) m.go = { t: when, p: first ? m.rotor : m.pole, how: first ? { vx: side() * rand(8, 40), thin: 1, line: up } : up ? { vx: rand(-14, 14), spin: side() * rand(14, 40), thin: 1 } : { hinge: side(), thin: 1, stop: rand(84, 100) } };
+      });
+    });
+    // The pylons: ours go over, the way the wire still pulls them, theirs come down on us.
+    grids.forEach(function (g, w) { if (g) g.pylons.forEach(function (p, i) { body(p, !w); p.go = w ? { hinge: i ? 1 : -1, thin: 1, stop: i ? rand(76, 88) : rand(80, 90) } : { vx: rand(-10, 10), spin: side() * rand(18, 46), thin: 1 }; p.late = rand(.5, 2) + i * rand(.6, 1.8); }); });
+
+    for (var n = 0; n <= steps; n++) {
+      var t = TOUCH + n * TICK, gap = 2 * (GROUND - TIP) - crush(t);
+      pairs.forEach(function (two) {
+        var over = two[0].tall - two[0].sunk + two[1].tall - two[1].sunk - gap;
+        if (over > 0) {
+          if (!two.met) { two.met = true; out.sparks.push([t, two[0].ps[0].x + rand(-12, 12), GROUND - two[1].tall + two[1].sunk, rand(110, 170)]); }
+          two.forEach(function (s) { s.sunk += over * s.share; });
+          // Whoever has more to lose, or less luck, breaks first.
+          two[Math.random() < .64 ? 0 : 1].strain += over * 2;
+        }
+        if (t > two[0].late) { two[0].strain = 1e3; two[0].late = t + rand(1.2, 3); }
+        two.forEach(function (s, i) {
+          if (s.strain > s.gives && s.ps.length > 1) breaks(s, t, two[1 - i]);
+          s.ps.forEach(function (p) { if (p.sunk !== s.sunk && n % 2 === 0) { p.keys.push([t, 0, s.sunk, 0]); p.sunk = s.sunk; } });
+        });
+      });
+      spins.forEach(function (s) { var g = s.m.go; if (g && !g.done && t >= g.t) { g.done = true; g.at = t; loose(g.p, t, g.how); } });
+      grids.forEach(function (g, w) {
+        if (g) g.pylons.forEach(function (p) { var from = w ? out.snap : TOUCH + .7; if (from && !p.state && t > from + p.late) loose(p, t, p.go); });
+      });
+      free.forEach(function (p) {
+        if (p.state !== 'down') { step(p, t); if (p.state !== 'down' && n % 2 === 0) key(p, t); }
+        // Theirs lies on our ground now, and has to keep up with it.
+        else if (p.up && n % 10 === 0 && t > p.rest) key(p, t);
+      });
+    }
+    out.spins = spins;
+    // The lights: theirs fail block by block from the first touch, ours when the line is cut.
+    pairs.forEach(function (two) { two.forEach(function (s, i) { var when = i ? (out.snap || 42) + rand(.3, 4.2) : rand(TOUCH + .2, 44.8); s.ps.forEach(function (p) { out.dark.push([p.el, when]); }); }); });
+    return out;
   };
 
   /* ── Who says what ────────────────────────────────────────────────── */
@@ -141,23 +330,102 @@ var incursion = (function () {
     [4.6, 2.8, 'roo', 'Is this an incursion?'],
     [7.6, 2.8, 'train', 'Is this the end of the world?'],
     [10.6, 2.8, 'bus', 'I still need to work tomorrow, I guess?'],
-    [14.8, 2.3, 'magneto', 'Two Earths, four poles. I can hold this.'],
+    [14.9, 2.2, 'magneto', 'Two Earths, four poles. I can hold this.'],
     [17.2, 2.4, 'bus', { tpBus: 'Oi, mate! I\'m made of steel!', tj: 'Woi, bos! I\'m made of steel!', tram: 'Oi! My flat white is floating!' }],
-    [19.6, 2.2, 'shang', 'Ten rings, one job.'],
-    [22.3, 2, 'namor', 'Imperius Rex!'],
+    [20.5, 2, 'shang', 'Ten rings, one job.'],
+    [23.1, 1.6, 'namor', 'Imperius Rex!'],
     [24.8, 2.6, 'roo', 'It\'s working! Nobody sneeze.'],
     [28, 2.4, 'train', { tpTrain: 'Mate, why is it coming back?', cr: 'Aiya, why is it coming back?', n700: 'Ano... why is it coming back?' }],
     [30.4, 1.9, 'magneto', 'Wrong polarity!'],
     [33.2, 2.4, 'namor', 'Out of water. Typical Perth summer.'],
-    [35.9, 3, 'shang', 'Nine rings... eight... seven...'],
+    [35.9, 2.5, 'shang', 'Nine rings... eight... seven...'],
     [39, 2.4, 'roo', 'This was not in Adjie\'s base case.'],
     [41.6, 1.9, 'bus', 'So... no work tomorrow?'],
-    [43.4, 2, 'train', 'This service terminates here. So does everything.'],
+    [43.2, 1.8, 'train', 'This service terminates here. So does everything.'],
     [45.8, 2.4, 'roo', 'See you in the next universe, mate.']
   ];
   // Where a vehicle's nose is, and its eyes, on each one's own drawing.
   var NOSE = { tpBus: 0, tj: 0, tram: 0, tpTrain: 563, cr: 806, n700: 811 };
   var EYES = { tpBus: [11, 3], tj: [12, 3], tram: [14, 3], tpTrain: [549, 2], cr: [756, 2], n700: [764, 4] };
+
+  /* ── How they stand and move ──────────────────────────────────────── */
+  // The rigs are in art/heroes.svg. A pose says how far each joint is turned, in degrees; one it leaves out hangs straight. a, f, h: arm,
+  // forearm, hand; t, s, o: thigh, shin, foot; w: ankle wing. With ground the feet lie flat and the hips sink until they stand;
+  // with roof the one behind stands lower, on the slope of the BCA tower's crown.
+  var POSES = {
+    magneto: {
+      glide: { body: 62, head: -34, aL: 14, fL: 8, aR: -168, fR: 14, tL: 8, sL: 8, tR: 3, sR: 4, cape: 4 },
+      brake: { body: -14, chest: -4, head: 10, aL: 62, fL: 30, aR: -58, fR: -34, hL: 20, hR: -20, tL: 30, sL: -52, oL: -10, tR: -6, sR: 10, cape: 16 },
+      gather: { body: 4, chest: 3, head: 4, aL: 16, fL: -112, aR: -16, fR: 112, hL: -20, hR: 20, tL: 14, sL: -30, tR: -4, sR: 4, cape: -5 },
+      cast: { chest: -3, head: -4, aL: 142, fL: 22, hL: 18, aR: -112, fR: -22, hR: -18, tL: 22, sL: -40, tR: -8, sR: 6, cape: 6 },
+      hold: { chest: 2, head: 3, aL: 128, fL: 34, hL: 26, aR: -124, fR: -30, hR: -24, tL: 16, sL: -32, tR: -5, sR: 8, cape: -4 },
+      push: { chest: -5, head: -10, aL: 158, fL: 12, hL: 8, aR: -156, fR: -14, hR: -10, tL: 8, sL: -12, tR: -10, sR: 8, cape: 9 },
+      strain: { body: -8, chest: -8, head: 16, aL: 112, fL: 74, hL: 24, aR: -108, fR: -78, hR: -26, tL: 34, sL: -58, tR: -18, sR: 30, cape: -8 },
+      jolt: { body: 12, chest: 10, head: -26, aL: 84, fL: -46, hL: -30, aR: -88, fR: 50, hR: 30, tL: 36, sL: 26, tR: -40, sR: -20, cape: 22 },
+      puzzled: { chest: 2, head: 14, aL: 32, fL: 92, hL: 24, aR: -30, fR: -96, hR: -24, tL: 12, sL: -26, tR: -4, sR: 6, cape: 2 },
+      hauled: { body: -4, head: -6, aL: 134, fL: 118, hL: 10, aR: -134, fR: -118, hR: -10, tL: 24, sL: -34, tR: 8, sR: -20, cape: 6 },
+      kick: { body: 8, head: 8, aL: 142, fL: 108, hL: 10, aR: -128, fR: -122, hR: -10, tL: -10, sL: 26, tR: -28, sR: 40, cape: -10 }
+    },
+    shang: {
+      stand: { aN: 8, fN: -16, aF: -10, fF: -20 },
+      runA: { body: 10, chest: 8, head: -12, aN: 48, fN: -84, aF: -46, fF: -80, tN: -58, sN: 74, oN: 0, tF: 34, sF: 30, oF: 30 },
+      runB: { body: 10, chest: 8, head: -12, aN: -46, fN: -80, aF: 48, fF: -84, tN: 34, sN: 30, oN: 30, tF: -58, sF: 74, oF: 0 },
+      crouch: { body: 16, chest: 20, head: -26, aN: 52, fN: -20, aF: 40, fF: -20, tN: -92, sN: 112, tF: -66, sF: 116, ground: 1 },
+      launch: { body: 14, chest: 2, head: -14, aN: -140, fN: -12, aF: 46, fF: -50, tN: -78, sN: 92, oN: 20, tF: 32, sF: 6, oF: 42 },
+      sail: { body: 6, chest: 14, head: -18, aN: -96, fN: -8, aF: 104, fF: -10, tN: -84, sN: 26, oN: 6, tF: 62, sF: 38, oF: 40 },
+      reach: { body: -10, chest: 12, head: -2, aN: -70, fN: -20, aF: 88, fF: -30, tN: -56, sN: 22, oN: -8, tF: -22, sF: 30, oF: 4 },
+      land: { body: 20, chest: 26, head: -40, aN: -30, fN: -16, hN: 10, aF: 118, fF: -8, tN: -104, sN: 116, tF: -18, sF: 96, ground: 1 },
+      bow: { chest: -4, head: -4, aN: -84, fN: -10, hN: -70, aF: 52, fF: -92, tN: -64, sN: 85, tF: 21, sF: 13, ground: 1, roof: 1 },
+      gather: { chest: 4, head: 2, aN: -30, fN: -108, hN: -20, aF: -26, fF: -110, tN: -65, sN: 88, tF: 16, sF: 23, ground: 1, roof: 1 },
+      hoist: { chest: -8, head: -18, aN: -184, fN: 4, hN: 24, aF: -158, fF: -8, hF: -34, tN: -62, sN: 83, tF: 19, sF: 13, ground: 1, roof: 1 },
+      bear: { chest: -2, head: -10, aN: -146, fN: -36, hN: 24, aF: -132, fF: -44, hF: -30, tN: -71, sN: 93, tF: 14, sF: 35, ground: 1, roof: 1 },
+      buckle: { body: 2, chest: 8, head: 4, aN: -118, fN: -76, hN: 28, aF: -108, fF: -70, hF: -34, tN: -87, sN: 111, tF: 4, sF: 66, ground: 1, roof: 1 },
+      blown: { body: -30, chest: -18, head: 22, aN: -126, fN: -24, aF: -100, fF: -30, tN: -62, sN: 34, tF: -36, sF: 22 },
+      flailA: { body: 0, chest: 12, head: -16, aN: -238, fN: -30, aF: -104, fF: -44, tN: -48, sN: 80, tF: 40, sF: 40 },
+      flailB: { body: 0, chest: -10, head: 14, aN: -110, fN: -40, aF: -232, fF: -36, tN: 38, sN: 44, tF: -54, sF: 74 }
+    },
+    namor: {
+      dive: { aL: 174, fL: 6, aR: -176, fR: -6, spear: 180, tL: 2, tR: -2, head: 0 },
+      open: { chest: -6, head: -8, aL: 118, fL: 20, spear: -152, aR: -110, fR: -26, hR: -20, tL: 26, sL: -46, tR: -10, sR: 10 },
+      wind: { body: -6, chest: 8, head: 8, aL: 58, fL: 70, spear: -124, aR: -34, fR: -40, hR: -16, tL: 34, sL: -60, tR: -8, sR: 22 },
+      call: { chest: -4, head: -8, aL: 160, fL: 8, spear: -170, aR: -138, fR: -18, hR: -24, tL: 12, sL: -22, tR: -8, sR: 4 },
+      raise: { chest: 3, head: 3, aL: 148, fL: 24, spear: -176, aR: -122, fR: -40, hR: -34, tL: 18, sL: -34, tR: -4, sR: 10 },
+      strain: { body: 6, chest: 6, head: 12, aL: 126, fL: 60, spear: -188, aR: -116, fR: -72, hR: -30, tL: 32, sL: -62, tR: -20, sR: 34 },
+      shrug: { head: 12, chest: 2, aL: 36, fL: 60, spear: -100, aR: -34, fR: -98, hR: -28, tL: 10, sL: -16, tR: -6, sR: 6 },
+      sag: { body: 8, chest: 4, head: 20, aL: 78, fL: 30, spear: -120, aR: -86, fR: -30, hR: 10, tL: 26, sL: -20, tR: -30, sR: 20, wL: -50, wR: -34 },
+      flailA: { chest: 10, head: -14, aL: 150, fL: 40, spear: -210, aR: -70, fR: 40, tL: 44, sL: -30, tR: -10, sR: 50, wL: -58, wR: -50 },
+      flailB: { chest: -10, head: 14, aL: 84, fL: -30, spear: -80, aR: -152, fR: -40, tL: 8, sL: -50, tR: -44, sR: 26, wL: -44, wR: -62 }
+    }
+  };
+  // What hangs further out follows a little later, which is most of what makes it look alive.
+  var LAG = { fL: .05, fR: .05, fN: .05, fF: .05, hL: .1, hR: .1, hN: .1, hF: .1, sL: .04, sR: .04, oL: .07, oR: .07, head: .06, spear: .07, cape: .13, wL: .05, wR: .08 };
+  // Part of an SVG can't move without all of it being painted again. So a rig is taken apart into boxes in boxes: one for
+  // every joint, and for what flutters, each with the drawing that turns with it. The graphics chip moves those by itself.
+  var MOVES = '[data-j], .inc-cloth, .inc-tail, .inc-wing';
+  var unfold = function (g, into, joints) {
+    var flat = null;
+    list(g.children).forEach(function (c) {
+      if (!c.matches(MOVES) && !c.querySelector(MOVES)) { flat = flat || picture([0, 0, 1, 1], into); flat.appendChild(c); return; }
+      var d = div(c.getAttribute('class') || '', into), m = c.transform.baseVal.consolidate(), j = c.getAttribute('data-j');
+      d.style.cssText = c.getAttribute('style') || '';
+      if (m) { m = m.matrix; d.style.transform = 'matrix(' + [m.a, m.b, m.c, m.d, m.e, m.f] + ')'; }
+      if (j) joints[j] = d;
+      flat = null;
+      unfold(c, d, joints);
+    });
+  };
+  var turn = function (set, name, extra) {
+    var pose = set[name], v = {}, tilt = (pose.body || 0) + (extra || 0), down = 0, rad = Math.PI / 180;
+    for (var j in pose) v[j] = pose[j];
+    if (pose.ground) {
+      var leg = function (n) { return 2 + 34 * Math.cos((tilt + v['t' + n]) * rad) + Math.max(4.7, 29 * Math.cos((tilt + v['t' + n] + v['s' + n]) * rad) + 6); };
+      ['N', 'F'].forEach(function (n) { v['o' + n] = -(tilt + v['t' + n] + v['s' + n]); });
+      down = 71 - (pose.roof ? leg('N') : Math.max(leg('N'), leg('F')));
+      if (pose.roof) v.oF -= 22;
+    }
+    v.chestF = v.chest; v.body = tilt; v.down = down;
+    return v;
+  };
 
   return function (page) {
     var root = document.documentElement, wrap = page.wrap, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -182,23 +450,34 @@ var incursion = (function () {
     [veil, view].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); });
     var rift = div('inc-rift', behind);
 
-    /* Two worlds: the same parts twice, one hung upside down. The towers of a pair fall opposite ways, through each other. */
-    var high = div('inc-world inc-high', cam), low = div('inc-world inc-low', cam), flip = div('inc-flip', high), falls = [], dim = [];
+    /* Two worlds: the same parts twice, one hung upside down. What stands far off is behind both, then our towers, then theirs, which
+       come down on ours, then our streets, with everyone in them. */
+    var world = function (kind) { return div('inc-world inc-' + kind, cam); };
+    var highs = [], lows = [], up = function () { highs.push(world('high')); return div('inc-flip', highs[highs.length - 1]); };
+    var highBack = up(), lowBack = world('low'), highCity = up(), low = world('low');
+    lows.push(lowBack, low);
+    // The ground lies over what sinks into it, and under who stands on it.
+    var ground = function (w) { picture([0, 0, 1920, 360], div('inc-body', w), '<use href="#incEarth"/>'); };
+    ground(low);
+    var tops = div('inc-tops', low), rubble = div('inc-tops', low);
+    var towers = [], mills = [], grids = [], hazes = [], dim = [], still = [];
     city.forEach(function (part) {
-      var b = part.box, h = b[3] - b[1], rip = null, lean = Math.random() < .5 ? -1 : 1, turn = rand(26, 50), all = [];
-      if (part.kind === 'tower' && !calm) {
-        rip = [];
-        for (var i = 0, at = b[1] + h * rand(.4, .56), n = 6; i <= n; i++) rip.push(at + (i % 2 ? rand(3, 8) : rand(-8, -3)));
-      }
-      [flip, low].forEach(function (w) {
-        var under = cut(part, w, rip, false), upper = rip ? cut(part, w, rip, true) : null;
-        all.push(under);
-        if (upper) all.push(upper);
-        if (part.kind !== 'back' && part.kind !== 'front') falls.push({ top: b[1] + 2, mid: (b[0] + b[2]) / 2, under: under, upper: upper, turn: (w === low ? lean : -lean) * turn * rand(.6, 1.2), give: rand(.24, .42), late: rand(0, 1.1), low: w === low });
+      if (part.kind === 'grid') { still.push(part); return; }
+      var two = [highCity, part.kind === 'front' ? low : lowBack].map(function (w, i) {
+        if (part.kind === 'back' || part.kind.indexOf('far') === 0) w = i ? lowBack : highBack;
+        if (part.kind === 'mill') return turbine(part, w);
+        return part.kind === 'tower' && !calm ? pieces(part, w) : [cut(part, w)];
       });
-      dim.push({ kind: part.kind, top: b[1], all: all });
+      if (part.kind === 'mill') mills.push(two);
+      else if (part.kind === 'tower' && !calm) towers.push(two);
+      else {
+        if (part.kind.indexOf('far') === 0) hazes.push(two);
+        two.forEach(function (ps, i) { dim.push([ps[0].el, (part.kind === 'tower' ? 40.4 + Math.random() * 4 : part.kind === 'front' ? 43.6 : 44.6) + i * 2]); });
+      }
     });
-    [flip, low].forEach(function (w) { picture([0, 0, 1920, 360], div('inc-body', w), '<use href="#incEarth"/>'); });
+    still.forEach(function (part) { grids = [highCity, low].map(function (w) { return line(part, w); }); });
+    ground(highCity);
+    var fall = calm ? null : ruin(towers, mills, grids);
 
     /* The kangaroo, the bus and the train (whichever are on the page) stop where they can see it, and look up. */
     var cast = {};
@@ -226,23 +505,40 @@ var incursion = (function () {
     cast.roo.x = rooAt > seen[0] && rooAt < seen[1] ? rooAt : seen[0] - 40;
     cast.roo.face = [20, -46];
 
-    /* The three. Each hangs in a box of its own round the line where the worlds would meet. */
-    var hero = function (name, id) {
-      var h = div('inc-hero', mid), bob = div('inc-bob', h), s = picture([-65, -125, 130, 205], bob, '<use href="#' + id + '"/>');
-      s.style.cssText = full;
-      cast[name] = { el: h, hero: true };
-      return h;
+    /* The three. Magneto and Namor hang in the air round the line where the worlds would meet. Shang-Chi can't fly: he comes over the
+       rooftops of Jakarta and stands on the BCA tower, with the rings between his hands and the same roof in the other world. */
+    var hero = function (name, id, into) {
+      var x = div('inc-hero inc-off inc-' + name, into), y = div('inc-rise', x), joints = {};
+      var art = inc.querySelector('#' + id);
+      unfold(art, div('inc-rig', div('inc-bob', y)), joints);
+      art.remove();
+      cast[name] = { el: y, x: x, hero: true, joints: joints, set: POSES[name] };
+      return cast[name];
     };
     var field = div('inc-field', behind), sea = div('inc-sea', behind), rings = [];
     for (var i = 0; i < 4; i++) picture([-100, -100, 200, 200], field, '<use href="#incField" stroke-width="' + (3 - i * .5) + '"/>').setAttribute('preserveAspectRatio', 'none');
-    for (i = 0; i < 10; i++) { rings.push(picture([-104, -20, 208, 40], mid, '<use href="#incRing"' + (i % 2 ? '' : ' transform="scale(1 -1)"') + '/>')); rings[i].setAttribute('class', 'inc-ring'); }
-    var magneto = hero('magneto', 'incMagneto'), shang = hero('shang', 'incShang'), namor = hero('namor', 'incNamor');
+    for (i = 0; i < 10; i++) { var r = { el: div('inc-ring', tops) }; r.pop = div('inc-fill', r.el); picture([-104, -20, 208, 40], r.pop, '<use href="#incRing"/>'); rings.push(r); }
+    var magneto = hero('magneto', 'incMagneto', mid), shang = hero('shang', 'incShang', tops), namor = hero('namor', 'incNamor', mid);
+    shang.side = true;
+    // Scrap that Magneto's field has picked up, going round him.
+    var orbit = div('inc-orbit', magneto.el), scrap = picture([-80, -80, 160, 160], orbit, '<use href="#incScrap"/>');
     var flow = div('', div('inc-flow', sea)), foam = picture([-8, -12, 136, 46], sea, '<use href="#incFoam"/>');
+    var splashes = [21.7, 37].map(function () { return picture([-60, -90, 120, 100], low, '<use href="#incSplash"/>'); });
+    splashes.forEach(function (e) { e.setAttribute('class', 'inc-splash'); });
 
+    // What is only there for a moment is only laid out for that moment: comings and goings are gathered by the half second.
+    var turns = {}, during = function (el, a, b) {
+      el.classList.add('inc-off');
+      [Math.floor(a * 2) / 2, Math.ceil(b * 2) / 2].forEach(function (t, i) { (turns[t] = turns[t] || []).push([el, !!i]); });
+    };
     var chips = [];
     if (!calm) {
-      for (i = 0; i < 60; i++) chips.push(div('inc-chip', mid));
-      falls.forEach(function (f) { if (f.low && f.upper) { f.dust = div('inc-dust', low); f.spark = div('inc-spark', low); picture([-50, -50, 100, 100], f.spark, '<use href="#incSpark"/>'); } });
+      for (i = 0; i < 46; i++) { chips.push({ el: div('inc-chip', mid), at: i < 9 ? 28 + i * 1.25 : TOUCH + 8.8 * Math.pow(rand(0, 1), .8) }); during(chips[i].el, chips[i].at, chips[i].at + 2); }
+      // What the ruin leaves behind: [what, where, when it was made].
+      fall.heaps.forEach(function (h) { h.el = picture([-50, -30, 100, 34], rubble, '<use href="#incHeap"' + (Math.random() < .5 ? ' transform="scale(-1 1)"' : '') + '/>'); h.el.setAttribute('class', 'inc-heap'); during(h.el, h[0], END); });
+      fall.fires.forEach(function (f) { f.smoke = div('inc-smoke', rubble); f.el = div('inc-fire', rubble); picture([-30, -50, 60, 60], f.el, '<use href="#incFire"/>'); during(f.el, f[0], END); during(f.smoke, f[0], END); });
+      fall.puffs.forEach(function (f) { f.el = div('inc-dust', low); during(f.el, f[0], f[0] + 3.4); });
+      fall.sparks.forEach(function (f) { f.el = div('inc-spark', low); picture([-50, -50, 100, 100], f.el, '<use href="#incSpark"/>'); during(f.el, f[0], f[0] + .6); });
     }
 
     var stop = document.createElement('button');
@@ -267,55 +563,117 @@ var incursion = (function () {
       a.startTime = zero + t0 * 1000;
       anims.push(a);
     };
+    // What keeps moving by itself between two seconds of the song, to and fro, or with ease given over and over. Not in the style
+    // sheet, where it would belong: the page listens for animationiteration, so every turn of every loop there wakes it up.
+    var loop = function (el, a, b, secs, frames, shift, ease) {
+      var l = el.animate(frames.map(function (f) { f = f.big ? { transform: f } : f; f.easing = ease || 'ease-in-out'; return f; }), { duration: secs * 1000, iterations: (b - a) / secs, iterationStart: shift || 0, direction: ease ? 'normal' : 'alternate' });
+      l.startTime = zero + a * 1000;
+      anims.push(l);
+    };
+    // What only shows for a while is moved only from then on: an animation that starts on something hidden never gets to the graphics chip.
+    var when = function (el, go) { el.go = go; if (!el.classList.contains('inc-off')) go(); };
+    var show = function (el, on) { el.classList.toggle('inc-off', !on); if (on && el.go) el.go(); };
     var at = function (t, fn) { if (t <= from) { if (t > from - 2.5 || !fn.brief) fn(); } else timers.push(setTimeout(fn, (t - from) * 1000)); };
     var T = function (x, y, more) { return { transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' + (more || '') }; };
     var O = function (o) { return { opacity: o }; };
     var OUT = 'cubic-bezier(.2,.7,.3,1)', IN = 'cubic-bezier(.5,0,.9,.5)', BOTH = 'cubic-bezier(.45,0,.4,1)';
+    // Up to the top of a jump and down again: what a thrown thing does.
+    var RISE = 'cubic-bezier(.33,.67,.67,1)', DROP = 'cubic-bezier(.33,0,.67,.33)';
+    // A hero goes from pose to pose: [second, pose, easing, degrees the whole body is turned besides].
+    var act = function (h, keys) {
+      var poses = keys.map(function (k) { return turn(h.set, k[1], k[3]); });
+      for (var j in h.joints) {
+        var bends = j === 'body', frames = keys.map(function (k, i) {
+          var v = poses[i];
+          bends = bends || v[j];
+          return [k[0] + (LAG[j] || 0), { transform: (j === 'body' ? 'translate(0px,' + v.down.toFixed(1) + 'px) ' : '') + 'rotate(' + (v[j] || 0) + 'deg)' }, k[2] || BOTH];
+        });
+        // (An animation that changes nothing is one the main thread keeps.)
+        if (bends) track(h.joints[j], frames);
+      }
+    };
+    // And from place to place, sideways and up apart, so a jump is an arc.
+    var fly = function (h, xs, ys) {
+      track(h.x, xs.map(function (k) { return [k[0], T(k[1], 0), k[2]]; }));
+      track(h.el, ys.map(function (k) { return [k[0], T(0, k[1]), k[2]]; }));
+    };
 
     /* Where everything is at every second, for this window. Turning a phone runs it again and the clock carries on. */
+    var pans = false;
     var lay = function () {
       anims.forEach(function (a) { a.cancel(); }); anims = [];
       var W = innerWidth, H = innerHeight, u = Math.max(W / WIDE, .42 * H / 490), sees = W / u, tall = (FOOT - TIP) * u;
       inc.style.setProperty('--u', u);
       // A narrow window looks at the middle of Jakarta and the wind farm, then at Perth for the end.
       var camAt = function (c) { return -clamp(c - sees / 2, 0, WIDE - sees) * u; }, wide = sees > 1500, c1 = wide ? 960 : Math.max(613, sees / 2), x1 = camAt(c1), x2 = wide ? x1 : camAt(1440);
+      pans = !wide;
       track(cam, [[45.2, T(x1, 0), BOTH], [47.4, T(x2, 0)]]);
 
       /* The two worlds. close(t) is how far past touching they are, in pixels: under 0 there is still sky between them. */
-      var touch = H - 2 * tall, meet = H - tall, crush = 600 * u;
+      var touch = H - 2 * tall, meet = H - tall;
       var path = calm ? [[0, -.05 * H]] : [[0, -(tall + 20) - touch], [1, -(tall + 20) - touch, OUT], [13.3, -.27 * H, BOTH], [17.5, -.2 * H], [22.6, -.17 * H, BOTH], [27.4, -.29 * H, BOTH], [33.4, -.17 * H], [35.6, -.15 * H, IN], [TOUCH, 0]];
       var press = [];
-      for (var t = TOUCH + .5; !calm && t <= DARK; t += .5) press.push([t, crush * Math.pow((t - TOUCH) / (DARK - TOUCH), 1.3)]);
+      for (var t = TOUCH + .5; !calm && t <= DARK; t += .5) press.push([t, crush(t) * u]);
       var both = path.concat(press);
-      track(high, both.map(function (k) { return [k[0], T(0, touch + (k[1] > 0 ? .6 : 1) * k[1]), k[2]]; }));
+      highs.forEach(function (w) { track(w, both.map(function (k) { return [k[0], T(0, touch + (k[1] > 0 ? .6 : 1) * k[1]), k[2]]; })); });
       track(mid, both.map(function (k) { return [k[0], T(0, meet + (k[1] > 0 ? .1 : .5) * k[1]), k[2]]; }));
       track(behind, both.map(function (k) { return [k[0], T(0, meet + (k[1] > 0 ? .1 : .5) * k[1]), k[2]]; }));
       // Ours starts exactly where the page had it, comes to the foot of the window, and is pushed up at the end.
       var size = old.a / u, start = T(old.e - x1, old.f + FOOT * old.d - H, ' scale(' + size.toFixed(4) + ')');
-      track(low, (calm ? [[0, T(0, 0, ' scale(1)')]] : [[0, start, BOTH], [2.6, T(0, 0, ' scale(1)')], [TOUCH, T(0, 0, ' scale(1)')]]).concat(press.map(function (k) { return [k[0], T(0, -.4 * k[1], ' scale(1)')]; })));
-      if (calm) track(high, [[1.5, O(0)], [5, O(1)]]);
+      lows.forEach(function (w) { track(w, (calm ? [[0, T(0, 0, ' scale(1)')]] : [[0, start, BOTH], [2.6, T(0, 0, ' scale(1)')], [TOUCH, T(0, 0, ' scale(1)')]]).concat(press.map(function (k) { return [k[0], T(0, -.4 * k[1], ' scale(1)')]; }))); });
+      if (calm) highs.forEach(function (w) { track(w, [[1.5, O(0)], [5, O(1)]]); });
 
-      /* A tower gives way once its double leans on it: both are driven into the ground, but less than they are pushed, so they
-         go through each other, and then the top half topples. Where they hit there are sparks, and dust after. */
-      falls.forEach(function (f) {
-        var reach = 2 * (f.top - TIP) * u, down = [[TOUCH, T(0, 0)]], over = [[TOUCH, T(0, 0, ' rotate(0deg)')]], hit = 0;
-        press.forEach(function (k) {
-          var sink = Math.max(0, k[1] - reach) * f.give;
-          if (sink && !hit) hit = k[0] - .5;
-          var p = hit ? clamp((k[0] - hit - .5 - f.late) / 4.5, 0, 1) : 0;
-          down.push([k[0], T(0, sink * (f.upper ? .8 : 1))]);
-          over.push([k[0], T(f.turn * p * p * .5 * u, sink, ' rotate(' + (f.turn * p * p).toFixed(2) + 'deg)')]);
+      /* What was worked out in ruin, in this window's pixels. */
+      if (!calm) {
+        fall.moves.forEach(function (p) {
+          if (p.keys.length > 1) track(p.el, p.keys.map(function (k) { return [k[0], T(k[1] * u, k[2] * u, ' rotate(' + k[3].toFixed(2) + 'deg)')]; }));
         });
-        if (calm) return;
-        track(f.under, down);
-        if (f.low && f.upper && hit) {
-          var spot = 'left:calc(var(--u) * ' + f.mid + 'px);top:calc(var(--u) * ' + (f.top - TOP) + 'px)';
-          f.spark.style.cssText = f.dust.style.cssText = spot;
-          track(f.spark, [[hit, { opacity: 0, transform: 'scale(.2) rotate(0deg)' }], [hit + .12, { opacity: 1, transform: 'scale(1) rotate(12deg)' }, 'ease-out'], [hit + .8, { opacity: 0, transform: 'scale(1.5) rotate(30deg)' }]]);
-          track(f.dust, [[hit + .1, { opacity: 0, transform: 'scale(.25)' }, 'ease-out'], [hit + .9, { opacity: .9, transform: 'scale(.9)' }, 'ease-out'], [hit + 4.2, { opacity: 0, transform: 'scale(1.9)' }]]);
-        }
-        if (f.upper) { f.upper.style.transformOrigin = '50% 100%'; track(f.upper, over); }
-      });
+        // The haze only sinks, more on one side than on the other.
+        hazes.forEach(function (two, i) { two.forEach(function (ps, j) { track(ps[0].el, [[TOUCH, T(0, 0)]].concat(press.map(function (k) { return [k[0], T(0, Math.max(0, k[1] - 96 * u) * ((i + j) % 2 ? .34 : .62))]; }))); }); });
+        var spot = function (f) { f.el.style.cssText = 'left:' + f[1] * u + 'px;top:' + (f[2] - TOP) * u + 'px;width:' + f[3] * u + 'px;height:' + f[3] * u + 'px;margin:' + -f[3] * u / 2 + 'px'; };
+        fall.sparks.forEach(function (f) { spot(f); when(f.el, function () { track(f.el, [[f[0], { opacity: 0, transform: 'scale(.2) rotate(0deg)' }], [f[0] + .08, { opacity: 1, transform: 'scale(1) rotate(12deg)' }, 'ease-out'], [f[0] + .6, { opacity: 0, transform: 'scale(1.4) rotate(30deg)' }]]); }); });
+        fall.puffs.forEach(function (f, i) { spot(f); when(f.el, function () { track(f.el, [[f[0], { opacity: 0, transform: 'scale(.25,.2)' }, 'ease-out'], [f[0] + .5, { opacity: .9, transform: 'scale(.95,.7)' }, 'ease-out'], [f[0] + 2.5 + i % 4 * .3, { opacity: 0, transform: 'translate(' + (i % 2 ? 14 : -14) * u + 'px,' + -26 * u + 'px) scale(1.9,1.3)' }]]); }); });
+        fall.heaps.forEach(function (f, i) {
+          f.el.style.cssText = 'left:' + (f[1] - f[2] / 2) * u + 'px;top:' + (484 + i % 3 * 3 - f[2] * .3 - TOP) * u + 'px;width:' + f[2] * u + 'px;height:' + f[2] * .34 * u + 'px';
+          when(f.el, function () { track(f.el, [[f[0] - .02, { opacity: 0, transform: 'scale(.6,.1)' }, OUT], [f[0] + .3, { opacity: 1, transform: 'scale(1,1)' }]]); });
+        });
+        fall.fires.forEach(function (f, i) {
+          var box = 'left:' + (f[1] - f[2] / 2) * u + 'px;width:' + f[2] * u + 'px;';
+          f.el.style.cssText = box + 'top:' + (476 - f[2] - TOP) * u + 'px;height:' + f[2] * u + 'px';
+          f.smoke.style.cssText = box + 'top:' + (470 - f[2] * 3 - TOP) * u + 'px;height:' + f[2] * 3 * u + 'px';
+          when(f.el, function () {
+            track(f.el, [[f[0], { opacity: .002, transform: 'scale(.2)' }, OUT], [f[0] + .9, { opacity: 1, transform: 'scale(1)' }]]);
+            loop(f.el.firstChild, f[0], END, .8, ['scale(1,.92)', 'scale(.93,1.1) skewX(3deg)', 'scale(1.05,.96)', 'scale(.96,1.14) skewX(-3deg)'], i * .37);
+          });
+          when(f.smoke, function () { track(f.smoke, [[f[0] + .3, { opacity: 0, transform: 'scale(.5,.2)' }, 'ease-out'], [f[0] + 2.4, { opacity: .8, transform: 'scale(1.1,1)' }, 'linear'], [f[0] + 5, { opacity: .5, transform: 'scale(1.7,1.25)' }]]); });
+        });
+
+        /* The wind farms: faster and faster as the sky comes down. When the line goes ours brake and stop; the ones that fall stop when they land. */
+        fall.spins.forEach(function (s) {
+          var v = 360 / s.m.spd, a = s.m.turned, keys = [[0, a], [27, a += 27 * v], [33, a += 6 * 1.7 * v], [39.5, a += 6.5 * 2.6 * v]], v2 = 3 * v;
+          var end = s.off ? s.m.go.p.rest : s.m.go ? s.m.go.at + .4 : 0, brake = s.up ? end || DARK : Math.min(end || 99, (fall.snap || 42) + s.m.spd % 1);
+          keys.push([brake, a += (brake - 39.5) * v2]);
+          if (!s.off) keys.push([brake + 2.4, a += 1.2 * v2]);
+          track(s.m.blades, keys.map(function (k, i) { return [k[0], { transform: 'rotate(' + k[1].toFixed(1) + 'deg)' }, i === 4 ? RISE : 'linear']; }));
+        });
+        /* The wires: cut, each half swings down on its own pylon. Over there down is our way, so theirs hang into the gap. */
+        grids.forEach(function (g, w) {
+          var cutAt = w ? fall.snap || 42 : TOUCH + .7;
+          track(g.whole, [[cutAt - .01, O(1)], [cutAt, O(0)]]);
+          g.pylons.forEach(function (p, i) {
+            // Swinging out, and always down: as the pylon goes over, its wire ends up along the ground.
+            var to = (w ? 21 : -82) * (i ? -1 : 1), k = p.keys, j = 0, keys = [], till = Math.max(cutAt + 2, p.rest || DARK);
+            for (var t = cutAt; t < till + .1; t += .1) {
+              while (k[j + 1] && k[j + 1][0] < t) j++;
+              var a = k[j][3], n = k[j + 1], gone = t - cutAt;
+              if (n && t > k[j][0]) a += (n[3] - a) * (t - k[j][0]) / (n[0] - k[j][0]);
+              keys.push([t, { transform: 'rotate(' + (to * (1 - Math.exp(-2 * gone) * Math.cos(6 * gone)) * (1 - 1.4 * Math.min(90, Math.abs(a)) / 90) - a).toFixed(1) + 'deg)' }]);
+            }
+            track(p.half, [[cutAt - .01, O(0)], [cutAt, O(1)]]);
+            track(p.half, keys);
+          });
+        });
+      }
 
       /* The ground shakes when the heroes let go, and all through the crash. */
       if (!calm) {
@@ -331,47 +689,105 @@ var incursion = (function () {
       track(rift, [[36, O(0)], [TOUCH + .4, O(1)], [47, O(.75)]]);
       track(black, [[49, O(0), 'ease-in'], [DARK, O(1)]]);
 
-      /* The heroes: tall is one of them, standing. */
-      var tallH = clamp(H * .2, 118, 190), wideH = tallH * 130 / 205, step = wide ? W * .16 : W * .3, X = { magneto: W / 2 - step, shang: W / 2, namor: W / 2 + step };
+      /* The heroes: a little larger than life next to the towers, or nobody would see them. fig is one of them, standing. */
+      var fig = clamp(H * .077, 54, 76), k1 = fig / 150, seen = function (x) { return x * u + x1; };
+      var X = wide ? { magneto: seen(800), namor: seen(1194) } : { magneto: W * .53, namor: W * .82 }, Y = { magneto: -H * .02, namor: H * .02 };
       var put = function (el, x, y, w, h) { el.style.cssText += ';left:' + (x - w / 2) + 'px;top:' + (y - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px'; };
-      put(magneto, X.magneto, -tallH * .06, wideH, tallH); put(shang, X.shang, -tallH * .08, wideH, tallH); put(namor, X.namor, -tallH * .1, wideH, tallH);
-      var go = function (el, inn, off, a, b, c, d) {
-        if (calm) return track(el, [[a, O(0)], [b, O(1)], [c, O(1)], [d, O(0)]]);
-        track(el, [[a, T(inn[0], inn[1], ' rotate(' + inn[2] + 'deg)'), OUT], [b, T(0, 0, ' rotate(0deg)')], [c, T(0, 0, ' rotate(0deg)'), IN], [d, T(off[0], off[1], ' rotate(' + off[2] + 'deg)')]]);
-      };
-      go(magneto, [-W * .5, -H * .5, -30], [-W * .7, -H * .35, -520], 13.3, 15, 32.2, 33.6);
-      go(shang, [W * .8, H * .1, 24], [W * .3, H, 400], 17.8, 19.4, 39.3, 40.6);
-      go(namor, [W * .1, H, 0], [W * .08, H, 160], 20.8, 22.3, 35.5, 36.8);
+      [magneto, namor].forEach(function (h, i) { put(h.x, X[i ? 'namor' : 'magneto'], Y[i ? 'namor' : 'magneto'], 100 * k1, 152 * k1); });
+      // The roofs he crosses, in the drawings' units: the crown of Wisma 46, UOB Plaza, the BCA tower. His box stands on the last one, which is flat from 460 to 482.
+      var ROOFS = [[238, 140], [320, 228], [463, 170]], roof = function (i, dx) { return (ROOFS[i][0] + (dx || 0) - ROOFS[2][0]) * u; }, height = function (i) { return (ROOFS[i][1] - ROOFS[2][1]) * u; };
+      shang.x.style.cssText += ';left:' + (ROOFS[2][0] * u - 50 * k1) + 'px;top:' + ((ROOFS[2][1] - TOP) * u - 151 * k1) + 'px;width:' + 100 * k1 + 'px;height:' + 152 * k1 + 'px';
+      inc.style.setProperty('--k', k1);
+
+      if (calm) {
+        act(magneto, [[0, 'hold']]); act(shang, [[0, 'hoist']]); act(namor, [[0, 'raise']]);
+        [[magneto, 13.3, 32.2], [shang, 17.8, 39.3], [namor, 20.8, 35.5]].forEach(function (h) { track(h[0].x, [[h[1], O(0)], [h[1] + 1.6, O(1)], [h[2], O(1)], [h[2] + 1.3, O(0)]]); });
+      } else {
+        /* What each does from the moment he shows, and the small things that never stop: the cape, strip by strip, the tails of the
+           jacket, the wings on the ankles, and all three trembling under what they hold up. */
+        var sway = function (h, sel, a, b, secs, lo, hi) {
+          list(h.x.querySelectorAll(sel)).forEach(function (e) {
+            var r = parseFloat(e.style.getPropertyValue('--r')), R = function (v) { return 'rotate(' + (r + v[0]) + 'deg) scaleX(' + v[1] + ') skewX(' + v[2] + 'deg)'; };
+            loop(e, a, b, secs, [R(lo), R(hi)], -parseFloat(e.style.animationDelay || 0) / secs);
+          });
+        };
+        var bob = function (h, a, b, secs) { loop(h.el.firstChild, a, b, secs, ['translateY(-3px) rotate(-1deg)', 'translateY(3px) rotate(1deg)']); };
+        var shake = function (h, a, b) { loop(h.el, a, b, .6, ['0 0', '1px -1px', '-1.2px .4px', '.8px 1px', '-.6px -1.1px', '1.2px .3px', '-1px .8px', '0 0'].map(function (v) { return { translate: v }; }), 0, 'linear'); };
+
+        /* Magneto sweeps in, brakes, gathers it up and throws his arms wide. When the poles flip, his own helmet drags him off. */
+        when(magneto.x, function () {
+          fly(magneto, [[13.1, -W * .5 - fig, OUT], [15, 0], [30.4, 0, OUT], [30.7, fig * .5, BOTH], [31.6, 0], [32.3, 0, IN], [33.8, -fig]],
+            [[13.1, -H * .2, BOTH], [14.5, fig * .3, BOTH], [15.3, 0], [22.7, 0, BOTH], [27.3, -fig * .25, BOTH], [30.3, fig * .2, OUT], [30.7, -fig * .1, BOTH], [31.4, 0], [32.2, 0, IN], [33.8, -H * .8]]);
+          act(magneto, [[13.1, 'glide'], [14.2, 'glide'], [14.9, 'brake', OUT], [15.6, 'gather'], [16, 'gather'], [16.5, 'cast', OUT], [17.5, 'hold'], [19.6, 'cast'], [21.4, 'hold'], [22.8, 'hold'], [23.5, 'push', OUT], [25.2, 'cast'], [27.1, 'push'],
+            [27.9, 'strain'], [28.8, 'hold'], [29.6, 'strain'], [30.3, 'strain', OUT], [30.5, 'jolt'], [30.9, 'jolt'], [31.5, 'puzzled'], [32.1, 'puzzled', IN], [32.3, 'hauled'], [32.6, 'kick'], [32.9, 'hauled'], [33.2, 'kick'], [33.5, 'hauled'], [33.8, 'kick']]);
+          track(orbit, [[16.3, { opacity: .002, transform: 'scale(2.6)' }, OUT], [17.6, { opacity: 1, transform: 'scale(1)' }], [30.3, { opacity: 1, transform: 'scale(1)' }, OUT], [31.2, { opacity: .002, transform: 'scale(4)' }]]);
+          loop(scrap, 16.3, 31.2, 5, ['rotate(0deg)', 'rotate(360deg)'], 0, 'linear');
+          sway(magneto, '.inc-cloth', 13, 33.9, 1.1, [-4.5, .94, 0], [4.5, 1.06, 0]); bob(magneto, 13, 33.9, 1.7); shake(magneto, 27.6, 30.4);
+        });
+
+        /* Shang-Chi: three roofs, two jumps between them and one in, a landing on every one, then the rings. Each ring that bursts knocks him
+           further down, and the last one throws him off the tower, over the back of Hotel Indonesia. */
+        when(shang.x, function () {
+          fly(shang, [[17.3, roof(0, -190)], [18, roof(0)], [18.45, roof(0, 4)], [19.05, roof(1, -14)], [19.2, roof(1, -10)], [19.5, roof(1, 14)], [20.15, roof(2)], [39.1, 0], [41, 128 * u]],
+            [[17.3, height(0) - 10 * u, RISE], [17.5, height(0) - 22 * u, DROP], [18, height(0)], [18.45, height(0), RISE], [18.6, height(0) - 14 * u, DROP], [19.05, height(1)], [19.5, height(1), RISE], [19.92, height(2) - 20 * u, DROP], [20.15, 0], [39.1, 0, RISE], [39.6, -fig * .7, DROP], [41, 350 * u]]);
+          act(shang, [[17.3, 'sail'], [17.75, 'reach'], [18.02, 'land', OUT], [18.25, 'crouch'], [18.45, 'launch', OUT], [18.7, 'sail'], [18.95, 'reach'], [19.07, 'crouch'], [19.2, 'runA'], [19.35, 'runB'], [19.5, 'launch', OUT], [19.8, 'sail'], [20.05, 'reach'], [20.18, 'land', OUT],
+            [20.5, 'land'], [20.95, 'bow', OUT], [21.2, 'bow'], [21.5, 'gather'], [21.9, 'hoist', OUT], [24, 'bear'], [25.6, 'hoist'], [27.2, 'hoist'], [28.6, 'bear'], [30.8, 'hoist'], [32.4, 'bear'], [33.6, 'buckle'], [34.6, 'bear'], [35.7, 'bear', OUT],
+            [35.95, 'buckle'], [36.5, 'bear', OUT], [36.7, 'buckle'], [37.3, 'bear', OUT], [37.5, 'buckle'], [38.1, 'bear', OUT], [38.35, 'buckle'], [39.05, 'buckle', OUT],
+            [39.2, 'blown', 'linear'], [39.5, 'flailA', 'linear', -50], [39.8, 'flailB', 'linear', -115], [40.1, 'flailA', 'linear', -180], [40.4, 'flailB', 'linear', -245], [40.7, 'flailA', 'linear', -310], [41, 'flailB', 'linear', -370]]);
+          sway(shang, '.inc-tail', 17.2, 41.1, .7, [-5, 1, 0], [9, 1, -5]); shake(shang, 31, 39.1);
+        });
+
+        /* Namor comes up out of the river, finds his feet in the air, and calls the river after him. It goes back without him; the
+           wings on his ankles do what they can. */
+        var river = H - (FOOT - 488) * u - meet - Y.namor;
+        // The wings beat faster when the sea lets him down, then not at all. (One animation: two on one thing would leave the graphics chip.)
+        var beats = [], beat = 0;
+        for (t = 21.6; t < 35.4; t += t < 33.4 ? .175 : .1) beats.push([t, { transform: ++beat % 2 ? 'rotate(24deg) scaleY(.9)' : 'rotate(-30deg) scaleY(1.1)' }, 'ease-in-out']);
+        beats.push([35.8, { transform: 'rotate(-20deg) scaleY(1)' }]);
+        when(namor.x, function () {
+          fly(namor, [[21.7, fig * .5, 'linear'], [22.7, 0], [35.6, 0, IN], [37, fig * .7]], [[21.7, river + .09 * H, RISE], [22.5, -fig * .7, BOTH], [23.1, 0], [33.4, 0, BOTH], [34, fig * .12, BOTH], [34.6, -fig * .06, BOTH], [35.2, fig * .2, BOTH], [35.6, fig * .1, DROP], [37, river + .06 * H]]);
+          act(namor, [[21.7, 'dive', null, -8], [22.15, 'dive', null, -5], [22.55, 'open', OUT], [23, 'wind'], [23.3, 'wind'], [23.6, 'call', OUT], [24.7, 'raise'], [26, 'call'], [27.3, 'raise'], [28.2, 'strain'], [29.5, 'raise'], [31, 'strain'], [32.7, 'strain'], [33.2, 'raise'], [33.8, 'shrug'], [34.9, 'shrug'], [35.3, 'sag'], [35.6, 'sag'],
+            [35.8, 'flailA', null, 10], [36.05, 'flailB', null, 40], [36.3, 'flailA', null, 75], [36.55, 'flailB', null, 105], [36.8, 'flailA', null, 135], [37.05, 'flailB', null, 160]]);
+          list(namor.x.querySelectorAll('.inc-wing')).forEach(function (e) { track(e, beats); });
+          bob(namor, 21.6, 37.1, 1.2); shake(namor, 28, 32.8);
+        });
+        splashes.forEach(function (e, i) {
+          var t = i ? 36.95 : 21.65, w = fig * 1.7, x = X.namor - x1 + fig * (i ? .7 : .5);
+          e.style.cssText = 'left:' + (x - w / 2) + 'px;top:' + ((490 - TOP) * u - w * .75) + 'px;width:' + w + 'px;height:' + w * .83 + 'px';
+          track(e, [[t, { opacity: 0, transform: 'scale(.4,.1)' }, OUT], [t + .1, { opacity: 1, transform: 'scale(.7,.6)' }, OUT], [t + .4, { opacity: 1, transform: 'scale(1,1.1)' }, DROP], [t + .95, { opacity: 0, transform: 'scale(1.25,.1)' }]]);
+        });
+      }
 
       // Magneto's: lines from pole to pole, until they snap. They reach behind both skylines.
-      put(field, X.magneto, 0, tallH * 3, H * 1.1);
-      list(field.children).forEach(function (s, i) { var w = 30 + i * 23; s.style.cssText = 'top:0;height:100%;left:' + (50 - w / 2) + '%;width:' + w + '%'; });
+      put(field, X.magneto, 0, Math.min(W * .95, fig * 5.4), H * 1.1);
+      list(field.children).forEach(function (s, i) { var w = 30 + i * 23; s.style.cssText = 'top:0;height:100%;left:' + (50 - w / 2) + '%;width:' + w + '%'; if (!calm) loop(s, 16.4, 31.5, 1.8, [{ opacity: .16, transform: 'scaleX(.94)' }, { opacity: .95, transform: 'scaleX(1.05)' }], i / 3); });
       // (Never quite 0: a loop inside something at opacity 0 falls back to the main thread.)
-      track(field, calm ? [[15, O(0)], [16.6, O(.9)], [30.3, O(.9)], [31.5, O(0)]] : [[15, { opacity: .002, transform: 'scaleX(.1)' }, OUT], [16.6, { opacity: .9, transform: 'scaleX(1)' }], [30.3, { opacity: 1, transform: 'scaleX(1)' }], [30.5, { opacity: .4, transform: 'scaleX(1.1)' }], [30.8, { opacity: .9, transform: 'scaleX(.8)' }, 'ease-out'], [31.5, { opacity: .002, transform: 'scaleX(2.2)' }]]);
+      track(field, calm ? [[15, O(0)], [16.6, O(.9)], [30.3, O(.9)], [31.5, O(0)]] : [[16.4, { opacity: .002, transform: 'scaleX(.1)' }, OUT], [17.6, { opacity: .9, transform: 'scaleX(1)' }], [30.3, { opacity: 1, transform: 'scaleX(1)' }], [30.5, { opacity: .4, transform: 'scaleX(1.1)' }], [30.8, { opacity: .9, transform: 'scaleX(.8)' }, 'ease-out'], [31.5, { opacity: .002, transform: 'scaleX(2.2)' }]]);
 
-      // Namor's: the sea, up out of the ground behind the city and into the other one.
-      var seaW = tallH * 1.05, tile = Math.round(seaW * 200 / 120);
+      // Namor's: the sea, up out of the river behind the city and into the other one.
+      var seaW = clamp(fig * 2.3, 120, 170), tile = Math.round(seaW * 200 / 120);
       put(sea, X.namor, 0, seaW, H * 1.3);
-      sea.style.setProperty('--tile', -tile + 'px');
+      if (!calm) loop(flow, 23.4, 35.2, 1.5, ['translateY(0px)', 'translateY(' + -tile + 'px)'], 0, 'linear');
       foam.style.cssText = 'left:-6%;top:' + -seaW * .22 + 'px;width:112%;height:' + seaW * .38 + 'px';
       flow.style.height = H * 1.3 + 2 * tile + 'px';
       flow.innerHTML = '';
       for (var y = 0; y < H * 1.3 + tile; y += tile) {
         var wave = picture([0, 0, 120, 200], flow, '<use href="#incSea"/>');
         wave.setAttribute('preserveAspectRatio', 'none');
-        wave.style.cssText = 'left:0;width:100%;top:' + y + 'px;height:' + tile + 'px';
+        wave.style.cssText = 'left:0;width:100%;top:' + y + 'px;height:' + (tile + 1) + 'px';
       }
-      track(sea, calm ? [[22.3, O(0)], [23.5, O(1)], [33.4, O(1)], [35, O(0)]] : [[22.2, T(0, H * 1.3), OUT], [24.4, T(0, 0)], [33.2, T(0, 0), IN], [35.2, T(0, H * 1.4)]]);
+      track(sea, calm ? [[22.3, O(0)], [23.5, O(.9)], [33.4, O(.9)], [35, O(0)]] : [[23.4, T(0, H * 1.3, ' scaleX(.7)'), OUT], [25, T(0, 0, ' scaleX(1)')], [32.6, T(0, 0, ' scaleX(1)'), BOTH], [33.3, T(0, H * .03, ' scaleX(1.12)'), IN], [35.2, T(0, H * 1.4, ' scaleX(.6)')]]);
 
-      // Shang-Chi's: ten rings, off his arms and out into two walls, then gone one at a time.
+      /* Shang-Chi's: ten rings, off his arms and up into a spring between his hands and the roof that hangs over him. It is pressed
+         together as the worlds close, and gives a ring at a time, from the top. */
+      var hands = (ROOFS[2][1] - TOP) * u - fig * 1.12, room = 2 * (ROOFS[2][1] - TIP) * u - fig * 1.12 - 10;
       rings.forEach(function (r, i) {
-        var k = i >> 1, side = i % 2 ? 1 : -1, w = tallH * (1.25 + .36 * k), a = 19.4 + i * .13, gone = 35.7 + (9 - i) * .37, off = side * tallH * (.5 + .16 * k) * (calm ? .7 : 1);
-        put(r, X.shang, 0, w, w * 40 / 208);
-        var big = T(0, off, ' scale(1)');
-        track(r, calm ? [[a, { opacity: 0, transform: big.transform }], [a + 1, { opacity: 1, transform: big.transform }], [gone, { opacity: 1, transform: big.transform }], [gone + .3, { opacity: 0, transform: big.transform }]] : [
-          [a, { opacity: 0, transform: 'translate(0px,' + (-tallH * .2) + 'px) scale(.12)' }, OUT], [a + .15, { opacity: 1, transform: 'translate(0px,' + (-tallH * .2) + 'px) scale(.12)' }, OUT],
-          [a + 1.5, { opacity: 1, transform: big.transform }, BOTH], [27.4, { opacity: 1, transform: T(0, off * 1.22, ' scale(1.12)').transform }, BOTH], [34, { opacity: 1, transform: T(0, off * .92, ' scale(1)').transform }],
-          [gone, { opacity: 1, transform: T(0, off * .86, ' scale(1)').transform }, 'ease-out'], [gone + .3, { opacity: 0, transform: T(0, off * .86, ' scale(1.35)').transform }]]);
+        var f = (i + .5) / 10, w = fig * (1.15 + .1 * i), a = 21.55 + i * .08, gone = 35.7 + (9 - i) * .36;
+        r.el.style.cssText = 'left:' + (ROOFS[2][0] * u + 3 * k1 - w / 2) + 'px;top:' + (hands - w * 20 / 208) + 'px;width:' + w + 'px;height:' + w * 40 / 208 + 'px';
+        track(r.el, path.map(function (k) { return [k[0], T(0, f * (k[1] - room)), k[2]]; }));
+        if (!calm) loop(r.pop.firstChild, a, gone + .3, 1.3, ['rotate(-2.5deg)', 'rotate(2.5deg)'], i * .28);
+        track(r.pop, calm ? [[19.4, O(0)], [20.4, O(1)], [gone, O(1)], [gone + .3, O(0)]] : [[a, { opacity: 0, transform: 'translate(0px,' + f * (.172 * H + room) + 'px) scale(.2)' }, OUT], [a + .1, { opacity: 1, transform: 'translate(0px,' + f * (.172 * H + room) + 'px) scale(.3)' }, OUT],
+          [a + .9, { opacity: 1, transform: 'translate(0px,0px) scale(1)' }], [gone, { opacity: 1, transform: 'translate(0px,0px) scale(1)' }, 'ease-out'], [gone + .28, { opacity: 0, transform: 'translate(0px,0px) scale(1.7)' }]]);
       });
 
       /* The audience. They pull up at a mark where the window can see them; one that is off the picture drives in. */
@@ -386,7 +802,7 @@ var incursion = (function () {
       };
       var b = park(cast.bus, -1, c1 - 180 * near), tr = park(cast.train, 1, c1 + 190 * near);
       // The bus is steel: while Magneto pulls, it hangs in the air.
-      track(cast.bus.el, calm ? [[0, T(b[1], 0)]] : [[0, T(b[0], 0, ' rotate(0deg)'), OUT], [b[2], T(b[1], 0, ' rotate(0deg)')], [15.8, T(b[1], 0, ' rotate(0deg)'), BOTH], [17.2, T(b[1], -30 * u, ' rotate(5deg)'), BOTH],
+      track(cast.bus.el, calm ? [[0, T(b[1], 0)]] : [[0, T(b[0], 0, ' rotate(0deg)'), OUT], [b[2], T(b[1], 0, ' rotate(0deg)')], [16.2, T(b[1], 0, ' rotate(0deg)'), BOTH], [17.5, T(b[1], -30 * u, ' rotate(5deg)'), BOTH],
         [20, T(b[1], -24 * u, ' rotate(-4deg)'), BOTH], [23.5, T(b[1], -32 * u, ' rotate(4deg)'), BOTH], [27, T(b[1], -25 * u, ' rotate(-3deg)'), BOTH], [30.4, T(b[1], -30 * u, ' rotate(3deg)'), IN], [30.9, T(b[1], 0, ' rotate(0deg)'), 'ease-out'], [31.1, T(b[1], -5 * u, ' rotate(0deg)'), 'ease-in'], [31.3, T(b[1], 0, ' rotate(0deg)')]]);
       track(cast.train.el, calm ? [[0, T(tr[1], 0)]] : [[0, T(tr[0], 0), OUT], [tr[2], T(tr[1], 0)]]);
       ['bus', 'train'].forEach(function (n) {
@@ -401,26 +817,26 @@ var incursion = (function () {
       track(hops, [[land - .01, O(calm ? 0 : 1)], [land, O(0)]]);
       track(sits, [[land - .01, O(calm ? 1 : 0)], [land, O(1)]]);
 
-      /* What comes off. Bits fall from the other world as soon as it is close, and from both once they touch. */
-      chips.forEach(function (c, i) {
-        var early = i < 9, s = early ? 28 + i * 1.25 : rand(TOUCH, 48.5), size = rand(4, early ? 9 : 17), x = rand(0, W), y = early ? -H * .22 : rand(-40, 40), way = !early && i % 3 === 0 ? -1 : 1;
-        c.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + size + 'px;height:' + size * rand(.5, 1.6) + 'px;background:' + ['#3A3358', '#2C4E8E', '#FFD28C', '#5B6A86', '#8A5233'][i % 5];
-        track(c, [[s, { opacity: 0, transform: 'translate(0px,0px) rotate(0deg)' }], [s + .1, { opacity: 1, transform: 'translate(0px,' + 6 * way + 'px) rotate(20deg)' }, IN], [s + 1.7, { opacity: 1, transform: 'translate(' + rand(-90, 90) + 'px,' + way * H * .5 + 'px) rotate(' + rand(200, 700) + 'deg)' }], [s + 1.75, { opacity: 0, transform: 'translate(0px,' + way * H * .5 + 'px)' }]]);
+      /* Bits of the other world, all the way down onto ours: a few as soon as it is close, then more and more. */
+      chips.forEach(function (chip, i) {
+        var c = chip.el, s = chip.at, size = rand(3, i < 9 ? 7 : 13), x = rand(0, W), y = -H * rand(.12, .34), way = rand(-70, 70);
+        c.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + size + 'px;height:' + size * rand(.5, 1.6) + 'px;background:' + ['#3A3358', '#2C4E8E', '#4A4470', '#5B6A86', '#8A5233'][i % 5];
+        when(c, function () { track(c, [[s, { opacity: 0, transform: 'translate(0px,0px) rotate(0deg)' }], [s + .1, { opacity: 1, transform: 'translate(0px,4px) rotate(20deg)' }, DROP], [s + rand(1.1, 1.7), { opacity: 1, transform: 'translate(' + way + 'px,' + H * rand(.5, .72) + 'px) rotate(' + rand(-600, 600) + 'deg)' }, 'ease-out'], [s + 1.95, { opacity: 0, transform: 'translate(' + way * 1.1 + 'px,' + H * .72 + 'px) rotate(0deg)' }]]); });
       });
     };
 
     /* Speech: one bubble a speaker, measured when it opens. Whoever talks is standing (or floating) still. */
-    var turn = 0;
+    var order = 0;
     var say = function (who, line, secs) {
       var a = cast[who], c = a.say || (a.say = div('callout', a.el)), p = c.firstChild || c.appendChild(document.createElement('p'));
       p.textContent = typeof line === 'string' ? line : line[a.kind];
       c.classList.remove('on');
       // Whoever speaks last stands in front.
-      a.el.style.zIndex = ++turn;
+      a.el.style.zIndex = ++order;
       var r = a.el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
-      var x = a.hero ? r.width / 2 : (a.face[0] - a.box[0]) / a.box[2] * a.el.offsetWidth, y = a.hero ? r.height * .1 : (a.face[1] - a.box[1]) / a.box[3] * a.el.offsetHeight - 8;
+      var x = a.hero ? r.width / 2 : (a.face[0] - a.box[0]) / a.box[2] * a.el.offsetWidth, y = a.hero ? (a.side ? r.height * .3 : -4) : (a.face[1] - a.box[1]) / a.box[3] * a.el.offsetHeight - 8;
       if (r.left + x < 0 || r.left + x > innerWidth) return;
-      var left = clamp(r.left + x - w / 2, 8, innerWidth - w - 8) - r.left;
+      var left = clamp(r.left + (a.side ? r.width * 1.1 : x - w / 2), 8, innerWidth - w - 8) - r.left;
       p.style.setProperty('--tail', clamp(x - left, 14, w - 14) + 'px');
       c.style.transform = 'translate(' + left + 'px,' + (y - h - 8) + 'px)';
       p.getBoundingClientRect();
@@ -462,19 +878,33 @@ var incursion = (function () {
     lay();
 
     at(.8, function () { root.classList.add('inc-gone'); });
+    // The heroes are only there while they are on. Their power shows in their hands, and what they can't hold in their arms.
+    var on = function (el, cls, from, to) { at(from, function () { el.classList.add(cls); }); at(to, function () { el.classList.remove(cls); }); };
+    [[magneto, 13, 33.9], [shang, 17.2, 41.1], [namor, 21.65, 37.1]].forEach(function (h) {
+      at(calm ? h[1] - 1 : h[1], function () { show(h[0].x, true); });
+      at(h[2] + (calm ? 1 : 0), function () { show(h[0].x, false); });
+    });
+    on(magneto.x, 'inc-power', 16.4, 30.4); on(shang.x, 'inc-spent', 21.5, 60);
     // They look up once they have stopped, and at each other when it starts to go wrong. The hop is over by then.
     at(4, function () { hops.remove(); inc.classList.add('inc-up'); });
     at(30.4, function () { inc.classList.add('inc-aside'); });
     at(36, function () { inc.classList.remove('inc-aside'); });
-    LINES.forEach(function (l) { var f = function () { say(l[2], l[3], l[1]); }; f.brief = true; at(l[0], f); });
-    /* The lights: tower by tower from the tallest, a flicker and out, both worlds at once; then the streets, then the haze. */
-    var out = function (p, t) {
-      var set = function (on) { return function () { p.all.forEach(function (e) { e.classList.toggle('inc-out', on); }); }; };
-      at(t, set(true)); at(t + .16, set(false)); at(t + .5, set(true));
+    Object.keys(turns).forEach(function (t) { at(+t, function () { turns[t].forEach(function (e) { show(e[0], !e[1]); }); }); });
+    // (On a phone the view has moved on to Perth by the last line.)
+    LINES.forEach(function (l) { var f = function () { if (!pans || l[0] < 45) say(l[2], l[3], l[1]); }; f.brief = true; at(l[0], f); });
+    /* The lights: a flicker and out, never two alike. Theirs from the first touch, ours when the line is cut; then the streets, then the haze. */
+    var out = function (el, t) {
+      // On a beat of an eighth of a second, so that what goes at about the same time is one change to the page.
+      var set = function (off) { return function () { el.classList.toggle('inc-out', off); }; }, n = Math.round(t * 8);
+      at(n / 8, set(true)); at((n + 1) / 8, set(false)); at((n + 2 + Math.floor(rand(0, 4))) / 8, set(true));
     };
-    dim.filter(function (p) { return p.kind === 'tower'; }).sort(function (a, b) { return a.top - b.top; }).forEach(function (p, i) { out(p, TOUCH + .3 + i * .48); });
-    dim.forEach(function (p) { if (p.kind !== 'tower') out(p, p.kind === 'front' ? 45.4 : 46.4); });
-    out({ all: [cast.bus.lamp, cast.train.lamp] }, 47.2);
+    if (fall) {
+      var first = [];
+      fall.dark.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (d) { if (first.indexOf(d[0]) < 0) { first.push(d[0]); out(d[0], d[1]); } });
+      if (grids[1]) on(grids[1].whole, 'inc-zap', (fall.snap || 42) - .5, 60);
+    }
+    dim.forEach(function (d) { out(d[0], d[1]); });
+    out(cast.bus.lamp, 47); out(cast.train.lamp, 47.5);
     // Pitch black. Everything goes but the one way back.
     at(DARK + .1, function () { view.remove(); veil.remove(); stop.remove(); });
     at(BACK, function () {

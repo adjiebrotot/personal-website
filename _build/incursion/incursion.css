@@ -20,12 +20,20 @@
 .inc-world { left: 0; width: calc(var(--u) * 1920px); height: calc(var(--u) * 490px); will-change: transform; transform-origin: 0 100%; }
 .inc-low { bottom: 0; }
 .inc-high { top: 0; }
+.inc-tops { inset: 0; }
 /* The other universe is ours upside down, a little off in its colours. */
 .inc-flip { inset: 0; transform: scaleY(-1); --g-dark: #2A1C4A; --g-blue: #3A2468; --g-bca: #38285E; --g-bca-2: #2C1E4C; --bhp: #35204F; --bhp-2: #2B1A42; --far: #221A3A; --far-2: #2A2045; --peak: #221C40; --peak-2: #1C1635; --hill: #33243C; --hill-2: #2B1E34; --grass: #2C2036; --grass-2: #241A2E; --road: #241E33; --water: #3A2360; --water-hi: #5E3B91; --plaza: #302640; }
 .inc-body { left: 0; right: 0; top: calc(100% - 1px); height: 110vh; background: var(--grass-2) linear-gradient(transparent calc(var(--u) * 120px), #000 calc(var(--u) * 360px)); }
 .inc-body svg { width: 100%; height: calc(var(--u) * 360px); }
 .inc-part { will-change: transform; }
-.inc-out .lit, .inc-out .glow { opacity: 0; transition: none; }
+.inc .inc-fill { inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* A wire that has come off swings from its own pylon: where that holds it is a part of the pylon's 60 by 116. */
+.inc-half { opacity: 0; transform-origin: 50% 28%; }
+.inc-rotor { will-change: transform; }
+/* The line arcs before it goes. */
+.inc-zap .s-wire { stroke: #FFE14D; stroke-width: 2; opacity: 1; }
+.inc .lit, .inc .glow { transition: none; }
+.inc-out .lit, .inc-out .glow { opacity: 0; }
 
 .inc-look { transition: transform .4s cubic-bezier(.45, 0, .4, 1); }
 .inc-up .inc-look { transform: translate(0, -2.2px); }
@@ -35,22 +43,41 @@
 .inc-veil { inset: 0; background: radial-gradient(ellipse 95% 52% at 50% 56%, rgba(255, 84, 40, .62), rgba(150, 20, 44, .42) 48%, rgba(40, 4, 30, .25) 100%); opacity: 0; }
 .inc-rift { left: -10%; right: -10%; top: -17vh; height: 34vh; background: radial-gradient(ellipse 50% 50%, #FFF6DE, rgba(255, 190, 110, .85) 22%, rgba(255, 96, 40, .4) 52%, rgba(255, 60, 30, 0)); opacity: 0; }
 .inc-field { opacity: .002; }
-.inc-field svg { animation: inc-pulse 1.8s ease-in-out infinite alternate; }
-.inc-field svg:nth-child(2) { animation-delay: -.6s; } .inc-field svg:nth-child(3) { animation-delay: -1.2s; } .inc-field svg:nth-child(4) { animation-delay: -1.8s; }
-@keyframes inc-pulse { from { opacity: .16; transform: scaleX(.94); } to { opacity: .95; transform: scaleX(1.05); } }
-.inc-sea { will-change: transform; }
+.inc-sea { will-change: transform; opacity: .9; }
 .inc-flow { inset: 0; overflow: hidden; }
-.inc-flow div { left: 0; width: 100%; animation: inc-flow 1.5s linear infinite; }
-@keyframes inc-flow { to { transform: translateY(var(--tile)); } }
+.inc-flow div { left: 0; width: 100%; }
 
-/* In front: the heroes, their rings, what falls */
-.inc-hero, .inc-ring { will-change: transform; }
-.inc-bob { inset: 0; animation: inc-bob 1.7s ease-in-out infinite alternate; }
-@keyframes inc-bob { from { transform: translateY(-5px) rotate(-1.2deg); } to { transform: translateY(6px) rotate(1.2deg); } }
+/* The heroes. The script turns their joints (art/heroes.svg); and what never stops moving on its own. */
+.inc-hero, .inc-rise { will-change: transform; }
+.inc-rise { inset: 0; }
+.inc-off { display: none; }
+/* A rig hangs from its hips: boxes of no size, one inside the other, each turning about its own corner, in the drawing's units. */
+.inc-bob { left: 50%; top: 51.300%; }
+.inc-rig { transform: scale(var(--k)); }
+.inc-rig svg { width: 1px; height: 1px; overflow: visible; }
+/* Magneto: the cape's strips and the light in his hands */
+.inc-cloth { transform: rotate(var(--r)); }
+.inc-palm { opacity: 0; transition: opacity .5s; }
+.inc-power .inc-palm { opacity: 1; }
+.inc-orbit { inset: -6% -40% 26%; }
+.inc-orbit svg { width: 100%; height: 100%; }
+/* Shang-Chi: the tails of his jacket; the rings on his arms, until he sends them up */
+.inc-tail { transform: rotate(var(--r)); }
+.inc-bands { transition: opacity .3s; }
+.inc-spent .inc-bands { opacity: 0; }
+.inc-ring, .inc-ring div { will-change: transform; }
+.inc-ring svg { width: 100%; height: 100%; }
+.inc-splash { opacity: 0; transform-origin: 50% 98%; will-change: transform; }
+
+/* What falls, and what it leaves */
 .inc-chip { opacity: 0; will-change: transform; border-radius: 1px; }
-.inc-dust { width: calc(var(--u) * 240px); height: calc(var(--u) * 170px); margin: calc(var(--u) * -85px) 0 0 calc(var(--u) * -120px); border-radius: 50%; background: radial-gradient(closest-side, rgba(98, 82, 104, .95), rgba(74, 60, 84, .6) 50%, rgba(60, 48, 70, 0)); opacity: 0; will-change: transform; }
-.inc-spark { width: calc(var(--u) * 130px); height: calc(var(--u) * 130px); margin: calc(var(--u) * -65px) 0 0 calc(var(--u) * -65px); opacity: 0; will-change: transform; }
-.inc-spark svg { width: 100%; height: 100%; }
+.inc-dust { border-radius: 50%; background: radial-gradient(closest-side, rgba(98, 82, 104, .95), rgba(74, 60, 84, .6) 50%, rgba(60, 48, 70, 0)); opacity: 0; will-change: transform; }
+.inc-spark { opacity: 0; will-change: transform; }
+.inc-spark svg, .inc-fire svg { width: 100%; height: 100%; overflow: visible; }
+.inc-heap { opacity: 0; transform-origin: 50% 90%; }
+.inc-fire { opacity: .002; transform-origin: 50% 95%; will-change: transform; }
+.inc-fire svg { transform-origin: 50% 95%; }
+.inc-smoke { opacity: 0; transform-origin: 50% 100%; will-change: transform; background: radial-gradient(50% 50% at 50% 50%, rgba(26, 20, 32, .85), rgba(34, 26, 40, .5) 55%, rgba(34, 26, 40, 0)); }
 
 /* Speech, in the page's own bubble (.callout), a size up: here it is the show. */
 .inc .callout { left: 0; top: 0; transition: none; z-index: 3; }
