@@ -140,6 +140,8 @@ lights go out, and all that is left is "Rebuild the world".
 - **Handwriting** (`.hand`): short, lower case, tilted a few degrees, gold for kickers and
   accent for place names. Never for facts a reader needs.
 - **Marker highlight**: a `linear-gradient` band of `--hl` under a few words of a heading.
+- **Callout** (`.callout` on the homepage, the incursion's too): the words are solid, the box under them (an `<i>`) is see-through, so
+  it hides little of a small screen. `fit()` fills it and makes it as narrow as its words; never set its text any other way.
 - **Tape, polaroids, the boarding pass**: props. They keep their own soft shadows and paper
   colours, because they are objects on the page, not stickers.
 

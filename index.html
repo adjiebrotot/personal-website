@@ -292,21 +292,25 @@
     .desk.on { opacity: 1; }
     .callout { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; transition: transform .16s linear; }
     .callout p {
-      position: relative; margin: 0; width: max-content; max-width: min(200px, calc(100vw - 48px));
-      padding: .2rem .5rem .24rem; background: var(--card); color: var(--ink);
-      border: 2px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--pop-1);
+      position: relative; margin: 0; width: max-content; min-width: min-content; max-width: min(200px, calc(100vw - 48px));
+      padding: .22rem .5rem .28rem; color: var(--ink);
       font-family: 'Caveat', cursive; font-weight: 600; font-size: 1rem; line-height: 1.05; text-align: center;
       opacity: 0; transform: translateY(6px) scale(.85) rotate(-2deg); transform-origin: var(--tail, 50%) 100%;
       transition: opacity .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1);
     }
-    .callout p::after {
+    /* The box is a thing of its own under the words: the scene shows through it, the words stay solid. */
+    .callout i {
+      position: absolute; inset: 0; z-index: -1; opacity: .66;
+      background: var(--card); border: 2px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--pop-1);
+    }
+    .callout i::after {
       content: ''; position: absolute; left: var(--tail, 50%); bottom: -6px; width: 9px; height: 9px; margin-left: -5px;
       background: var(--card); border: solid var(--line); border-width: 0 2px 2px 0; transform: rotate(45deg);
     }
     /* Under its speaker, for the plane up at the top of the sky. */
     .callout.below p { transform-origin: var(--tail, 50%) 0; transform: translateY(-6px) scale(.85) rotate(2deg); }
-    .callout.below p::after { bottom: auto; top: -6px; border-width: 2px 0 0 2px; }
-    .callout.on p { opacity: .86; transform: rotate(-2deg); }
+    .callout.below i::after { bottom: auto; top: -6px; border-width: 2px 0 0 2px; }
+    .callout.on p { opacity: 1; transform: rotate(-2deg); }
     .callout.below.on p { transform: rotate(2deg); }
 
     /* Come too close and they react: the bus, the train and the roo stop, the plane pulls up. */
@@ -1225,6 +1229,19 @@ return deal;
         var t = root.getAttribute('data-theme');
         return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       };
+      // Words into a bubble, as narrow as it gets without another line: text that wraps would keep the box at its
+      // full width, with air on both sides.
+      var fit = function (p, text) {
+        p.textContent = text;
+        p.appendChild(document.createElement('i'));
+        p.style.width = '';
+        for (var tall = p.offsetHeight, lo = 0, hi = p.offsetWidth + 1; hi - lo > 1;) {
+          var mid = (lo + hi) >> 1;
+          p.style.width = mid + 'px';
+          if (p.offsetHeight > tall) lo = mid; else hi = mid;
+        }
+        p.style.width = hi + 'px';
+      };
       // A bubble follows a point in the scene (which pans on narrow screens) and stays inside the frame,
       // over its speaker or, for one up at the top of the sky, under it.
       // Measured only a few times a second, with a CSS glide in between: measuring on every frame would take
@@ -1233,7 +1250,7 @@ return deal;
         var p = el.firstChild, timer = 0, at, text, below = false, bw = 0, bh = 0;
         var place = function () {
           var w = wrap.getBoundingClientRect(), pt = at(), x = pt.x - w.left, y = pt.y - w.top, t = text();
-          if (p.textContent !== t) { p.textContent = t; bw = 0; }
+          if (p.textContent !== t) { fit(p, t); bw = 0; }
           if (!bw) { bw = p.offsetWidth; bh = p.offsetHeight; }
           el.style.transition = timer ? '' : 'none';
           if (x < 28 || x > w.width - 28) el.classList.remove('on');
@@ -1497,7 +1514,7 @@ return deal;
         var go = function () {
           incBtn.removeAttribute('aria-busy');
           incursion({
-            wrap: wrap, button: incBtn, sound: sound,
+            wrap: wrap, button: incBtn, sound: sound, fit: fit,
             night: function () { root.setAttribute('data-theme', 'dark'); label(); },
             hold: function (on) { held = on; if (on) { stop(); hitSay.hide(); deskSay.hide(); } }
           });

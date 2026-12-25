@@ -11,8 +11,8 @@
    of the song), so the crash costs a phone no more than a scroll. Nothing measures or paints per frame.
 
    incursion(page): page.wrap is the scene, page.button the one that was pressed, page.sound an AudioContext or null,
-   page.night() turns the lights on, page.hold(on) hushes the page's own callouts. page.from starts it that many seconds
-   in (for looking at one moment while working on it). */
+   page.night() turns the lights on, page.hold(on) hushes the page's own callouts, page.fit(p, text) fills a
+   callout. page.from starts it that many seconds in (for looking at one moment while working on it). */
 var incursion = (function () {
   var CSS = '@css', ART = '@art', SONG = '@song';
   var NS = 'http://www.w3.org/2000/svg';
@@ -829,7 +829,7 @@ var incursion = (function () {
     var order = 0;
     var say = function (who, line, secs) {
       var a = cast[who], c = a.say || (a.say = div('callout', a.el)), p = c.firstChild || c.appendChild(document.createElement('p'));
-      p.textContent = typeof line === 'string' ? line : line[a.kind];
+      page.fit(p, typeof line === 'string' ? line : line[a.kind]);
       c.classList.remove('on');
       // Whoever speaks last stands in front.
       a.el.style.zIndex = ++order;

@@ -81,8 +81,8 @@
 
 /* Speech, in the page's own bubble (.callout), a size up: here it is the show. */
 .inc .callout { left: 0; top: 0; transition: none; z-index: 3; }
-.inc .callout p { font-size: 1.25rem; padding: .3rem .7rem .36rem; max-width: min(250px, calc(100vw - 32px)); text-wrap: balance; }
-.inc .callout.on p { opacity: 1; }
+.inc .callout p { max-width: min(250px, calc(100vw - 32px)); font-size: 1.25rem; }
+@media (max-width: 600px) { .inc .callout p { max-width: 200px; font-size: 1.1rem; } }
 
 .inc-stop { position: absolute; z-index: 4; top: 18px; right: max(16px, calc(50% - 590px)); }
 .inc-black { inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; }
