@@ -33,6 +33,25 @@ var incursion = (function () {
     return s;
   };
 
+  /* ── The ad ───────────────────────────────────────────────────────── */
+  // The about pages' unit (Display 5). Google's script comes only now, with the end screen: never with the homepage itself.
+  var advert = function (into) {
+    var ins = document.createElement('ins'), src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8730116101825381';
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', 'ca-pub-8730116101825381');
+    ins.setAttribute('data-ad-slot', '1821351030');
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', 'false');
+    div('inc-ad', into).appendChild(ins);
+    if (!document.querySelector('script[src="' + src + '"]')) {
+      var s = document.createElement('script');
+      s.async = true; s.crossOrigin = 'anonymous'; s.src = src;
+      document.head.appendChild(s);
+    }
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  };
+
   /* ── The song ─────────────────────────────────────────────────────── */
   // The notes of a MIDI file: [start, length, pitch, loudness, channel], in seconds. One tempo, which is all this song has.
   var notes = function (file) {
@@ -905,14 +924,19 @@ var incursion = (function () {
     }
     dim.forEach(function (d) { out(d[0], d[1]); });
     out(cast.bus.lamp, 47); out(cast.train.lamp, 47.5);
-    // Pitch black. Everything goes but the one way back.
+    // Pitch black. Everything goes but the way back, whose work this borrows from, and one ad well below the button.
     at(DARK + .1, function () { view.remove(); veil.remove(); stop.remove(); });
     at(BACK, function () {
       var again = document.createElement('button');
       again.type = 'button'; again.className = 'inc-again'; again.textContent = 'Rebuild the world';
       again.addEventListener('click', leave);
-      inc.appendChild(again);
+      var end = div('inc-end', inc), print = document.createElement('p');
+      end.appendChild(again);
+      print.className = 'inc-print';
+      print.innerHTML = 'Inspired by <i>Avengers: Doomsday</i> by Marvel Studios.<br>"The End of the World" melody is copyright of Music Sales Corporation, written by Arthur Kent and Sylvia Dee.';
+      end.appendChild(print);
       again.focus({ preventScroll: true });
+      advert(end);
     });
   };
 })();

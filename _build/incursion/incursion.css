@@ -86,12 +86,20 @@
 
 .inc-stop { position: absolute; z-index: 4; top: 18px; right: max(16px, calc(50% - 590px)); }
 .inc-black { inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; }
+/* The end screen: the way back, the small print, and an ad far enough below the button that nobody hits it by mistake.
+   It hangs from the top, so nothing moves when the ad arrives, and scrolls where the window is too low for all of it. */
+.inc .inc-end { inset: 0; z-index: 6; overflow-y: auto; box-sizing: border-box; padding: 28vh 20px 24px; text-align: center; animation: inc-dawn 1.2s both; }
+.inc .inc-end div { position: static; }
+.inc-print { max-width: 54ch; margin: 28px auto 0; font-size: .8125rem; line-height: 1.5; color: var(--muted); text-wrap: balance; }
+.inc-ad { max-width: 680px; margin: 96px auto 0; }
+.inc-ad:has(ins[data-ad-status="filled"])::before { content: "Advertisement"; display: block; margin-bottom: 6px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.inc-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 .inc-again {
-  position: absolute; z-index: 6; left: 50%; top: 50%; width: max-content; padding: .85rem 1.5rem;
+  width: max-content; padding: .85rem 1.5rem;
   font: 800 1.15rem/1.2 'DM Sans', system-ui, sans-serif; color: var(--ink); cursor: pointer;
   background: var(--card); border: 2px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--pop-3);
-  transform: translate(-50%, -50%) rotate(-2deg); transition: transform .18s var(--ease-pop), box-shadow .18s; animation: inc-dawn 1.2s both;
+  transform: rotate(-2deg); transition: transform .18s var(--ease-pop), box-shadow .18s;
 }
 @keyframes inc-dawn { from { opacity: 0; } }
-.inc-again:hover, .inc-again:focus-visible { transform: translate(-50%, -50%) translate(-2px, -2px); box-shadow: var(--pop-4); }
-.inc-again:active { transform: translate(-50%, -50%) translate(2px, 2px); box-shadow: var(--pop-0); }
+.inc-again:hover, .inc-again:focus-visible { transform: translate(-2px, -2px); box-shadow: var(--pop-4); }
+.inc-again:active { transform: translate(2px, 2px); box-shadow: var(--pop-0); }
