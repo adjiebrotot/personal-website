@@ -82,7 +82,7 @@ def check_page(f):
             if i != PERSON:
                 bad(f, 'person @id %s is not %s' % (i, PERSON))
     # AdSense: never on a screen without content of its own (the homepage is a signpost to
-    # about, blog and tools; 404 is an error page), and a page that loads it links to the
+    # about, blog and tools; 404 is an error page; the incursion's end screen fetches its own, on request), and a page that loads it links to the
     # privacy policy that says so.
     ads = ADSENSE in s
     if ads and f in ('index.html', '404.html'):

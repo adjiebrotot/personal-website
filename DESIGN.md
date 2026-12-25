@@ -101,7 +101,8 @@ off the line.
 A second button in the homepage's header (two Earths colliding) brings another universe down on the skyline: the same
 city, upside down and tinted purple. The roo, the bus and the train stop, look up and comment; Magneto, Shang-Chi and
 Namor hold it off for a while and fail; the other city comes down in pieces on ours, the line is cut, the wind farm stops, the
-lights go out, and all that is left is "Rebuild the world".
+lights go out, and all that is left is "Rebuild the world", with the small print (Marvel Studios, the song's publisher) and, well below
+the button, one ad. Google's script is fetched for that screen only; `advert()` in the script places it.
 
 - **Files**: `_build/incursion/` (`incursion.js`, `incursion.css`, the song as MIDI) and `_build/art/heroes.svg`. `core.py` packs
   them into `assets/incursion.js`, which `index.html` fetches on the first press. Only the button and its few lines are on the page.

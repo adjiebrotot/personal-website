@@ -23,8 +23,8 @@ about page's text), or not at all.
 ## Keep it fast
 
 - Each page inlines its own CSS, SVG and JS. No frameworks, no external scripts or fonts. The
-  one exception is the async AdSense loader in the about pages' `<head>`, the same tag the tool
-  site and the blog use.
+  one exception is the async AdSense loader: in the about pages' `<head>`, the same tag the tool
+  site and the blog use, and fetched by the incursion's end screen.
 - The homepage's incursion (the two-Earths button) is a second file, `assets/incursion.js`, on purpose: fetched on the
   first press, never before, so no visit pays for it. Never load or preload it from a page. It is generated: edit
   `_build/incursion/` and `_build/art/heroes.svg`, then run `core.py`. Its rules are under "The incursion" in `DESIGN.md`.
@@ -53,8 +53,9 @@ about page's text), or not at all.
 
 ## Ads
 
-- AdSense runs on the about pages only: one hand-placed unit each (Display 5, `1821351030`),
-  after the story and before the badges, labelled by CSS. Never on the homepage (a signpost
+- AdSense runs on the about pages: one hand-placed unit each (Display 5, `1821351030`),
+  after the story and before the badges, labelled by CSS. The owner also asked for the same unit on the incursion's
+  end screen ("Rebuild the world"), below the small print; its script loads only then. Never on the homepage itself (a signpost
   to about, blog and tools, which AdSense counts as a screen without content of its own) or
   the 404 (an error page); `_build/check.py` fails if either loads AdSense.
 - A page with ads links to the privacy policy (`tool.adjiebrotots.com/privacy/`, which covers
