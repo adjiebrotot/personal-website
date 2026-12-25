@@ -100,7 +100,8 @@ off the line.
 
 A second button in the homepage's header (two Earths colliding) brings another universe down on the skyline: the same
 city, upside down and tinted purple. The roo, the bus and the train stop, look up and comment; Magneto, Shang-Chi and
-Namor hold it off for a while and fail; the towers crash, the lights go out, and all that is left is "Rebuild the world".
+Namor hold it off for a while and fail; the other city comes down in pieces on ours, the line is cut, the wind farm stops, the
+lights go out, and all that is left is "Rebuild the world".
 
 - **Files**: `_build/incursion/` (`incursion.js`, `incursion.css`, the song as MIDI) and `_build/art/heroes.svg`. `core.py` packs
   them into `assets/incursion.js`, which `index.html` fetches on the first press. Only the button and its few lines are on the page.
@@ -108,9 +109,20 @@ Namor hold it off for a while and fail; the towers crash, the lights go out, and
   itself, and the vehicles are whichever real ones are on the page. Nothing of the skyline is drawn twice.
 - **The clock** is the song: every time in the script is a second of it. `LINES` holds who says what and when, `TOUCH`, `DARK` and
   `BACK` the turning points. `track()` takes `[second, frame, easing]`. To look at one moment, call it with `from: 30`.
+- **The heroes** are rigs in `heroes.svg`: every `<g data-j="...">` is a joint that turns about its own 0 0, and `POSES` says how far, in
+  degrees. `act()` takes a hero from pose to pose, `fly()` from place to place, `LAG` lets hands, head and cape follow a little
+  late. They stay small, about a fifth of a tall tower. Magneto and Namor hang in the air; Shang-Chi can't fly, so he crosses the
+  roofs in `ROOFS` and stands on the BCA tower (move a tower there and its roof moves in `ROOFS` too).
+- **The ruin is different every time.** `ruin()` works it out once, before the show, in the drawings' units: where each tower breaks
+  in each world, who gives first, and how it falls. Everything falls towards our ground, theirs onto ours. A rotor from their
+  wind farm cuts our line, and only then do our lights fail and our turbines stop. Chance goes in there, not in the timeline.
 - **Motion**: each part is a picture painted once, and only `transform` and `opacity` change, never per frame from script. Nothing
   inside a drawing loops there (`--play: paused`), or the whole city would repaint. With reduced motion nothing moves: the
   other city, the heroes and the dark come and go as fades.
+- **Keep it on the graphics chip.** `unfold()` turns a rig into nested boxes, because a part of an SVG can't move without a repaint.
+  Loops go through `loop()`, not CSS: the page listens for `animationiteration`, and each turn of a CSS loop would wake it. What
+  only shows for a while is `inc-off` until then and gets its animation in `when()`: one started on a hidden element stays on the
+  main thread. One animation per property on an element, and none that changes nothing.
 - **A new vehicle** on the homepage needs a line in `NOSE` and `EYES` (its front and where its eyes sit) and in the lines that
   differ by vehicle.
 - **It leaves nothing behind.** The night it turns on is not saved as the reader's pick. The round button and Escape stop it at
@@ -128,6 +140,8 @@ Namor hold it off for a while and fail; the towers crash, the lights go out, and
 - **Handwriting** (`.hand`): short, lower case, tilted a few degrees, gold for kickers and
   accent for place names. Never for facts a reader needs.
 - **Marker highlight**: a `linear-gradient` band of `--hl` under a few words of a heading.
+- **Callout** (`.callout` on the homepage, the incursion's too): the words are solid, the box under them (an `<i>`) is see-through, so
+  it hides little of a small screen. `fit()` fills it and makes it as narrow as its words; never set its text any other way.
 - **Tape, polaroids, the boarding pass**: props. They keep their own soft shadows and paper
   colours, because they are objects on the page, not stickers.
 

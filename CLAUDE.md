@@ -31,7 +31,7 @@ about page's text), or not at all.
 - Animate only `transform` and `opacity`; honour `prefers-reduced-motion`; pause the skyline
   and the about views when they're off screen.
 - `_build/check.py` holds the gzipped budget: 60 kB for the homepage, 90 kB for the about pages,
-  20 kB for `assets/incursion.js`.
+  26 kB for `assets/incursion.js`.
 - Images are WebP with `width`/`height`, `loading="lazy"` below the fold.
 
 ## One design system
