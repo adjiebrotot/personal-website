@@ -153,6 +153,10 @@ with depth instead of a double border. Write night values once in `core.css` ins
 `@dark { }`; the script expands it for the reader's pick (`data-theme`) and the system setting.
 A page's own night tokens are written twice by hand, and the check compares the two.
 
+The theme button fades the whole page over .9 s with a view transition (`chrome` in `core.css`): two pictures and their
+opacity, so no drawing is repainted per frame. Never put a `transition` on the colours instead. Browsers without it,
+and readers who prefer reduced motion, get the switch at once.
+
 ## Adding a page or a part
 
 1. Copy the marker pairs into the new page's `<style>`, add the page to `PAGES` in
