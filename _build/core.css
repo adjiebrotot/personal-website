@@ -71,9 +71,9 @@ html { -webkit-text-size-adjust: 100%; }
   :root:not([data-theme="light"]) .ico-sun { display: none; }
   :root:not([data-theme="light"]) .ico-moon { display: block; }
 }
-/* Day and night: the whole page fades from one to the other (the theme button starts it). Presses still reach the page. */
+/* Day and night: once the sun is down, the page's colours fade as two pictures (_build/turn.js). Presses still reach the page. */
 ::view-transition { pointer-events: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .9s; animation-timing-function: ease-in-out; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1.2s; animation-timing-function: ease-in-out; }
 /* @end chrome */
 
 /* @sync scene */
@@ -138,8 +138,10 @@ html { -webkit-text-size-adjust: 100%; }
 }
 /* ── The sky, the same one over every page: a sun with a glow, a cratered moon, two depths of stars, soft clouds ── */
 .sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.sun, .moon { position: absolute; left: max(5vw, calc(50% - 560px)); top: clamp(96px, 19vh, 190px); width: clamp(56px, 6vw, 84px); aspect-ratio: 1; border-radius: 50%; transition: opacity .6s; }
-.sun { background: radial-gradient(circle at 42% 38%, #FFF3CF 0, #FFD98A 38%, #FFC04D 78%, #FFB53A 100%); opacity: var(--sun-on); }
+.sun, .moon { position: absolute; left: max(5vw, calc(50% - 560px)); top: clamp(96px, 19vh, 190px); width: clamp(56px, 6vw, 84px); aspect-ratio: 1; border-radius: 50%; transition: translate 2.4s cubic-bezier(.3, .3, .3, 1); }
+/* The disc is a layer over the glow: on .sun itself it would go under it as soon as the sun moves. */
+.sun { opacity: var(--sun-on); }
+.sun::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFF3CF 0, #FFD98A 38%, #FFC04D 78%, #FFB53A 100%); }
 .sun::before { content: ''; position: absolute; inset: -190%; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(255, 236, 190, .95) 18%, rgba(255, 228, 170, .42) 34%, rgba(255, 236, 200, .16) 60%, rgba(255, 244, 224, 0)); z-index: -1; }
 .moon {
   opacity: calc(1 - var(--sun-on)); transform: rotate(-18deg) scale(.86);
@@ -154,7 +156,7 @@ html { -webkit-text-size-adjust: 100%; }
 .moon::before { content: ''; position: absolute; inset: -130%; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(226, 234, 255, .34) 26%, rgba(170, 196, 255, .12) 55%, rgba(170, 196, 255, 0)); }
 .cloud { position: absolute; left: 0; top: var(--y); width: calc(190px * var(--s)); overflow: visible; opacity: calc(.12 + .84 * var(--sun-on)); transition: opacity .6s; animation: drift var(--dur) linear infinite; animation-delay: var(--del); animation-play-state: var(--play, paused); }
 @keyframes drift { from { transform: translateX(105vw); } to { transform: translateX(-260px); } }
-.stars { position: absolute; inset: 0; opacity: var(--star-on); transition: opacity .6s; -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
+.stars { position: absolute; inset: 0; opacity: var(--star-on); transition: opacity 1.6s; -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
 .stars::before, .stars::after { content: ''; position: absolute; inset: 0; background-repeat: repeat; }
 .stars::before {
   background-size: 420px 300px;
@@ -165,6 +167,12 @@ html { -webkit-text-size-adjust: 100%; }
   background-image: radial-gradient(1px 1px at 20px 30px, #fff 50%, transparent), radial-gradient(1px 1px at 88px 112px, #DCE9FF 50%, transparent), radial-gradient(1px 1px at 150px 52px, #fff 50%, transparent), radial-gradient(1px 1px at 204px 150px, #fff 50%, transparent), radial-gradient(1px 1px at 52px 168px, #fff 50%, transparent);
 }
 
+/* .dusk: whichever of the two is up sinks behind the city, under a warm sky. When the class goes, so has the old theme,
+   and the other one rises. */
+.sky::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 1.9s; background: linear-gradient(rgba(255, 150, 90, 0) 15%, rgba(255, 156, 92, .45) 62%, rgba(240, 96, 84, .7)); }
+.dusk .sky::before { opacity: 1; transition: opacity 1s; }
+.dusk .sun, .dusk .moon { translate: 0 80vh; transition: translate 1s cubic-bezier(.5, 0, .9, .7); }
+
 /* Light and air: the sun comes from the left, so every tower has a lit side and a shaded one; haze sits at the foot of the far things. */
 .sunlit { fill: url(#sunlit); opacity: calc(.45 + .55 * var(--sun-on)); }
 .haze { fill: url(#haze); }
@@ -172,7 +180,8 @@ html { -webkit-text-size-adjust: 100%; }
 .f-peak { fill: var(--peak); } .f-peak2 { fill: var(--peak-2); }
 .cast { fill: #0B1730; opacity: calc(.13 + .12 * var(--lit-on)); }
 
-.lit { opacity: var(--lit-on); transition: opacity .6s; }
+/* The lights go on one after another, each at once: ten small repaints, not a repaint per frame. */
+.lit { opacity: var(--lit-on); transition: opacity .01s calc(var(--n, 0) * .17s + .5s); }
 .day { opacity: var(--sun-on); }
 .f-far { fill: var(--far); } .f-far2 { fill: var(--far-2); } .f-range { fill: var(--range); }
 .f-hill { fill: var(--hill); } .f-hill2 { fill: var(--hill-2); } .f-grass { fill: var(--grass); } .f-grass2 { fill: var(--grass-2); } .f-plaza { fill: var(--plaza); }

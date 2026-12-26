@@ -40,7 +40,7 @@ about page's text), or not at all.
   `/* @sync ... */` markers by `python3 _build/core.py`. Never edit between the markers, and never
   redefine a shared token in a page. `DESIGN.md` explains the scales and the parts.
 - Drawings live in `_build/art/*.svg` (copied between `<!-- @art name -->` markers) and the about pages' script in
-  `_build/journey.js`, both by the same `core.py`. `_build/layers.js` keeps the scenes' motion off the main thread
+  `_build/journey.js`, both by the same `core.py`. `_build/turn.js` is the day and night button. `_build/layers.js` keeps the scenes' motion off the main thread
   (rules under "Sheets" in `DESIGN.md`). All scenes share one coordinate system and one light; see "One
   landscape" in `DESIGN.md`.
 - The plane, buses, tram and trains are the owner's branded designs (real liveries: Singapore Airlines, Qantas,
