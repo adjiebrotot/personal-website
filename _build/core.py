@@ -25,13 +25,13 @@ ART = '_build/art/%s.svg'
 JS = '_build/%s.js'
 # Which blocks each page carries. The 404 has no top bar, so no chrome.
 PAGES = {
-    'index.html': ['core', 'chrome', 'scene', 'layers'],
-    'about/index.html': ['core', 'chrome', 'scene', 'about', 'layers', 'journey'],
-    'id/about/index.html': ['core', 'chrome', 'scene', 'about', 'layers', 'journey'],
+    'index.html': ['core', 'chrome', 'scene', 'turn', 'layers'],
+    'about/index.html': ['core', 'chrome', 'scene', 'about', 'turn', 'layers', 'journey'],
+    'id/about/index.html': ['core', 'chrome', 'scene', 'about', 'turn', 'layers', 'journey'],
     '404.html': ['core', 'scene'],
 }
 # Blocks that are a script of their own instead of a part of core.css.
-SCRIPTS = ['layers', 'journey']
+SCRIPTS = ['turn', 'layers', 'journey']
 # The drawings each page carries, in the order they are painted.
 DRAWINGS = {
     'index.html': ['sky', 'kit', 'kit-home', 'jakarta-peaks', 'jakarta-far', 'perth-far', 'istiqlal', 'monas', 'jakarta', 'perth', 'bundaran'],

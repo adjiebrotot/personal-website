@@ -153,6 +153,13 @@ with depth instead of a double border. Write night values once in `core.css` ins
 `@dark { }`; the script expands it for the reader's pick (`data-theme`) and the system setting.
 A page's own night tokens are written twice by hand, and the check compares the two.
 
+The round button plays a sunset or a sunrise (`_build/turn.js`, styles at `.dusk` and `.lit` in `core.css`): whichever of
+sun and moon is up sinks behind the city under a warm sky (1 s), the page's colours fade as two pictures (a view
+transition, 1.2 s), and the other one rises while the lights go on, or off, one after another. Keep it cheap: only
+`translate` and `opacity` move, each light switches at once in one of ten steps, and there is never a `transition` on the
+colours, which would repaint every drawing on every frame. A second press on the way down brings it back up. With the sky
+scrolled away the colours fade straight away, and with reduced motion everything switches at once.
+
 ## Adding a page or a part
 
 1. Copy the marker pairs into the new page's `<style>`, add the page to `PAGES` in

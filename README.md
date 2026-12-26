@@ -17,7 +17,7 @@ story at `/about/`. Static files only, published by GitHub Pages. Sister sites:
 | `robots.txt`, `sitemap.xml`, `site.webmanifest`, `CNAME` | Crawling, install and domain |
 | `assets/` | Fonts (DM Sans, Caveat, subset), images, and `incursion.js`: another universe crashing into the skyline, fetched only when someone presses its button on the homepage (generated, never edited) |
 | `logos/` | The favicon (`logo.svg`), the app icons and the Apple touch icon, wired the way the tool site does it; also the Tot Academy (wide, stacked, square) and Anthem Madness (wide, square) logos as SVG and PNG (drawn by `_build/brand_logos.py`, PNGs by `node _build/brand_logos_png.mjs`) |
-| `_build/` | The shared design tokens, scene paint and about-page styles (`core.css`), the drawings (`art/`), the scripts (`layers.js` for every scene, `journey.js` for the about pages), the incursion (`incursion/`: script, styles and the song as MIDI), checks, the sitemap and the social images (never published) |
+| `_build/` | The shared design tokens, scene paint and about-page styles (`core.css`), the drawings (`art/`), the scripts (`layers.js` for every scene, `turn.js` for day and night, `journey.js` for the about pages), the incursion (`incursion/`: script, styles and the song as MIDI), checks, the sitemap and the social images (never published) |
 | `DESIGN.md` | The design system: tokens, parts, and how to add to them |
 
 Everything a page needs to paint is inline in it (CSS, SVG, a few lines of JS), so each page
@@ -26,7 +26,7 @@ is one request plus two small font files. The incursion is the one thing that co
 ## Check and regenerate
 
 ```sh
-python3 _build/core.py         # after editing core.css, layers.js, journey.js, incursion/ or art/ in _build/: copy them into every page
+python3 _build/core.py         # after editing core.css, layers.js, turn.js, journey.js, incursion/ or art/ in _build/: copy them into every page
 python3 _build/check.py        # one h1 per page, JSON-LD, links, images, page weight, design tokens in sync
 python3 _build/sitemap.py      # after adding a page or changing one (bump its date in PAGES)
 python3 -m http.server 8411 &  # then
